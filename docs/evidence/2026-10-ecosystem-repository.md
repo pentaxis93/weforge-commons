@@ -184,7 +184,8 @@ same commit.
     `48b7ea563de0d7126f741d910015561c7a0f7cfc`, patch
     `dcf337f0e83a5decfd902e41568715900c2af267`, merged as
     `4a9db3ff69d9423f889c1350707f305eee62be79`. The retirement README, which
-    says the roadmap ledger was read for decisions still in force (Step 5).
+    also said the roadmap ledger had been read for decisions still in force;
+    that sentence was removed when the harvest was declined (Step 5).
     No check is specified; `git diff --check` passed. Reshape changed the
     subject to `docs: Retire the repository in favour of weforge-ecosystem`
     and added a body. The repository's own rules require acceptance on the
@@ -212,10 +213,15 @@ entries, 27 decisions and 17 open questions, were judged:
 | Already recorded | 8 | C-05, C-06, C-13, C-20, C-27, Q-11, Q-13, Q-16 |
 | Overtaken | 26 | the rest |
 
-The candidates are issue `b574f029751c377a8307591f9b49b140809fa46a` in this
-repository, "Proposed ADRs from weforge-work's roadmap ledger", open and
-unlabelled. None is accepted until the operator decides it. The harvest was
-not reviewed, since it is a judgment for the operator.
+The candidates were proposed as issue
+`b574f029751c377a8307591f9b49b140809fa46a` in this repository, "Proposed ADRs
+from weforge-work's roadmap ledger". The operator declined all seven on
+2026-10-27 and the issue is closed: weforge-work was retired because its
+governance was too cumbersome, and the proposals carry its form, absolute and
+negative rules. The ecosystem's records take nothing from the ledger.
+weforge-work's patch `72a631dd0bbd82860dd5e663a879ceb3faa1d607`, merged as
+`d9060527faa5db8571d3c9f58c684f0b832a092e`, removed the README's sentence on
+the ledger.
 
 ## Step 6: weforge-speckit-weforge
 
@@ -325,7 +331,7 @@ names that commit.
 
 - The parts in different repositories ran in parallel, since they share no
   files. The harvest (Step 5) ran before weforge-work's retirement part, whose
-  README says the ledger was read.
+  README said the ledger was read.
 - Docket: Sync's open list is what reconcile treats as the set of open issues,
   so an issue missing from it is taken as solved by others. Leaving labelled
   issues out of that list, as the plan's Step 7 had it, would have marked
@@ -366,9 +372,6 @@ names that commit.
   `.specify/extensions/roadmap/roadmap-config.yml` lines 7 and 11. The spec
   scopes the Commons part to its AGENTS.md and the repository is dormant, so
   they were left.
-- The seed request (Step 1), the proposed ADRs (Step 5), the retirement of
-  weforge-speckit-weforge (Step 6), the focus-rule proposal (Step 7) and the
-  three repositories outside the README.
-- The harvest also surfaced one possible record that is not in the ledger:
-  every agent service runs under its own Radicle identity and node, as the
-  Gazette and Docket do. It is noted here only.
+- The seed request (Step 1), the retirement of weforge-speckit-weforge
+  (Step 6), the focus-rule proposal (Step 7) and the three repositories
+  outside the README.
