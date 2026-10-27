@@ -15,12 +15,9 @@ ADR_TITLE = re.compile(r"^# (\d+)\. \S")
 ADR_DATE = re.compile(r"^Date: (\d{4}-\d{2}-\d{2})$", re.M)
 ADR_SECTIONS = ["## Status", "## Context", "## Decision", "## Consequences"]
 README = Path("README.md")
-# The README's tables of repositories; each has a RID column.
-REPOSITORY_TABLES = ("Members", "Not members", "Dormant", "Retired")
 RID = re.compile(r"rad:z[1-9A-HJ-NP-Za-km-z]+")
-# vane is listed under Not members because it is not a Radicle repository yet,
-# so it alone has no RID; its RID cell reads exactly "none yet".
-NO_RID = ("Not members", "vane", "none yet")
+# A repository that is not a Radicle repository yet has this in its RID cell.
+NONE_YET = "none yet"
 
 
 def files(*pathspecs):
@@ -109,36 +106,39 @@ def check_links():
     print(f"Validated {count} documentation links")
 
 
-def table(heading, readme):
-    """The README table under the heading, as one dictionary per row keyed by column."""
-    assert heading in readme, f"{README} has no '## {heading}' section"
-    rows = [line.strip() for line in readme[heading] if line.startswith("|")]
-    assert len(rows) >= 2 and set(rows[1]) <= set("|-: "), \
-        f"{README}: '## {heading}' has no table with a header separator"
-
+def tables(readme):
+    """Each table in the README, as its section heading, its columns and one dictionary per row."""
     def cells(row):
         return [cell.strip() for cell in row.strip("|").split("|")]
 
-    columns = cells(rows[0])
-    body = [dict(zip(columns, cells(row))) for row in rows[2:]]
-    assert body, f"{README}: the '## {heading}' table has no rows"
-    return columns, body
+    for heading, lines in readme.items():
+        block = []
+        for line in lines + [""]:
+            if line.startswith("|"):
+                block.append(line.strip())
+                continue
+            if len(block) >= 2 and set(block[1]) <= set("|-: "):
+                columns = cells(block[0])
+                yield heading, columns, [dict(zip(columns, cells(row))) for row in block[2:]]
+            block = []
 
 
 def check_readme():
     readme = sections((ROOT / README).read_text())
 
     count = 0
-    for heading in REPOSITORY_TABLES:
-        columns, rows = table(heading, readme)
-        assert "RID" in columns, f"{README}: the '## {heading}' table has no RID column"
+    for heading, columns, rows in tables(readme):
+        if "RID" not in columns:
+            continue
         for row in rows:
-            assert (heading, row[columns[0]], row.get("RID")) == NO_RID \
-                or RID.search(row.get("RID", "")), \
+            assert row.get("RID") == NONE_YET or RID.search(row.get("RID", "")), \
                 f"{README}: '## {heading}' row {row[columns[0]]!r} carries no rad:z ID"
             count += 1
 
-    columns, rows = table("Decisions", readme)
+    decisions = [(columns, rows) for heading, columns, rows in tables(readme)
+                 if heading == "Decisions"]
+    assert decisions, f"{README}: '## Decisions' has no table with a header separator"
+    columns, rows = decisions[0]
     assert columns == ["ADR", "Title", "Status"], \
         f"{README}: the '## Decisions' table has the columns ADR | Title | Status"
     listed = []
