@@ -4,11 +4,11 @@ WeForge develops in many Radicle repositories, and some of its decisions bind
 more than one of them. This private repository is the planning home of that
 ecosystem. It holds the decision records that bind more than one repository,
 the list of the repositories that belong to the ecosystem, the description of
-how WeForge plans, and the ecosystem seat, from which a change is activated.
-It is read by the operator, who runs WeForge, and by the operator's agents
-working in any member. To learn how a change moves from planning into the
-members, read [How WeForge plans](docs/planning.md); to read a decision, start
-from the index below or the records in [docs/adr/](docs/adr/).
+how WeForge plans, and the instructions by which a change is designed from
+here. It is read by the operator, who runs WeForge, and by the operator's
+agents working in any member. To learn how a change moves from planning into
+the members, read [How WeForge plans](docs/planning.md); to read a decision,
+start from the index below or the records in [docs/adr/](docs/adr/).
 
 ## Members
 
@@ -45,8 +45,9 @@ the reason given.
 weforge-commons is WeForge's first attempt at a public commons of
 specifications and conventions. It has been dormant since 2026-09-24 and is
 kept as the place WeForge publishes conventions when it needs a public commons
-again. It is not the planning home: nothing in this repository is published
-there or anywhere else.
+again. It is not the planning home. weforge-ecosystem is private: a rule that
+binds outside contributors is stated in the public documents its ADR names,
+and a convention WeForge publishes for outside use goes to a public commons.
 
 | Repository | Role | RID |
 | --- | --- | --- |
@@ -72,7 +73,7 @@ title states the decision, and the status says whether the record still binds.
 
 | ADR | Title | Status |
 | --- | --- | --- |
-| [0005](docs/adr/0005-a-change-is-activated-from-the-ecosystem-seat.md) | A change is activated from the ecosystem seat | Accepted |
+| [0005](docs/adr/0005-a-change-is-designed-from-weforge-ecosystem.md) | A change is designed from weforge-ecosystem | Accepted |
 | [0004](docs/adr/0004-a-sub-issue-is-worked-from-its-home.md) | A sub-issue is worked from its home | Accepted |
 | [0003](docs/adr/0003-one-home-repository-per-change.md) | One home repository per change | Accepted |
 | [0002](docs/adr/0002-a-service-follows-its-trunk-when-four-tests-hold.md) | A service follows its trunk when four tests hold | Accepted |

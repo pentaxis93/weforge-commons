@@ -15,45 +15,46 @@ applies, and the record governs wherever this page and a record differ.
 WeForge's planning happens in the operator's outline. The operator runs
 WeForge, and the outline holds every level of the operator's planning in one
 place, from strategy to execution detail. It is private: only the operator and
-the operator's agents read and write it. When WeForge Method has a session
-record a change's home "where the project's planning lives", for WeForge that
-place is the outline. The Method does not name the outline, because it serves
-WeForge projects generally and many of the sessions it guides cannot reach it.
+the operator's agents read and write it. WeForge Method names no planning
+tool, because it serves WeForge projects generally and many of the sessions it
+guides cannot reach the outline.
 
-Nothing in Git mirrors the outline, and no work in a member depends on reading
-it. A change's status lives in the outline as one line with a link to the
-change's home issue, while the change's execution record lives in Git: its
-issues, spec, plan, patches and evidence. A session in a member therefore finds
-everything its work needs in Git and records what it does there. When some
-execution detail of a change has nowhere to go, the remedy is to give it a
-place in the change's home repository, never to copy planning state into Git.
+The outline holds the planning, and Git holds each change's execution record:
+its issues, spec, plan, patches and evidence. A change's status lives in the
+outline as one line with a link to the change's home issue. A session in a
+member finds everything its work needs in Git and records what it does there.
+When some execution detail of a change has nowhere to go, give it a place in
+the change's home repository; the planning stays in the outline.
 
 ## One home per change
 
 Every change that leaves planning for the Git workflow has exactly one home
-repository, chosen before any session starts on it, as
-[ADR 0003](adr/0003-one-home-repository-per-change.md) decides. The home is the
-repository where most of the change lands. When the subject is the ecosystem
-itself, such as a convention every member adopts, a release that sequences
-every component's release or a migration that touches every member, the home
-is weforge-ecosystem. The home is named when the change is chosen for work, and
-the brainstorm may move it once the change's shape is clear; either way it is
-written where the planning lives, and a session in a member receives it already
-chosen. The first session that starts on a change opens the home issue. When
-the brainstorm then moves the home, that issue is closed as routed to the new
-home issue or, if its repository still has a part of the change, relabelled a
-sub-issue of it.
+repository, as [ADR 0003](adr/0003-one-home-repository-per-change.md) decides.
+The home is the repository where most of the change lands. When the subject is
+the ecosystem itself, such as a convention every member adopts, a release that
+sequences every component's release or a migration that touches every member,
+the home is weforge-ecosystem.
+
+The home is part of the change's design, so the brainstorm settles it, and it
+may be clear earlier. The item's first line in the outline names the home as
+soon as it is known, and the brainstorm's approved spec confirms it. A session
+in a member therefore works a change already placed there. When that change
+turns out to reach other repositories, the session takes it back to
+weforge-ecosystem, where its home and its parts are settled. The first session
+that starts on a change opens the home issue. When the brainstorm then settles
+a different home, that issue is closed as routed to the new home issue or, if
+its repository still has a part of the change, relabelled a sub-issue of it.
 
 The home holds the spec, the plan, the evidence and the home issue. The home
-issue lists the change's parts in each repository involved, their order and
-the current state of each. It holds the order and the integration, never a
-part's local specification. Each other repository involved holds one request
-issue for its part, marked as a sub-issue as the next section describes. That
-issue's body states the repository-local change and what completes it, in
-full, so that someone who cannot read the home can work the part and judge it
-done. Someone often cannot: an outside contributor to a public member never
-can when the home is private, and a session whose node has no access to this
-repository cannot read a home issue here.
+issue lists the change's parts in each repository involved, their order and the
+current state of each. It holds the order and the integration. A part's local
+specification lives in its request issue. Each other repository involved holds
+one request issue for its part, marked as a sub-issue as the next section
+describes. That issue's body states the repository-local change and what
+completes it, in full, so that someone who cannot read the home can work the
+part and judge it done. Someone often cannot: an outside contributor to a
+public member never can when the home is private, and a session whose node has
+no access to this repository cannot read a home issue here.
 
 Whether one session works every part from the home, or each repository's own
 session takes its part, is decided per change in the home issue. The structure
@@ -63,16 +64,19 @@ A member's checks prove its part, not the change. Whoever closes the last part
 goes to the home issue, checks that every listed part is closed and that the
 home's own completion condition is met with its evidence recorded, and only
 then closes the home issue. A change that spans repositories is finished when
-its home issue is closed.
+its home issue is closed. When the closer can reach the outline, it also
+rewrites the change's status line there and releases its place in the
+outline's current focus; otherwise the closed home issue is the signal, and
+the next session started in weforge-ecosystem that finds it closed updates the
+outline.
 
 ## Home issues and sub-issues
 
 Radicle issues have a title, a body and free-text labels, and no relation
 between a parent issue and its parts, so
 [ADR 0004](adr/0004-a-sub-issue-is-worked-from-its-home.md) builds the mark
-from a label and a body line. A home issue carries no
-mark: an issue is a home issue unless it is marked as a sub-issue. A sub-issue
-carries both of these:
+from a label and a body line. A home issue needs no mark; only sub-issues are
+marked. A sub-issue carries both of these:
 
 - the Radicle label `sub-issue`, which a reader of the issue list sees beside
   the title;
@@ -88,11 +92,9 @@ A part whose home is this repository therefore begins:
 Part of weforge-ecosystem (rad:z4AwmzGV2fgzyck7sCvy8cwNqeJpY) issue <full id>.
 ```
 
-An issue labelled `sub-issue` is never started on its own. A session working
-the change reads the home issue first and works the part as the home directs.
-A session that meets a labelled issue and is not working its change leaves it
-alone. An unattended loop such as Docket, WeForge's nightly issue loop, skips a
-labelled issue entirely, neither triaging nor implementing it.
+A sub-issue is worked from its home: read the home issue first and work the
+part as the home directs. An unattended loop such as Docket, WeForge's nightly
+issue loop, skips a labelled issue, neither triaging nor implementing it.
 
 When the home wants the part's repository to take the part with its own loop
 or session, it releases the part by removing the label, in that repository:
@@ -104,9 +106,9 @@ rad issue label --delete sub-issue <issue id>
 The "Part of" line stays, for context. The label is therefore a state, not a
 description: present, it means the home is working the part; absent, it means
 the repository is. Whether an issue may be worked on its own is decided from
-the issue alone, so no loop or session ever needs to read a home issue, which
-matters because a home here is out of reach of every node without access to
-this repository.
+the issue alone, so a loop or session can tell whether it may work an issue
+without reading the home issue. That matters because a home here is out of
+reach of every node without access to this repository.
 
 ## Where decisions are recorded
 
@@ -148,25 +150,25 @@ contributors, such as a check every change passes or a form a patch takes,
 names in its Consequences the public documents that must state the rule, such
 as a member's `CONTRIBUTING.md`. Updating those documents is a part of the
 change that accepts the ADR, so a member's public documents state every
-ecosystem rule an outside contributor must follow. Nothing in this repository
-is published: a convention WeForge publishes goes to a public commons,
-separate from this repository.
+ecosystem rule an outside contributor must follow. A convention WeForge
+publishes for outside use goes to a public commons, separate from this
+repository.
 
 ## How a change arrives
 
-A change is activated from the ecosystem seat, the role of a session started in
-this repository to move the roadmap along, as
-[ADR 0005](adr/0005-a-change-is-activated-from-the-ecosystem-seat.md) decides
-and [the seat's instructions](../AGENTS.md#the-ecosystem-seat) describe. The
-change is brainstormed there, because a session started here can reach every
-member and so can split a change or move its home, and a session started in a
-member sees only that member. The change then reaches a member in one of two
-forms. When the member is its home, it arrives as a branch named for the
-change, holding the approved spec; a fresh session started in the member, on
-that branch, plans and executes it as Superpowers and WeForge Method direct,
-starting from the spec and needing nothing from the session that wrote it.
-When the change is homed elsewhere, its part arrives as a sub-issue, worked as
-the previous sections describe.
+A change is designed from weforge-ecosystem, as
+[ADR 0005](adr/0005-a-change-is-designed-from-weforge-ecosystem.md) decides
+and the
+[instructions for sessions started there](../AGENTS.md#sessions-started-here)
+describe. The change is brainstormed there, because a session started in
+weforge-ecosystem can reach every member and so can split a change or settle
+its home, and a session started in a member sees only that member. The change
+then reaches a member in one of two forms. When the member is its home, it
+arrives as a branch named for the change, holding the approved spec; a fresh
+session started in the member, on that branch, plans and executes it as
+Superpowers and WeForge Method direct, starting from the spec and needing
+nothing from the session that wrote it. When the change is homed elsewhere, its
+part arrives as a sub-issue, worked as the previous sections describe.
 
 ## Filing an issue here
 

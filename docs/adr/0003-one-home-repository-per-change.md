@@ -34,14 +34,12 @@ coordinated, with one place that knows every part and its state.
 ## Decision
 
 Every piece of work that leaves planning for the Git workflow has exactly one
-home repository, chosen before any session starts on it.
-
-Routing is an explicit step at two points. The first is when the item enters
-the current focus of whoever plans: whoever chooses it names its home and
-writes it where the planning lives, which for WeForge is the item's first line
-in the operator's outline. The second is inside the brainstorm, where the shape
-of the change becomes clear and may move the home. A changed home is written
-back where the planning lives.
+home repository. The home is part of the change's design, so the brainstorm,
+where the shape of the change becomes clear, settles it. It may be known
+earlier, even from the moment the idea is written down. The home is written
+where the planning lives as soon as it is known, which for WeForge is the
+item's first line in the operator's outline, and the brainstorm's approved
+spec confirms it.
 
 The home is the repository where most of the change lands. When the subject is
 the ecosystem itself, the home is this repository: a release that sequences
@@ -50,8 +48,8 @@ touches all of them.
 
 The home holds the spec, the plan, the evidence and the home issue. The home
 issue lists the parts of the change in each repository involved, their order,
-and the current state of each. It holds the order and the integration, never a
-part's local specification.
+and the current state of each. It holds the order and the integration. A
+part's local specification lives in its request issue.
 
 Each other repository involved holds one request issue, labelled a sub-issue
 as [ADR 0004](0004-a-sub-issue-is-worked-from-its-home.md) describes. Its body
@@ -76,7 +74,7 @@ a step of its own with evidence behind it.
 A session that opens either side of a change finds its centre at once: the
 home issue lists every part, and every request issue names its home.
 
-The home issue is opened by the first session that starts on the change, so
-the brainstorm can move the home after the issue exists. The issue in the old
-home is then closed as routed to the new home issue or, when its repository
-still has a part of the change, relabelled a sub-issue of it.
+The home issue is opened by the first session that starts on the change, so it
+may already exist when the brainstorm settles a different home. The issue in
+the old home is then closed as routed to the new home issue or, when its
+repository still has a part of the change, relabelled a sub-issue of it.

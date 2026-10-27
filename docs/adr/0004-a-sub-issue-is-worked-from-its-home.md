@@ -29,8 +29,7 @@ be one Docket could not follow whenever the home is here.
 
 ## Decision
 
-A home issue carries no mark; an issue is a home issue unless it is marked as
-a sub-issue.
+A home issue needs no mark; only sub-issues are marked.
 
 A sub-issue carries two marks:
 
@@ -42,10 +41,9 @@ A sub-issue carries two marks:
   listing. A part whose home is this repository begins
   `Part of weforge-ecosystem (rad:z4AwmzGV2fgzyck7sCvy8cwNqeJpY) issue <full id>.`
 
-An issue labelled `sub-issue` is never started on its own. A session working
-the change reads the home issue first and works the part as the home directs.
-An unattended loop skips a labelled issue entirely, neither triaging nor
-implementing it.
+A sub-issue is worked from its home: a session reads the home issue first and
+works the part as the home directs. An unattended loop skips a labelled issue,
+neither triaging nor implementing it.
 
 When the home wants a repository's own loop or session to take a part, it
 releases the part by removing the `sub-issue` label. The "Part of" line stays
@@ -55,8 +53,8 @@ the home is working the part, and absent means the repository is.
 ## Consequences
 
 Whether an issue may be worked on its own is decided from the issue alone, by
-its label, so neither Docket nor any other loop ever needs to read a home
-issue, wherever the home is.
+its label, so a loop or session, Docket included, can tell whether it may work
+an issue without reading the home issue, wherever the home is.
 
 The rule binds outside contributors who file or take issues in public members,
 and they cannot read this repository. The public documents that must state it

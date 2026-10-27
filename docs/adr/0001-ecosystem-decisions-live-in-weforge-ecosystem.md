@@ -31,11 +31,12 @@ stalled.
 
 The planning that works happens in the operator's outline: every level of
 planning in one place, from strategy to execution detail, read and written by
-the operator and the agents together. The outline is private and stays so,
-and nothing replaces, projects or duplicates it. What the ecosystem needs in
-Git is narrower: the decision records that bind its repositories, the list of
-members, and the conventions by which work spans them. Because that material
-supports the same private planning, it needs the same visibility. The
+the operator and the agents together. The outline is private and stays so, and
+it holds the planning. Git holds each change's execution record, and a session
+in a member finds there what its work needs. What the ecosystem needs in Git
+beyond that record is narrow: the decision records that bind its repositories,
+the list of members, and the conventions by which work spans them. Because that
+material supports the same private planning, it needs the same visibility. The
 operator's planning of WeForge is intertwined with planning that is nobody
 else's business.
 
