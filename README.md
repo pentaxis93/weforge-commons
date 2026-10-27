@@ -1,3 +1,79 @@
 # weforge-ecosystem
 
-This repository is being set up.
+WeForge develops in many Radicle repositories, and some of its decisions bind
+more than one of them. This private repository is the planning home of that
+ecosystem. It holds the decision records that bind more than one repository,
+the list of the repositories that belong to the ecosystem, the description of
+how WeForge plans, and the ecosystem seat, from which a change is activated.
+It is read by the operator, who runs WeForge, and by the operator's agents
+working in any member. To learn how a change moves from planning into the
+members, read [How WeForge plans](docs/planning.md); to read a decision, start
+from the index below or the records in [docs/adr/](docs/adr/).
+
+## Members
+
+A member is a Radicle repository WeForge's delegates own in which agents do
+development work under the ecosystem's rules. That rule, not this list,
+decides membership; the list records its answers. A repository joins in the
+change that creates it: the same work adds it here and puts in its
+`AGENTS.md` the sentence that points its sessions to this repository.
+
+| Repository | Role | RID |
+| --- | --- | --- |
+| weforge | The `weforge` command and the seed's programs | `rad:zyT4ocmuv2yx1aT2B9CQVwtVoFzr` |
+| weforge-infra | Declared hosts | `rad:z4UfkCMB1pmskpWMQUutj8yr7aLF3` |
+| weforge-method | Development methodologies | `rad:z2LuffJQq988nTwt4xePkdaD8kpYE` |
+| docket | The nightly issue loop | `rad:z4De6Hp2tRvKbzFq85uyybQucNnii` |
+| weforge-explorer | weforge.build and the Explorer | `rad:zfDzx7HXQQjT1x9ue1iMyHsjydQy` |
+| gazette-works | The newspaper's works | `rad:z3uwKPq1r8VKRzdvFBNmyJbBouZUW` |
+| weforge-internal | The private work of running WeForge | `rad:z3dAKigw9d31yebBYECBqDH7nDHEc` |
+| weforge-ecosystem | This repository | `rad:z4AwmzGV2fgzyck7sCvy8cwNqeJpY` |
+
+## Not members
+
+These repositories are related to WeForge but fall outside the rule, each for
+the reason given.
+
+| Repository | Role | RID |
+| --- | --- | --- |
+| gazette | The record Gazette's key writes: a product, not a repository agents develop in | `rad:z39t2QoozxYt6GFTXXZQFDyT2P6xE` |
+| vane | Not a Radicle repository yet; it joins the members when it becomes one | none yet |
+| weforge-speckit-weforge | A Spec Kit extension for WeForge governance, not known to be live | `rad:z4RxmYmq46bwrPmXYMhtMxAx4e8QB` |
+
+## Dormant
+
+weforge-commons is WeForge's first attempt at a public commons of
+specifications and conventions. It has been dormant since 2026-09-24 and is
+kept as the place WeForge publishes conventions when it needs a public commons
+again. It is not the planning home: nothing in this repository is published
+there or anywhere else.
+
+| Repository | Role | RID |
+| --- | --- | --- |
+| weforge-commons | Public specifications and conventions, dormant since 2026-09-24 | `rad:z6k5SHCkrAeE5ZMJiURaLvBkEN3c` |
+
+## Retired
+
+Retired repositories are not members. Each keeps its history and names the
+repository that replaced it.
+
+| Repository | Retired | Replaced by | RID |
+| --- | --- | --- | --- |
+| weforge-ops | 2026-10-22 | weforge-infra | `rad:z3ndq6bqb61mu7hUwfwFjZDZNJEJb` |
+| weforge-gylf-ops | 2026-10-22 | weforge-infra | `rad:z4MBxjeHjABR2Zi8DYiMMyKua5BnS` |
+| weforge, the earlier private repository | 2026-10-01 | weforge (`rad:zyT4ocmuv2yx1aT2B9CQVwtVoFzr`) | `rad:z3fE3U8LRdvp5L7T6Kt6Ai4JBiMc2` |
+| weforge-proposals | 2026-10-27 | weforge-ecosystem | `rad:z4W72hnr2d1xZ7k1cN7RGWYywep9k` |
+| weforge-work | 2026-10-27 | weforge-ecosystem | `rad:z5FC16HK8tZVyRCmuugFxsAwsUiU` |
+
+## Decisions
+
+The table lists every record in [docs/adr/](docs/adr/), newest first; each
+title states the decision, and the status says whether the record still binds.
+
+| ADR | Title | Status |
+| --- | --- | --- |
+| [0005](docs/adr/0005-a-change-is-activated-from-the-ecosystem-seat.md) | A change is activated from the ecosystem seat | Accepted |
+| [0004](docs/adr/0004-a-sub-issue-is-worked-from-its-home.md) | A sub-issue is worked from its home | Accepted |
+| [0003](docs/adr/0003-one-home-repository-per-change.md) | One home repository per change | Accepted |
+| [0002](docs/adr/0002-a-service-follows-its-trunk-when-four-tests-hold.md) | A service follows its trunk when four tests hold | Accepted |
+| [0001](docs/adr/0001-ecosystem-decisions-live-in-weforge-ecosystem.md) | Ecosystem decisions live in weforge-ecosystem | Accepted |

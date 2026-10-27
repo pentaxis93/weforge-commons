@@ -18,6 +18,9 @@ README = Path("README.md")
 # The README's tables of repositories; each has a RID column.
 REPOSITORY_TABLES = ("Members", "Not members", "Dormant", "Retired")
 RID = re.compile(r"rad:z[1-9A-HJ-NP-Za-km-z]+")
+# vane is listed under Not members because it is not a Radicle repository yet,
+# so it alone has no RID; its RID cell reads exactly "none yet".
+NO_RID = ("Not members", "vane", "none yet")
 
 
 def files(*pathspecs):
@@ -130,7 +133,8 @@ def check_readme():
         columns, rows = table(heading, readme)
         assert "RID" in columns, f"{README}: the '## {heading}' table has no RID column"
         for row in rows:
-            assert RID.search(row.get("RID", "")), \
+            assert (heading, row[columns[0]], row.get("RID")) == NO_RID \
+                or RID.search(row.get("RID", "")), \
                 f"{README}: '## {heading}' row {row[columns[0]]!r} carries no rad:z ID"
             count += 1
 
