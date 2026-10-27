@@ -68,12 +68,16 @@ it hands to the next:
    and ends without starting planning. It hands over the spec on its branch.
 4. **Planning and execution.** A fresh session started in the home, on that
    branch, plans and executes as Superpowers and the Method direct. Parts in
-   other repositories follow ADR 0003, one home repository per change, and
-   ADR 0004, the sub-issue convention. The seat does not run this stage. It
-   hands over the merged parts.
-5. **Closing.** Whoever closes the last part closes the home, as ADR 0003
-   requires, rewrites the item's status line and releases the slot. The open
-   slot brings a seat session back to stage 2.
+   other repositories follow
+   [ADR 0003](docs/adr/0003-one-home-repository-per-change.md), one home
+   repository per change, and
+   [ADR 0004](docs/adr/0004-a-sub-issue-is-worked-from-its-home.md), the
+   sub-issue convention. The seat does not run this stage. It hands over the
+   merged parts.
+5. **Closing.** Whoever closes the last part closes the home, as
+   [ADR 0003](docs/adr/0003-one-home-repository-per-change.md) requires,
+   rewrites the item's status line and releases the slot. The open slot brings
+   a seat session back to stage 2.
 
 The session boundary at the approved spec is deliberate. Superpowers assumes
 that one session carries its context from one stage to the next, while
