@@ -52,9 +52,9 @@ Tell what a session started here does by what its request asks:
   the home as part of the design. It writes the home in the item's first
   line, if it is not there yet or has changed, and the approved spec confirms
   it. The session writes the approved spec into the home's checkout and
-  commits it on a branch named for the change. When the
-  home does not exist yet, it writes the spec here, and the spec moves with
-  the home's first commit. It rewrites the item's status line and the decision
+  commits it on a branch named for the change. When the home does not exist
+  yet, it writes the spec here, and the spec moves with the home's first
+  commit. It rewrites the item's status line and the decision
   lines the design settles, and ends without starting planning.
 - **Work a change whose home is this repository.** Any other request is such a
   change, such as an ADR to draft, a member to add or a convention to change.
