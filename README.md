@@ -37,6 +37,7 @@ change that creates it: the same work adds it here and puts in its
 | weforge-explorer | weforge.build and the Explorer | public | `rad:zfDzx7HXQQjT1x9ue1iMyHsjydQy` |
 | gazette-works | The newspaper's works | public | `rad:z3uwKPq1r8VKRzdvFBNmyJbBouZUW` |
 | weforge-internal | The private work of running WeForge | private | `rad:z3dAKigw9d31yebBYECBqDH7nDHEc` |
+| pentaxis93-nix-config | The Nix configuration of the operator's machines | public | `rad:z4CJuBukmtGdmNLCdVSGj5dRAWn5s` |
 | weforge-commons, formerly weforge-ecosystem | This repository | public | `rad:z4AwmzGV2fgzyck7sCvy8cwNqeJpY` |
 
 ## Not members
