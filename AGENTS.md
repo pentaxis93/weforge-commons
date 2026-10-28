@@ -1,18 +1,18 @@
 # Project instructions
 
-weforge-ecosystem is the planning home of the WeForge ecosystem, the Radicle
-repositories in which WeForge's agents develop under shared rules. It holds the
-decision records that bind more than one of those repositories, in
-[docs/adr/](docs/adr/); the list of members, in [README.md](README.md); how
-WeForge plans, in [docs/planning.md](docs/planning.md); and the instructions,
-below, by which a change is designed from here. Each project whose home is
-this repository keeps its spec and plan in `docs/superpowers/specs/` and
-`docs/superpowers/plans/` and its evidence in `docs/evidence/`, on `main`. A
-change here is good when a session in any member repository can find the rule
-that binds it.
+weforge-commons, WeForge Commons, is the public planning home of the WeForge
+ecosystem, the Radicle repositories in which WeForge's agents develop under
+shared rules. It holds the decision records that bind more than one of those
+repositories, in [docs/adr/](docs/adr/); the list of members, in
+[README.md](README.md); how WeForge plans, in
+[docs/planning.md](docs/planning.md); and the instructions, below, by which a
+change is designed from here. Each project whose home is this repository keeps
+its spec and plan in `docs/superpowers/specs/` and `docs/superpowers/plans/`
+and its evidence in `docs/evidence/`, on `main`. A change here is good when a
+session in any member repository can find the rule that binds it.
 
 Decisions that bind more than one WeForge repository are recorded in
-weforge-ecosystem (`rad:z4AwmzGV2fgzyck7sCvy8cwNqeJpY`), a private repository; a
+weforge-commons (`rad:z4AwmzGV2fgzyck7sCvy8cwNqeJpY`), a public repository; a
 change that touches such a decision cites the record there or proposes one.
 
 Checks: python3 checks/check.py

@@ -1,14 +1,24 @@
-# weforge-ecosystem
+# WeForge Commons
 
 WeForge develops in many Radicle repositories, and some of its decisions bind
-more than one of them. This private repository is the planning home of that
-ecosystem. It holds the decision records that bind more than one repository,
-the list of the repositories that belong to the ecosystem, the description of
-how WeForge plans, and the instructions by which a change is designed from
-here. It is read by the operator, who runs WeForge, and by the operator's
-agents working in any member. To learn how a change moves from planning into
-the members, read [How WeForge plans](docs/planning.md); to read a decision,
-start from the index below or the records in [docs/adr/](docs/adr/).
+more than one of them. WeForge Commons, the public repository weforge-commons,
+is where those decisions are recorded and the planning home of the ecosystem.
+It holds the decision records that bind more than one repository, the list of
+the repositories that belong to the ecosystem, the description of how WeForge
+plans, and the instructions by which a change is designed from here. It is
+read by anyone reading or contributing to a member, by the operator, who runs
+WeForge, and by the operator's agents working in any member. To learn how a
+change moves from planning into the members, read
+[How WeForge plans](docs/planning.md); to read a decision, start from the
+index below or the records in [docs/adr/](docs/adr/).
+
+Clone the repository with `rad clone rad:z4AwmzGV2fgzyck7sCvy8cwNqeJpY`, or
+read it at
+<https://weforge.build/nodes/seed.weforge.build/rad:z4AwmzGV2fgzyck7sCvy8cwNqeJpY>.
+Anyone may propose a decision, or a change to one, by opening an issue or a
+patch here; the repository's delegates accept it.
+[ADR 0006](docs/adr/0006-ecosystem-decisions-are-public-in-weforge-commons.md)
+records why the record is public.
 
 ## Members
 
@@ -18,16 +28,16 @@ decides membership; the list records its answers. A repository joins in the
 change that creates it: the same work adds it here and puts in its
 `AGENTS.md` the sentence that points its sessions to this repository.
 
-| Repository | Role | RID |
-| --- | --- | --- |
-| weforge | The `weforge` command and the seed's programs | `rad:zyT4ocmuv2yx1aT2B9CQVwtVoFzr` |
-| weforge-infra | Declared hosts | `rad:z4UfkCMB1pmskpWMQUutj8yr7aLF3` |
-| weforge-method | Development methodologies | `rad:z2LuffJQq988nTwt4xePkdaD8kpYE` |
-| docket | The nightly issue loop | `rad:z4De6Hp2tRvKbzFq85uyybQucNnii` |
-| weforge-explorer | weforge.build and the Explorer | `rad:zfDzx7HXQQjT1x9ue1iMyHsjydQy` |
-| gazette-works | The newspaper's works | `rad:z3uwKPq1r8VKRzdvFBNmyJbBouZUW` |
-| weforge-internal | The private work of running WeForge | `rad:z3dAKigw9d31yebBYECBqDH7nDHEc` |
-| weforge-ecosystem | This repository | `rad:z4AwmzGV2fgzyck7sCvy8cwNqeJpY` |
+| Repository | Role | Visibility | RID |
+| --- | --- | --- | --- |
+| weforge | The `weforge` command and the seed's programs | public | `rad:zyT4ocmuv2yx1aT2B9CQVwtVoFzr` |
+| weforge-infra | Declared hosts | private | `rad:z4UfkCMB1pmskpWMQUutj8yr7aLF3` |
+| weforge-method | Development methodologies | private | `rad:z2LuffJQq988nTwt4xePkdaD8kpYE` |
+| docket | The nightly issue loop | public | `rad:z4De6Hp2tRvKbzFq85uyybQucNnii` |
+| weforge-explorer | weforge.build and the Explorer | public | `rad:zfDzx7HXQQjT1x9ue1iMyHsjydQy` |
+| gazette-works | The newspaper's works | public | `rad:z3uwKPq1r8VKRzdvFBNmyJbBouZUW` |
+| weforge-internal | The private work of running WeForge | private | `rad:z3dAKigw9d31yebBYECBqDH7nDHEc` |
+| weforge-commons, formerly weforge-ecosystem | This repository | public | `rad:z4AwmzGV2fgzyck7sCvy8cwNqeJpY` |
 
 ## Not members
 
@@ -39,19 +49,6 @@ the reason given.
 | gazette | The record Gazette's key writes: a product, not a repository agents develop in | `rad:z39t2QoozxYt6GFTXXZQFDyT2P6xE` |
 | vane | Not a Radicle repository yet; it joins the members when it becomes one | none yet |
 
-## Dormant
-
-weforge-commons is WeForge's first attempt at a public commons of
-specifications and conventions. It has been dormant since 2026-09-24 and is
-kept as the place WeForge publishes conventions when it needs a public commons
-again. It is not the planning home. weforge-ecosystem is private: a rule that
-binds outside contributors is stated in the public documents its ADR names,
-and a convention WeForge publishes for outside use goes to a public commons.
-
-| Repository | Role | RID |
-| --- | --- | --- |
-| weforge-commons | Public specifications and conventions, dormant since 2026-09-24 | `rad:z6k5SHCkrAeE5ZMJiURaLvBkEN3c` |
-
 ## Retired
 
 Retired repositories are not members. Each keeps its history and names the
@@ -62,9 +59,10 @@ repository that replaced it.
 | weforge-ops | 2026-10-22 | weforge-infra | `rad:z3ndq6bqb61mu7hUwfwFjZDZNJEJb` |
 | weforge-gylf-ops | 2026-10-22 | weforge-infra | `rad:z4MBxjeHjABR2Zi8DYiMMyKua5BnS` |
 | weforge, the earlier private repository | 2026-10-01 | weforge (`rad:zyT4ocmuv2yx1aT2B9CQVwtVoFzr`) | `rad:z3fE3U8LRdvp5L7T6Kt6Ai4JBiMc2` |
-| weforge-proposals | 2026-10-27 | weforge-ecosystem | `rad:z4W72hnr2d1xZ7k1cN7RGWYywep9k` |
-| weforge-work-attic, formerly weforge-work | 2026-10-27 | weforge-ecosystem | `rad:z5FC16HK8tZVyRCmuugFxsAwsUiU` |
+| weforge-proposals | 2026-10-27 | weforge-ecosystem (`rad:z4AwmzGV2fgzyck7sCvy8cwNqeJpY`) | `rad:z4W72hnr2d1xZ7k1cN7RGWYywep9k` |
+| weforge-work-attic, formerly weforge-work | 2026-10-27 | weforge-ecosystem (`rad:z4AwmzGV2fgzyck7sCvy8cwNqeJpY`) | `rad:z5FC16HK8tZVyRCmuugFxsAwsUiU` |
 | weforge-speckit-weforge-attic, formerly weforge-speckit-weforge | 2026-10-28 | weforge-method | `rad:z4RxmYmq46bwrPmXYMhtMxAx4e8QB` |
+| weforge-commons-attic, formerly weforge-commons | 2026-10-28 | weforge-commons (`rad:z4AwmzGV2fgzyck7sCvy8cwNqeJpY`) | `rad:z6k5SHCkrAeE5ZMJiURaLvBkEN3c` |
 
 ## Decisions
 

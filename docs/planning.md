@@ -33,14 +33,21 @@ repository, as [ADR 0003](adr/0003-one-home-repository-per-change.md) decides.
 The home is the repository where most of the change lands. When the subject is
 the ecosystem itself, such as a convention every member adopts, a release that
 sequences every component's release or a migration that touches every member,
-the home is weforge-ecosystem.
+the home is weforge-commons. A change whose substance is private infrastructure
+or the private work of running WeForge has its home in weforge-infra or
+weforge-internal, even when it touches more than one repository, as
+[ADR 0006](adr/0006-ecosystem-decisions-are-public-in-weforge-commons.md)
+decides, and its spec, plan and evidence stay there. A spec staged on a branch
+here while its home does not exist yet, as
+[ADR 0005](adr/0005-a-change-is-designed-from-weforge-ecosystem.md) allows, is
+for a public home.
 
 The home is part of the change's design, so the brainstorm settles it, and it
 may be clear earlier. The item's first line in the outline names the home as
 soon as it is known, and the brainstorm's approved spec confirms it. A session
 in a member therefore works a change already placed there. When that change
 turns out to reach other repositories, the session takes it back to
-weforge-ecosystem, where its home and its parts are settled. The first session
+weforge-commons, where its home and its parts are settled. The first session
 that starts on a change opens the home issue. When the brainstorm then settles
 a different home, that issue is closed as routed to the new home issue or, if
 its repository still has a part of the change, relabelled a sub-issue of it.
@@ -52,9 +59,7 @@ specification lives in its request issue. Each other repository involved holds
 one request issue for its part, marked as a sub-issue as the next section
 describes. That issue's body states the repository-local change and what
 completes it, in full, so that someone who cannot read the home can work the
-part and judge it done. Someone often cannot: an outside contributor to a
-public member never can when the home is private, and a session whose node has
-no access to this repository cannot read a home issue here.
+part and judge it done.
 
 Whether one session works every part from the home, or each repository's own
 session takes its part, is decided per change in the home issue. The structure
@@ -67,7 +72,7 @@ then closes the home issue. A change that spans repositories is finished when
 its home issue is closed. When the closer can reach the outline, it also
 rewrites the change's status line there and releases its place in the
 outline's current focus; otherwise the closed home issue is the signal, and
-the next session started in weforge-ecosystem that finds it closed updates the
+the next session started in weforge-commons that finds it closed updates the
 outline.
 
 ## Home issues and sub-issues
@@ -89,7 +94,7 @@ marked. A sub-issue carries both of these:
 A part whose home is this repository therefore begins:
 
 ```text
-Part of weforge-ecosystem (rad:z4AwmzGV2fgzyck7sCvy8cwNqeJpY) issue <full id>.
+Part of weforge-commons (rad:z4AwmzGV2fgzyck7sCvy8cwNqeJpY) issue <full id>.
 ```
 
 A sub-issue is worked from its home: read the home issue first and work the
@@ -107,14 +112,14 @@ The "Part of" line stays, for context. The label is therefore a state, not a
 description: present, it means the home is working the part; absent, it means
 the repository is. Whether an issue may be worked on its own is decided from
 the issue alone, so a loop or session can tell whether it may work an issue
-without reading the home issue. That matters because a home here is out of
-reach of every node without access to this repository.
+without reading the home issue.
 
 ## Where decisions are recorded
 
 Where a decision is recorded depends on what it binds, as
-[ADR 0001](adr/0001-ecosystem-decisions-live-in-weforge-ecosystem.md)
-decides:
+[ADR 0001](adr/0001-ecosystem-decisions-live-in-weforge-ecosystem.md) decides
+and [ADR 0006](adr/0006-ecosystem-decisions-are-public-in-weforge-commons.md)
+carries forward:
 
 - A decision that binds more than one WeForge repository is an ADR in
   [docs/adr/](adr/) of this repository. The [README](../README.md) indexes
@@ -132,36 +137,38 @@ Every member's `AGENTS.md` carries the same sentence pointing its sessions
 here:
 
 > Decisions that bind more than one WeForge repository are recorded in
-> weforge-ecosystem (`rad:z4AwmzGV2fgzyck7sCvy8cwNqeJpY`), a private
-> repository; a change that touches such a decision cites the record there or
-> proposes one.
+> weforge-commons (`rad:z4AwmzGV2fgzyck7sCvy8cwNqeJpY`), a public repository;
+> a change that touches such a decision cites the record there or proposes
+> one.
 
 To cite an ecosystem record from a member, name the series and number with this
-repository's Radicle ID and the record's path, for example weforge-ecosystem
+repository's Radicle ID and the record's path, for example weforge-commons
 ADR 0003 (`rad:z4AwmzGV2fgzyck7sCvy8cwNqeJpY`,
 `docs/adr/0003-one-home-repository-per-change.md`). A design that departs from
 an ecosystem record does not depart silently: it proposes a new record here
 first. A repository's own decisions and the Method's stay in their own series.
 
-This repository is private and several members are public, so an outside
-contributor to a public member cannot follow the pointer, and the pointer
-cannot be how a rule reaches them. An ADR whose decision binds outside
-contributors, such as a check every change passes or a form a patch takes,
-names in its Consequences the public documents that must state the rule, such
-as a member's `CONTRIBUTING.md`. Updating those documents is a part of the
-change that accepts the ADR, so a member's public documents state every
-ecosystem rule an outside contributor must follow. A convention WeForge
-publishes for outside use goes to a public commons, separate from this
-repository.
+This repository is public, as
+[ADR 0006](adr/0006-ecosystem-decisions-are-public-in-weforge-commons.md)
+decides, so anyone can read the record and its reasoning. Anyone may propose a
+decision, or a change to one, by opening an issue or a patch here, and the
+repository's delegates accept it. A member's public documents state the rules
+its own contributors follow, because a contributor reads the member, and link
+the record here: the record is the source, and the member's document is where
+its reader looks. An ADR whose decision binds outside contributors, such as a
+check every change passes or a form a patch takes, names in its Consequences
+the public documents that must state the rule, such as a member's
+`CONTRIBUTING.md`, and updating them is a part of the change that accepts the
+ADR.
 
 ## How a change arrives
 
-A change is designed from weforge-ecosystem, as
+A change is designed from weforge-commons, as
 [ADR 0005](adr/0005-a-change-is-designed-from-weforge-ecosystem.md) decides
 and the
 [instructions for sessions started there](../AGENTS.md#sessions-started-here)
 describe. The change is brainstormed there, because a session started in
-weforge-ecosystem can reach every member and so can split a change or settle
+weforge-commons can reach every member and so can split a change or settle
 its home, and a session started in a member sees only that member. The change
 then reaches a member in one of two forms. When the member is its home, it
 arrives as a branch named for the change, holding the approved spec; a fresh
@@ -183,8 +190,8 @@ session takes its part, and states the condition that completes the change.
 The second is the inbox. A report with no obvious home, such as a problem
 whose cause could lie in any of several members, is filed here. An inbox issue
 is resolved by routing: whoever takes it finds the repository where the fix
-lands, opens a new issue there that states the problem in full, since its
-readers may not be able to read this repository, and closes the inbox issue
+lands, opens a new issue there that states the problem in full, so that its
+readers need nothing from this repository, and closes the inbox issue
 here with a comment naming the new issue by its repository and full ID. A
 report that plainly belongs to one member is filed in that member instead.
 
