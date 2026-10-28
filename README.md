@@ -38,7 +38,6 @@ the reason given.
 | --- | --- | --- |
 | gazette | The record Gazette's key writes: a product, not a repository agents develop in | `rad:z39t2QoozxYt6GFTXXZQFDyT2P6xE` |
 | vane | Not a Radicle repository yet; it joins the members when it becomes one | none yet |
-| weforge-speckit-weforge | A Spec Kit extension for WeForge governance, not known to be live | `rad:z4RxmYmq46bwrPmXYMhtMxAx4e8QB` |
 
 ## Dormant
 
@@ -65,6 +64,7 @@ repository that replaced it.
 | weforge, the earlier private repository | 2026-10-01 | weforge (`rad:zyT4ocmuv2yx1aT2B9CQVwtVoFzr`) | `rad:z3fE3U8LRdvp5L7T6Kt6Ai4JBiMc2` |
 | weforge-proposals | 2026-10-27 | weforge-ecosystem | `rad:z4W72hnr2d1xZ7k1cN7RGWYywep9k` |
 | weforge-work-attic, formerly weforge-work | 2026-10-27 | weforge-ecosystem | `rad:z5FC16HK8tZVyRCmuugFxsAwsUiU` |
+| weforge-speckit-weforge-attic, formerly weforge-speckit-weforge | 2026-10-28 | weforge-method | `rad:z4RxmYmq46bwrPmXYMhtMxAx4e8QB` |
 
 ## Decisions
 

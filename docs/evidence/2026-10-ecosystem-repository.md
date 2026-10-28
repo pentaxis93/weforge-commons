@@ -234,10 +234,12 @@ extension for WeForge governance whose last commit on `main` is `5cca825` of
 rad:z4RxmYmq46bwrPmXYMhtMxAx4e8QB` show; the comment counts seven issues,
 missing `86fb0f6`, the oldest. No member
 installs it or names it, apart from Docket's design, which lists it as an
-earlier-era repository, and this repository's README, which lists it as not a
-member. The recommendation is to retire it in a later change, by a README that
+earlier-era repository, and this repository's README, which listed it as not a
+member. The recommendation was to retire it in a later change, by a README that
 names WeForge Method as what replaced it, with that change deciding its open
-issues and patch.
+issues and patch. That change is issue `0e97fb7` in this repository: the
+README's notice landed by patch `23bca5c` there, and the operator decided on
+2026-10-28 that its open issues and patch stay open.
 
 ## Step 7: The outline
 
@@ -372,6 +374,5 @@ names that commit.
   `.specify/extensions/roadmap/roadmap-config.yml` lines 7 and 11. The spec
   scopes the Commons part to its AGENTS.md and the repository is dormant, so
   they were left.
-- The seed request (Step 1), the retirement of weforge-speckit-weforge
-  (Step 6), the focus-rule proposal (Step 7) and the three repositories
-  outside the README.
+- The seed request (Step 1), the focus-rule proposal (Step 7) and the three
+  repositories outside the README.
