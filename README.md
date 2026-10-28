@@ -64,7 +64,7 @@ repository that replaced it.
 | weforge-gylf-ops | 2026-10-22 | weforge-infra | `rad:z4MBxjeHjABR2Zi8DYiMMyKua5BnS` |
 | weforge, the earlier private repository | 2026-10-01 | weforge (`rad:zyT4ocmuv2yx1aT2B9CQVwtVoFzr`) | `rad:z3fE3U8LRdvp5L7T6Kt6Ai4JBiMc2` |
 | weforge-proposals | 2026-10-27 | weforge-ecosystem | `rad:z4W72hnr2d1xZ7k1cN7RGWYywep9k` |
-| weforge-work | 2026-10-27 | weforge-ecosystem | `rad:z5FC16HK8tZVyRCmuugFxsAwsUiU` |
+| weforge-work-attic, formerly weforge-work | 2026-10-27 | weforge-ecosystem | `rad:z5FC16HK8tZVyRCmuugFxsAwsUiU` |
 
 ## Decisions
 
