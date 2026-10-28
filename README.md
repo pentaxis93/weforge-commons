@@ -73,8 +73,9 @@ title states the decision, and the status says whether the record still binds.
 
 | ADR | Title | Status |
 | --- | --- | --- |
+| [0006](docs/adr/0006-ecosystem-decisions-are-public-in-weforge-commons.md) | Ecosystem decisions are public, in weforge-commons | Accepted |
 | [0005](docs/adr/0005-a-change-is-designed-from-weforge-ecosystem.md) | A change is designed from weforge-ecosystem | Accepted |
 | [0004](docs/adr/0004-a-sub-issue-is-worked-from-its-home.md) | A sub-issue is worked from its home | Accepted |
 | [0003](docs/adr/0003-one-home-repository-per-change.md) | One home repository per change | Accepted |
 | [0002](docs/adr/0002-a-service-follows-its-trunk-when-four-tests-hold.md) | A service follows its trunk when four tests hold | Accepted |
-| [0001](docs/adr/0001-ecosystem-decisions-live-in-weforge-ecosystem.md) | Ecosystem decisions live in weforge-ecosystem | Accepted |
+| [0001](docs/adr/0001-ecosystem-decisions-live-in-weforge-ecosystem.md) | Ecosystem decisions live in weforge-ecosystem | Superseded |

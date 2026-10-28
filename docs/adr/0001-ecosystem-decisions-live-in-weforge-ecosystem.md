@@ -4,7 +4,7 @@ Date: 2026-10-27
 
 ## Status
 
-Accepted
+Superseded by [ADR 0006](0006-ecosystem-decisions-are-public-in-weforge-commons.md) on 2026-10-28.
 
 ## Context
 
