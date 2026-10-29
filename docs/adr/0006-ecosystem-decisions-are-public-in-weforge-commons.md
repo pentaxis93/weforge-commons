@@ -6,6 +6,8 @@ Date: 2026-10-28
 
 Accepted
 
+Amended 2026-10-29 by [ADR 0007](0007-weforge-s-work-is-planned-in-its-issues.md): a contributor's own planning is outside WeForge.
+
 ## Context
 
 [ADR 0001](0001-ecosystem-decisions-live-in-weforge-ecosystem.md) made this
@@ -27,19 +29,18 @@ members have no `CONTRIBUTING.md`, and one of the public documents
 [ADR 0004](0004-a-sub-issue-is-worked-from-its-home.md) names, the Method's
 `weforge:radicle` skill, lives in weforge-method, which is private.
 
-The reason for the privacy no longer holds. The planning that is nobody else's
-business lives in the operator's outline, which ADR 0001 itself kept apart and
-which stays private. What this repository holds is what the members share: the
-decision records, the list of members, the description of how WeForge plans,
-and the specs, plans and evidence of changes whose subject is the ecosystem.
-An audit on 2026-10-28, before this change, of every tracked file and of
-`main`'s history found no credential, address, hostname or infrastructure
-detail. The one private fact
-is the Radicle ID of weforge-internal in the members list, which is an
-identifier and opens nothing, and it stays. Everything else a repository's
-storage holds publishes with it too, every issue, patch and review, so the
-audit is repeated over all of it immediately before the repository is made
-public, and a closed issue that quoted the outline was deleted first.
+The reason for the privacy no longer holds. How any contributor orders their
+own work is their own and outside WeForge. What this repository holds is what
+the members share: the decision records, the list of members, the description
+of how WeForge plans, and the specs, plans and evidence of changes whose
+subject is the ecosystem. An audit on 2026-10-28, before this change, of every
+tracked file and of `main`'s history found no credential, address, hostname or
+infrastructure detail. The one private fact is the Radicle ID of
+weforge-internal in the members list, which is an identifier and opens
+nothing, and it stays. Everything else a repository's storage holds publishes
+with it too, every issue, patch and review, so the audit is repeated over all
+of it immediately before the repository is made public, and a closed issue
+that quoted private planning was deleted first.
 
 Published work on architecture decisions supports opening the record.
 Andrew Harmel-Law, in *Facilitating Software Architecture* (chapters 6 and 8),
@@ -108,10 +109,9 @@ decision records that bind more than one repository, the list of members, the
 description of how WeForge plans, and the spec, plan and evidence of each
 change whose home it is.
 
-The operator's planning stays in the outline, and the private work of running
-WeForge stays in weforge-internal. A thing that is nobody else's business has
-its home in one of those; the Commons is where a thing goes once it is
-everyone's.
+The private work of running WeForge stays in weforge-internal, and a
+contributor's own planning stays theirs. The Commons is where a thing goes
+once it is everyone's.
 
 A decision is proposed by the ordinary route: an issue here, or a patch that
 adds a record. Anyone may open either; the delegates accept.

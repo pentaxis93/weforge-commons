@@ -6,6 +6,8 @@ Date: 2026-10-27
 
 Superseded by [ADR 0006](0006-ecosystem-decisions-are-public-in-weforge-commons.md) on 2026-10-28.
 
+Amended 2026-10-29 by [ADR 0007](0007-weforge-s-work-is-planned-in-its-issues.md): the operator's own planning is outside WeForge.
+
 ## Context
 
 WeForge is many repositories: the `weforge` command and the seed's programs,
@@ -29,22 +31,16 @@ WeForge Enhancement Proposals, written in AsciiDoc and drafted as patches.
 Each proved more formal than the planning the operator does, and each
 stalled.
 
-The planning that works happens in the operator's outline: every level of
-planning in one place, from strategy to execution detail, read and written by
-the operator and the agents together. The outline is private and stays so, and
-it holds the planning. Git holds each change's execution record, and a session
-in a member finds there what its work needs. What the ecosystem needs in Git
-beyond that record is narrow: the decision records that bind its repositories,
-the list of members, and the conventions by which work spans them. Because that
-material supports the same private planning, it needs the same visibility. The
-operator's planning of WeForge is intertwined with planning that is nobody
-else's business.
+The operator's own planning is the operator's and outside WeForge. Git holds
+each change's record, and a session in a member finds there what its work
+needs. What the ecosystem needs in Git beyond that record is narrow: the
+decision records that bind its repositories, the list of members, and the
+conventions by which work spans them. When this record was written, that
+material was kept private together with the operator's own planning.
 
-What WeForge publishes about its conventions is a different thing. A public
-commons serves outside readers and contributors; weforge-commons was the first
-attempt at one, and WeForge will need one again. Earlier attempts kept
-confusing private planning with a public commons, and the two need separate
-homes.
+The material WeForge publishes for outside readers needs a home of its own.
+A public commons serves outside readers and contributors; weforge-commons was
+the first attempt at one, and WeForge will need one again.
 
 Three ways to obtain the planning repository were considered:
 

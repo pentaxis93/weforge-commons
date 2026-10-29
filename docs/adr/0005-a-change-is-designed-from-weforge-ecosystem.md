@@ -6,6 +6,8 @@ Date: 2026-10-27
 
 Accepted
 
+Amended 2026-10-29 by [ADR 0007](0007-weforge-s-work-is-planned-in-its-issues.md): the brainstorm starts from a request or an issue and records its brief in the home issue.
+
 ## Context
 
 A session's instructions come from where it starts. Claude Code and Codex load
@@ -31,20 +33,15 @@ somewhere else.
 
 ## Decision
 
-A change on the roadmap is designed from weforge-ecosystem: sessions started
-there fill its focus slots and brainstorm the items that fill them.
+A change is designed from weforge-commons (then weforge-ecosystem).
 
-A session that fills an open focus slot writes a handover brief in the item's
-working branch, and the home repository in the item's first line when the home
-is known, and stops. It proposes the next change, and
-the operator decides when its brainstorm starts.
-
-The brainstorm starts in weforge-ecosystem, in a fresh session, from the
-brief. It settles the home as part of the design and writes the approved spec
-into the home's checkout, committed on a branch named for the change; when the
-home does not exist yet, it writes the spec here, and the spec moves with the
-home's first commit. It rewrites the item's status line and the decision lines
-the design settles, and ends without starting planning.
+The brainstorm starts in weforge-commons, in a fresh session, from a request
+or from the change's issue. It settles the home as part of the design and
+writes the approved spec into the home's checkout, committed on a branch
+named for the change; when the home does not exist yet, it writes the spec
+here, and the spec moves with the home's first commit. It records the brief
+in the home issue, updating it when it exists and opening it when it does
+not, and ends without starting planning.
 
 Planning and execution start fresh in the home, on that branch, as Superpowers
 and the Method direct. Parts in other repositories follow ADR 0003 and
@@ -56,8 +53,8 @@ sessions it takes precedence over the Method's Superpowers integration.
 
 ## Consequences
 
-Each stage starts clean from a handover artifact, the brief and then the spec,
-so every stage has in hand the context it needs.
+Each stage starts clean from a handover artifact, the brief in the home issue
+and then the spec, so every stage has in hand the context it needs.
 
 The instructions live in this repository's [AGENTS.md](../../AGENTS.md), in
 its section "Sessions started here". They apply alike to a person and to an

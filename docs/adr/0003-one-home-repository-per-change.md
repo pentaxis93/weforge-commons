@@ -6,6 +6,8 @@ Date: 2026-10-27
 
 Accepted
 
+Amended 2026-10-29 by [ADR 0007](0007-weforge-s-work-is-planned-in-its-issues.md): the home issue records the home as soon as it is known.
+
 ## Context
 
 Most WeForge changes land in one repository, and that repository holds
@@ -37,9 +39,8 @@ Every piece of work that leaves planning for the Git workflow has exactly one
 home repository. The home is part of the change's design, so the brainstorm,
 where the shape of the change becomes clear, settles it. It may be known
 earlier, even from the moment the idea is written down. The home is written
-where the planning lives as soon as it is known, which for WeForge is the
-item's first line in the operator's outline, and the brainstorm's approved
-spec confirms it.
+in the home issue as soon as it is known, and the brainstorm's approved spec
+confirms it.
 
 The home is the repository where most of the change lands. When the subject is
 the ecosystem itself, the home is this repository: a release that sequences
