@@ -6,6 +6,8 @@ Date: 2026-10-29
 
 Accepted
 
+Amended 2026-10-29 by [ADR 0008](0008-a-change-s-slug-names-it-in-every-tool.md): the short name is the change's slug, which ADR 0008 defines and extends.
+
 ## Context
 
 ADRs 0001 and 0006 placed WeForge's planning in the operator's own planning
@@ -49,7 +51,7 @@ A change has a short name, two or three words in kebab case chosen when its
 issue is opened or, at the latest, in the brainstorm. The name is its branch
 name, the stem of its spec's and plan's filenames after the date, and a label
 on its home issue, so that the same name identifies the change in Git and
-Radicle.
+Radicle. ADR 0008 names it the slug and says where else it appears.
 
 WeForge's public documents describe the work in its issues and leave each
 contributor's own planning to them.

@@ -72,6 +72,7 @@ title states the decision, and the status says whether the record still binds.
 
 | ADR | Title | Status |
 | --- | --- | --- |
+| [0008](docs/adr/0008-a-change-s-slug-names-it-in-every-tool.md) | A change's slug names it in every tool | Accepted |
 | [0007](docs/adr/0007-weforge-s-work-is-planned-in-its-issues.md) | WeForge's work is planned in its issues | Accepted |
 | [0006](docs/adr/0006-ecosystem-decisions-are-public-in-weforge-commons.md) | Ecosystem decisions are public, in weforge-commons | Accepted |
 | [0005](docs/adr/0005-a-change-is-designed-from-weforge-ecosystem.md) | A change is designed from weforge-ecosystem | Accepted |

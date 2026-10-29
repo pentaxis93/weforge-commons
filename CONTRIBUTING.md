@@ -233,4 +233,5 @@ A part worked in another member carries the change's slug in its sub-issue,
 branch and worktree there, not a slug of its own. Once the slug is in Git it
 does not change, because every one of these places depends on it. The change
 `public-planning` introduced the convention, and `landmark-slugs` made it the
-slug, as ADR 0008 records.
+slug, as [ADR 0008](docs/adr/0008-a-change-s-slug-names-it-in-every-tool.md)
+records.
