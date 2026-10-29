@@ -1,4 +1,4 @@
-# A landmark's slug names it in every tool
+# A change's slug names it in every tool
 
 Date: 2026-10-29. Status: draft, for the operator's approval. Home: weforge-commons. Slug: `landmark-slugs`.
 
@@ -7,26 +7,26 @@ Date: 2026-10-29. Status: draft, for the operator's approval. Home: weforge-comm
 The change `public-planning` gave every WeForge change a short name: two or
 three kebab-case words that are its branch name, the stem of its spec's and
 plan's filenames after the date, and a label on its home issue. One change
-carries it. Every other piece of work in flight is referred to by its title, by
-an ordinal inside its parent, or by whichever name its branch happened to get,
+carries it. Every other change in flight is referred to by its title, by an
+ordinal inside a larger unit, or by whichever name its branch happened to get,
 and the references are prose: cumbersome to write, easy to get wrong, and
-different in every tool. A piece of work that goes into a focus slot should
-click in by one name.
+different in every tool. Work that is pointed at should be pointed at by one
+name, the way a landmark is.
 
 This change finishes what `public-planning` started. It makes the name, the
-slug, the one name by which work is pointed at in Git, in Radicle and in any
-planning record that refers to it; assigns slugs to the work now in flight;
-and puts the rule where sessions act, so that every change from now on carries
-its slug from the moment it is named.
+slug, the one name by which a change is pointed at in Git, in Radicle and in
+any record that refers to it; assigns slugs to the changes now in flight; and
+puts the rule where sessions act, so that every change from now on carries its
+slug from the moment it is named.
 
 ## Goals
 
-- One name, used unchanged, points at a piece of work in every tool: a branch,
-  a worktree, a spec and plan filename, an issue label, and a search term.
+- One name, used unchanged, points at a change in every tool: a branch, a
+  worktree, a spec and plan filename, an issue label, a body line, and a
+  search term.
 - A session in any member meets the rule at the moments it applies, in the
   Method's own instructions, without having to read this repository.
-- Every piece of work in flight that is navigated to carries a slug when the
-  change is done.
+- Every change in flight carries its slug when this change is done.
 
 ## Non-goals
 
@@ -37,8 +37,8 @@ its slug from the moment it is named.
   path of least resistance; no check polices it.
 - Any description, in a public document, of how a contributor orders their
   own work. [ADR 0007](../../adr/0007-weforge-s-work-is-planned-in-its-issues.md)
-  keeps that outside WeForge. A planning record that refers to WeForge's work
-  uses the slug, and that is its own affair.
+  keeps that outside WeForge. A record that refers to a change points at it by
+  its slug, and what else that record names is its own affair.
 
 ## Anti-goals
 
@@ -49,13 +49,18 @@ its slug from the moment it is named.
   depends on it.
 - A slug that false-advertises. A slug names the thing, not its state, its
   ordinal or its parent, as Hewitt advises for any name.
+- Two slugs on one thing. A branch, a worktree and a filename can hold one
+  name; an issue that carried two slug labels could not say which names its
+  branch.
 
 ## Constraints
 
-- Radicle issues have free-text labels and no relation between issues, so the
-  slug is a label and nothing more. [ADR 0004](../../adr/0004-a-sub-issue-is-worked-from-its-home.md)'s
-  marks stay as they are; the slug label joins the `sub-issue` label on a
-  sub-issue, it does not replace it.
+- Radicle issues have free-text labels and no relation between issues, so a
+  label alone cannot be told from any other label. The slug is therefore both
+  a label, for the issue list and label search, and a body line, for a reader
+  of the issue. [ADR 0004](../../adr/0004-a-sub-issue-is-worked-from-its-home.md)'s
+  marks stay as they are; the slug joins the `sub-issue` label and the
+  "Part of" line on a sub-issue, it does not replace them.
 - The Method's worktree rule names a worktree `<repository>/<name>`; the slug
   is that name.
 - The rule binds every member, so its record is an ADR here, and its
@@ -88,25 +93,44 @@ The operator chose approach 2.
 
 ### The rule
 
-A landmark is any piece of work that is navigated to: it can be worked by a
-session, hold a next step, stand as another piece of work's prerequisite, or
-be put in front of someone as what to do next. Every landmark has a slug,
-chosen when the landmark is first written down, which is before any issue,
-branch or spec exists. A change under the Method is a landmark; so is a larger
-unit the change belongs to when work is navigated by that unit.
+Every change has a slug: two or three words in kebab case. It names the thing,
+not its state or its place in a larger unit; it pairs the change's subject with
+its point, as `public-planning` and `landmark-slugs` do, rather than an action
+with an object, as `fix-labels` or `update-method` would, since the latter
+collide across members over time. Slugs form one flat namespace: a slug is
+unique across every WeForge repository and every record that uses it, and
+carries no prefix from any larger unit. Once a slug is in Git it does not
+change.
 
-A slug is two or three words in kebab case. It names the thing, not its state
-or its place in a parent. Slugs form one flat namespace: a slug is unique
-across every WeForge repository and every record that uses it, and carries no
-prefix from any parent. Once a slug is in Git it does not change.
+The slug is chosen when the change is first named, and at the latest in its
+brainstorm. Anyone may open an issue without one: an issue states a problem or
+a request, and becomes a change's home issue when the change is brainstormed
+from it. The brainstorm chooses the slug if none was chosen before, and puts
+it on the home issue.
+
+A larger unit of work that a record navigates by, such as a stage or an arc
+of changes, has a slug of its own by the same rules when it has an issue or a
+record of its own. A change's slug and its unit's slug never meet: a change's
+branch, worktree, spec and plan carry the change's slug alone, and an issue
+carries the slug of the one change or unit it is the issue of.
 
 In Git and Radicle the slug is:
 
 - the branch name, and the worktree name under the Method's worktree rule;
 - the stem of the spec's and plan's filenames after the date;
-- a line in the spec's header, `Slug: `name``, as this spec carries;
+- a line in the spec's header, `Slug:` followed by the slug in code, as this
+  spec's header carries;
 - a label on the home issue and on every sub-issue of the change, so that one
-  label search in any member finds every part of the change.
+  label search in any member finds every part of the change;
+- a body line `Slug: <slug>` on the home issue and on every sub-issue, so
+  that a reader of the issue, who cannot tell a slug label from any other
+  label, finds the slug without guessing; on a sub-issue it follows the
+  "Part of" line of ADR 0004.
+
+A part worked in another member is worked under the change's slug: its
+sub-issue, branch and worktree in that member carry the change's slug, not a
+slug of their own, and a session that starts on a sub-issue reads the slug
+from the sub-issue's body line.
 
 The word is "slug". The public documents say "slug" where they now say "short
 name", so that one term has one meaning, as Khononov requires of a ubiquitous
@@ -117,9 +141,11 @@ named as its first example; this change is the second.
 
 - **`CONTRIBUTING.md`**, "Filing an issue here": the paragraph "A change has a
   short name" becomes the paragraph on slugs, stating the rule above as it
-  binds a contributor: the slug, when it is chosen, where it appears, that it
-  labels sub-issues as well as the home issue, and that it does not change.
-- **ADR 0008**, "A landmark's slug names it in every tool": the decision in
+  binds a contributor: what a slug is, when it is chosen, where it appears,
+  that it labels and names sub-issues as well as the home issue, and that it
+  does not change. The sub-issue form in "Home issues and sub-issues" gains
+  the body line.
+- **ADR 0008**, "A change's slug names it in every tool": the decision in
   Nygard's form, citing the three passages below. ADR 0007's paragraph on the
   short name gets a dated note pointing at ADR 0008, in the manner ADR 0007
   itself established for amendments. [README.md](../../../README.md) indexes
@@ -128,53 +154,59 @@ named as its first example; this change is the second.
   `methodologies/superpowers/`), as a sub-issue of this change: the operative
   lines at the moments they apply. In `brainstorming.md`, the spec carries the
   slug in its header, takes its filename stem from it and is committed on the
-  branch named for it; the home issue is labelled with it. In `planning.md`,
-  the plan takes its stem from the slug. In `working.md`, the worktree's name
-  is the slug. Wherever a sub-issue is opened, it is labelled with the slug.
-  The exact wording and placement are the builder's.
+  branch named for it; the home issue gets the slug as label and body line.
+  In `planning.md`, the plan takes its stem from the slug. In `working.md`,
+  the worktree's name is the slug, read from the spec's header or, on a
+  sub-issue, from the issue's body line. Wherever a sub-issue is opened, it
+  gets the slug as label and body line. The exact wording and placement are
+  the builder's.
 
 ### The retroactive pass
 
-Every landmark in flight gets a slug. The executing session proposes the
-table, one line per landmark with its proposed slug and the Git names it
-already has, and the operator approves it before any label is applied. The
-rules for choosing:
+Every change in flight gets a slug. The plan carries the table, one line per
+change with its proposed slug, the Git names it already has and the issues it
+touches, so that the operator approves the plan and the table in one reading.
+The rules for choosing:
 
 - Where a branch or a spec stem already exists, that name is the slug, so that
-  nothing on disk is renamed. Where the two differ, the branch name wins,
-  since the branch is what sessions and worktrees are named after; the spec
-  and plan keep their filenames.
+  the retroactive pass renames as little as possible. Where the two differ,
+  the branch name wins, since the branch is what sessions and worktrees are
+  named after. A spec or plan not yet merged to `main` is renamed on its
+  branch, with `git mv`, to the slug's stem, and gets the `Slug:` header
+  line, so that it does not drift from its branch for good when it merges. A
+  spec or plan already on `main` keeps its filename.
 - Where no Git presence exists yet, the slug is chosen now and used when the
   branch, spec and issue appear.
-- Finished work is left alone, unless something in flight still points at it,
-  in which case it gets the slug of its spec stem.
+- Finished work is left alone. Where something in flight still points at a
+  finished change, the referring record uses the finished change's spec stem
+  as its slug; no closed issue is labelled and no merged file is renamed.
 
 Applying the table means labelling each open home issue and sub-issue in each
-member with its slug. Labelling is an issue edit, not a patch, so the pass
-needs no patch in any member other than the Method's; the home issue here
-lists each member whose issues it touches.
+member with its slug and adding the body line. Labelling is an issue edit, not
+a patch, so the pass needs no patch in any member other than the Method's and
+those whose unmerged spec or plan is renamed; the home issue here lists each
+member whose issues or branches it touches.
 
 ### Parts and order
 
-1. weforge-commons, the home: `CONTRIBUTING.md`, ADR 0008, the note in
-   ADR 0007, the README index, this spec and its plan, and the evidence.
-2. weforge-method, a sub-issue: the integration's lines.
-3. The retroactive pass across the members, from the home, after the operator
-   approves the table.
+1. weforge-commons, the home, prepared on the `landmark-slugs` branch:
+   `CONTRIBUTING.md`, ADR 0008, the note in ADR 0007, the README index, this
+   spec and its plan with the retroactive table.
+2. weforge-method, a sub-issue: the integration's lines, merged to its `main`.
+3. The retroactive pass across the members, from the home, as the approved
+   table says.
+4. The evidence recorded here, and the home's patch merged to `main`.
 
 One session works every part from the home. The change is complete when
 `CONTRIBUTING.md` and ADR 0008 are on `main` here, the Method's change is on
-its `main`, and every landmark in flight that has an issue carries its slug
-label.
+its `main`, and every change in flight that has an issue carries its slug as
+label and body line.
 
 ## Left to the builder
 
 - The wording of `CONTRIBUTING.md`, ADR 0008 and the Method's lines, within
   what this document fixes.
-- The retroactive table, proposed for the operator's approval.
-- Where in `brainstorming.md` the home-issue label is stated, given that the
-  home issue may be opened before the brainstorm by someone else: the rule is
-  that the brainstorm labels it if it is not labelled yet.
+- The retroactive table, carried in the plan for the operator's approval.
 
 ## Library
 
