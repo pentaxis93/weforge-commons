@@ -1,6 +1,6 @@
 # A change's slug names it in every tool
 
-Date: 2026-10-29. Status: draft, for the operator's approval. Home: weforge-commons. Slug: `landmark-slugs`.
+Date: 2026-10-29. Status: approved by the operator on 2026-10-29. Home: weforge-commons. Slug: `landmark-slugs`.
 
 ## Intent
 
