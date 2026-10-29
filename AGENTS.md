@@ -4,8 +4,8 @@ weforge-commons, WeForge Commons, is the public planning home of the WeForge
 ecosystem, the Radicle repositories in which WeForge's agents develop under
 shared rules. It holds the decision records that bind more than one of those
 repositories, in [docs/adr/](docs/adr/); the list of members, in
-[README.md](README.md); how WeForge plans, in
-[docs/planning.md](docs/planning.md); and the instructions, below, by which a
+[README.md](README.md); the conventions a contributor follows, in
+[CONTRIBUTING.md](CONTRIBUTING.md); and the instructions, below, by which a
 change is designed from here. Each project whose home is this repository keeps
 its spec and plan in `docs/superpowers/specs/` and `docs/superpowers/plans/`
 and its evidence in `docs/evidence/`, on `main`. A change here is good when a

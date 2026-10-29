@@ -2,14 +2,14 @@
 
 WeForge develops in many Radicle repositories, and some of its decisions bind
 more than one of them. WeForge Commons, the public repository weforge-commons,
-is where those decisions are recorded and the planning home of the ecosystem.
+is where those decisions are recorded.
 It holds the decision records that bind more than one repository, the list of
-the repositories that belong to the ecosystem, the description of how WeForge
-plans, and the instructions by which a change is designed from here. It is
+the repositories that belong to the ecosystem, the conventions a contributor
+follows, and the instructions by which a change is designed from here. It is
 read by anyone reading or contributing to a member, by the operator, who runs
-WeForge, and by the operator's agents working in any member. To learn how a
-change moves from planning into the members, read
-[How WeForge plans](docs/planning.md); to read a decision, start from the
+WeForge, and by the operator's agents working in any member. To learn how
+WeForge's work is planned and how a change reaches the members, read
+[CONTRIBUTING.md](CONTRIBUTING.md); to read a decision, start from the
 index below or the records in [docs/adr/](docs/adr/).
 
 Clone the repository with `rad clone rad:z4AwmzGV2fgzyck7sCvy8cwNqeJpY`, or

@@ -126,7 +126,7 @@ Every member's `AGENTS.md` carries the sentence:
 A member's public documents state the rules its own contributors follow,
 because a contributor reads the member, and link the record here. The record
 is the source; the member's document is where the reader looks. The sub-issue
-rule of ADR 0004 is stated publicly in [docs/planning.md](../planning.md), in
+rule of ADR 0004 is stated publicly in [CONTRIBUTING.md](../../CONTRIBUTING.md), in
 "Home issues and sub-issues".
 
 A reference to the record gives its reader a way to reach it: the Radicle ID,
@@ -150,7 +150,7 @@ a public home.
 
 The repository's identity is revised to the name weforge-commons and public
 visibility, registered with WeForge's seed, and seeded by the delegates' nodes.
-Its README, `AGENTS.md` and `docs/planning.md` describe it as WeForge Commons,
+Its README, `AGENTS.md` and `CONTRIBUTING.md` describe it as WeForge Commons,
 public, with the route to propose a decision.
 
 The old weforge-commons is renamed weforge-commons-attic, the attic's README

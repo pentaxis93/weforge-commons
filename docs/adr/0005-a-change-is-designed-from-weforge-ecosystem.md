@@ -67,5 +67,5 @@ The Method's Superpowers integration is unchanged. Taking the session rule
 into it, for every project that works under the Method, is a later Method
 decision.
 
-A member's reader learns from [docs/planning.md](../planning.md) that a change
+A member's reader learns from [CONTRIBUTING.md](../../CONTRIBUTING.md) that a change
 arrives in a member as a branch holding a spec, or as a sub-issue.

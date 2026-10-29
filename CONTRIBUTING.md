@@ -1,51 +1,41 @@
-# How WeForge plans
+# Contributing to WeForge
 
-WeForge develops in many Radicle repositories, its members, which the
-[README](../README.md) lists. Most changes land in one of them; some span
-several, and some decisions bind them all. This page is for whoever works in a
-member, a person or an agent. It explains where WeForge's planning happens, how
-a change that spans repositories is held together, how to tell an issue that
-may be worked on its own from one that may not, where a decision is recorded,
-how a change reaches a member, and what belongs in this repository's issues.
-Each rule is decided in a record in [docs/adr/](adr/), linked where it
-applies, and the record governs wherever this page and a record differ.
+WeForge develops in many public Radicle repositories, the members listed in
+[README.md](README.md). Each member is owned by its delegates. Anyone may
+contribute by opening an issue or sending a patch, which the delegates accept.
+This document holds the conventions that span the members. Each convention is
+decided in a record in [docs/adr/](docs/adr/), linked where it applies, and the
+record governs wherever this document and a record differ.
 
-## Where planning happens
+## How WeForge is planned
 
-WeForge's planning happens in the operator's outline. The operator runs
-WeForge, and the outline holds every level of the operator's planning in one
-place, from strategy to execution detail. It is private: only the operator and
-the operator's agents read and write it. WeForge Method names no planning
-tool, because it serves WeForge projects generally and many of the sessions it
-guides cannot reach the outline.
-
-The outline holds the planning, and Git holds each change's execution record:
-its issues, spec, plan, patches and evidence. A change's status lives in the
-outline as one line with a link to the change's home issue. A session in a
-member finds everything its work needs in Git and records what it does there.
-When some execution detail of a change has nowhere to go, give it a place in
-the change's home repository; the planning stays in the outline.
+WeForge's work is planned in its issues. Each member's issues hold its work,
+and this repository's issues hold the work that spans members or concerns the
+ecosystem itself. Anyone may pick up an issue, open one, or send a patch, in
+whatever order they choose; how a contributor orders their own work is their
+own affair, and WeForge Method names no planning tool. Git holds each change's
+record: its issues, spec, plan, patches and evidence.
 
 ## One home per change
 
-Every change that leaves planning for the Git workflow has exactly one home
-repository, as [ADR 0003](adr/0003-one-home-repository-per-change.md) decides.
+Every change has exactly one home repository, as
+[ADR 0003](docs/adr/0003-one-home-repository-per-change.md) decides.
 The home is the repository where most of the change lands. When the subject is
 the ecosystem itself, such as a convention every member adopts, a release that
 sequences every component's release or a migration that touches every member,
 the home is weforge-commons. A change whose substance is private infrastructure
 or the private work of running WeForge has its home in weforge-infra or
 weforge-internal, even when it touches more than one repository, as
-[ADR 0006](adr/0006-ecosystem-decisions-are-public-in-weforge-commons.md)
+[ADR 0006](docs/adr/0006-ecosystem-decisions-are-public-in-weforge-commons.md)
 decides, and its spec, plan and evidence stay there. A spec staged on a branch
 here while its home does not exist yet, as
-[ADR 0005](adr/0005-a-change-is-designed-from-weforge-ecosystem.md) allows, is
+[ADR 0005](docs/adr/0005-a-change-is-designed-from-weforge-ecosystem.md) allows, is
 for a public home.
 
 The home is part of the change's design, so the brainstorm settles it, and it
-may be clear earlier. The item's first line in the outline names the home as
-soon as it is known, and the brainstorm's approved spec confirms it. A session
-in a member therefore works a change already placed there. When that change
+may be clear earlier. The home issue names the home as soon as it is known,
+and the brainstorm's approved spec confirms it. A session in a member
+therefore works a change already placed there. When that change
 turns out to reach other repositories, the session takes it back to
 weforge-commons, where its home and its parts are settled. The first session
 that starts on a change opens the home issue. When the brainstorm then settles
@@ -69,17 +59,13 @@ A member's checks prove its part, not the change. Whoever closes the last part
 goes to the home issue, checks that every listed part is closed and that the
 home's own completion condition is met with its evidence recorded, and only
 then closes the home issue. A change that spans repositories is finished when
-its home issue is closed. When the closer can reach the outline, it also
-rewrites the change's status line there and releases its place in the
-outline's current focus; otherwise the closed home issue is the signal, and
-the next session started in weforge-commons that finds it closed updates the
-outline.
+its home issue is closed.
 
 ## Home issues and sub-issues
 
 Radicle issues have a title, a body and free-text labels, and no relation
 between a parent issue and its parts, so
-[ADR 0004](adr/0004-a-sub-issue-is-worked-from-its-home.md) builds the mark
+[ADR 0004](docs/adr/0004-a-sub-issue-is-worked-from-its-home.md) builds the mark
 from a label and a body line. A home issue needs no mark; only sub-issues are
 marked. A sub-issue carries both of these:
 
@@ -117,12 +103,12 @@ without reading the home issue.
 ## Where decisions are recorded
 
 Where a decision is recorded depends on what it binds, as
-[ADR 0001](adr/0001-ecosystem-decisions-live-in-weforge-ecosystem.md) decides
-and [ADR 0006](adr/0006-ecosystem-decisions-are-public-in-weforge-commons.md)
+[ADR 0001](docs/adr/0001-ecosystem-decisions-live-in-weforge-ecosystem.md) decides
+and [ADR 0006](docs/adr/0006-ecosystem-decisions-are-public-in-weforge-commons.md)
 carries forward:
 
 - A decision that binds more than one WeForge repository is an ADR in
-  [docs/adr/](adr/) of this repository. The [README](../README.md) indexes
+  [docs/adr/](docs/adr/) of this repository. The [README](README.md) indexes
   every record, newest first, with its status.
 - A decision contained in one repository is an ADR in that repository's own
   `docs/adr/`.
@@ -149,7 +135,7 @@ an ecosystem record does not depart silently: it proposes a new record here
 first. A repository's own decisions and the Method's stay in their own series.
 
 This repository is public, as
-[ADR 0006](adr/0006-ecosystem-decisions-are-public-in-weforge-commons.md)
+[ADR 0006](docs/adr/0006-ecosystem-decisions-are-public-in-weforge-commons.md)
 decides, so anyone can read the record and its reasoning. Anyone may propose a
 decision, or a change to one, by opening an issue or a patch here, and the
 repository's delegates accept it. A member's public documents state the rules
@@ -164,9 +150,9 @@ ADR.
 ## How a change arrives
 
 A change is designed from weforge-commons, as
-[ADR 0005](adr/0005-a-change-is-designed-from-weforge-ecosystem.md) decides
+[ADR 0005](docs/adr/0005-a-change-is-designed-from-weforge-ecosystem.md) decides
 and the
-[instructions for sessions started there](../AGENTS.md#sessions-started-here)
+[instructions for sessions started there](AGENTS.md#sessions-started-here)
 describe. The change is brainstormed there, because a session started in
 weforge-commons can reach every member and so can split a change or settle
 its home, and a session started in a member sees only that member. The change
@@ -198,3 +184,23 @@ report that plainly belongs to one member is filed in that member instead.
 Either kind is filed with `rad issue open` in a checkout of this repository.
 Give it a title that states the work or the problem, and a body that says what
 is wanted and what completes it.
+
+**A change's brief is its home issue's body.** A change's issue has two
+moments. Anyone may open it before a brainstorm, stating the problem or the
+request and what would complete it; a fresh session can brainstorm the change
+from that issue alone. When the brainstorm ends, the session records in the
+home issue what the design settled: the home, the parts in each repository
+and their order, the completion condition, and the spec's path on its branch
+in the home. It updates the home issue with `rad issue edit` when it exists
+and opens it when it does not. When the home differs from the repository of
+the issue the brainstorm started from, the session records the brief in the
+home issue and closes or relabels the first issue as "One home per change"
+describes. In a public home, the spec becomes public with the change's patch;
+until then the brief stands on its own.
+
+**A change has a short name.** Two or three words in kebab case, chosen when
+its issue is opened or, at the latest, in the brainstorm. It is the change's
+branch name, the stem of its spec's and plan's filenames after the date, and
+a label on its home issue, so that the same name means the same change in Git
+and in Radicle. The change that introduced this convention is
+`public-planning`.
