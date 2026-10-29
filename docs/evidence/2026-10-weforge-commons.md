@@ -88,13 +88,14 @@ the README indexed it.
 
 The first patch for the documents, `ff121f6c5ecc625fde8ea9a149a3e4e119556300`,
 had a fresh review at the most capable tier. One of its findings was critical:
-a verification line in the plan named a private outline item that the spec
-does not name. The other findings were ADR 0006's count of public members,
-its silence on ADR 0001's "separate public commons" clause, an audit claim
-that the plan's own host paths contradicted, and smaller ones; all were fixed.
-A Radicle patch object keeps every revision's head as a commit parent, so a
-new revision would have kept the faulty commit reachable. The patch was
-therefore deleted (`rad patch delete` and the removal of its head ref).
+a verification line in the plan disclosed information from the operator's
+planning record that the spec does not name. The other findings were ADR
+0006's count of public members, its silence on ADR 0001's "separate public
+commons" clause, an audit claim that the plan's own host paths contradicted,
+and smaller ones; all were fixed. A Radicle patch object keeps every
+revision's head as a commit parent, so a new revision would have kept the
+faulty commit reachable. The patch was therefore deleted (`rad patch delete`
+and the removal of its head ref).
 
 Because a node serves any object it holds by ID (Step 1), the deleted issue's
 and patch's objects were pruned on every node after the final review:
@@ -133,7 +134,8 @@ archived patch's head and the Radicle refs) and its whole history,
   plan's host paths, node aliases and commands, and a scratch-quota note
   already on `main`; they open nothing. No IPv4 or IPv6 address matched.
 - Every issue, patch, revision description, review and comment was read in
-  full. They describe repository work. None quotes the outline's strategy.
+  full. They describe repository work. None quotes the operator's planning
+  record.
 
 Nothing was found, so nothing was held for the operator.
 
@@ -219,31 +221,9 @@ A search of every repository's `rad/main` for "private repository" beside this
 repository's ID, ADR texts excepted, now finds only plans and the earlier
 evidence record, which quote the old wording as history.
 
-## Step 7: The outline
+## Step 7: The operator's own records
 
-The new item and its decision lines were created under WeForge › Development,
-and its mirror replaced Resolve Gazette's repository boundaries in the visible
-focus slot. That item keeps its place under Gazette and is a candidate again
-at the next refill.
-
-A search for weforge-ecosystem and for this repository's ID found 17 nodes.
-Each node stating weforge-ecosystem as current fact was rewritten to name
-weforge-commons:
-
-- the ADR 0001 line under WeForge command and seed, which also lost
-  "(private)";
-- the three ADR 0002 citations;
-- the Gazette boundaries status line;
-- the two bullets that send the next session to the `nix-config-design`
-  branch;
-- the two decision lines under Create the ecosystem planning repository that
-  the spec names, now saying the repository went public and that issue
-  b574f029 was removed first;
-- that item's three decision lines about this repository's `AGENTS.md`;
-- that item's closed status line, whose open seeding request is now done.
-
-After the rewrite, the remaining matches are "formerly weforge-ecosystem",
-the closed item's title and history, and the new item's own decision line.
+This step was the operator's own; the operator's own records were updated.
 
 ## Left for the operator
 

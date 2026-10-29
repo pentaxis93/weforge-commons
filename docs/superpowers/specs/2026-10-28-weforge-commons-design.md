@@ -22,24 +22,24 @@ and one of the "public documents" ADR 0004 names, the Method's
 `weforge:radicle` skill, lives in weforge-method, which is private.
 
 The operator's judgment on reading the report: the reason for keeping the
-planning repository private no longer holds. The private planning that ADR
-0001 protects lives in the operator's outline, which stays private. What this
-repository holds is what the members share: the decision records, the list of
-members, the description of how WeForge plans, and the specs, plans and
-evidence of changes whose subject is the ecosystem. Nothing in it is private.
-An audit on 2026-10-28 of every tracked file found no credential, address,
-hostname or infrastructure detail; the only private fact is the Radicle ID of
-weforge-internal in the members list, which is an identifier and opens
-nothing. The repository's Radicle storage holds one branch, `main`; the
-design branch of a later change exists only in the local checkout. The
-repository is therefore a commons, and the operator wants it named one.
+planning repository private no longer holds. The operator's own records stay
+private and outside WeForge. What this repository holds is what the members
+share: the decision records, the list of members, the description of how
+WeForge plans, and the specs, plans and evidence of changes whose subject is
+the ecosystem. Nothing in it is private. An audit on 2026-10-28 of every
+tracked file found no credential, address, hostname or infrastructure detail;
+the only private fact is the Radicle ID of weforge-internal in the members
+list, which is an identifier and opens nothing. The repository's Radicle
+storage holds one branch, `main`; the design branch of a later change exists
+only in the local checkout. The repository is therefore a commons, and the
+operator wants it named one.
 
 A repository's issues, patches and reviews publish with it. This repository
 has three issues and nine patches, all by babbie. Two issues and every patch
 describe the work recorded on `main`. The third, b574f029 "Proposed ADRs from
 weforge-work's roadmap ledger", closed and declined, summarises seven
-proposals against the outline's strategy and quotes fragments of it. It is
-deleted before the repository goes public, as The repository below records.
+proposals and quotes the operator's planning record. It is deleted before
+the repository goes public, as The repository below records.
 
 This design makes the ecosystem's record public under the name
 weforge-commons, records the decision as an ADR that supersedes ADR 0001's
@@ -63,16 +63,16 @@ retires the dormant first attempt at a commons.
 - Carrying anything from the old weforge-commons into the new. Its
   Collaboration Protocol 0.1.0, its Spec Kit constitution and skills, and its
   open patch and issue stay in the attic's history.
-- Making the outline, weforge-internal or any other private thing public. The
-  outline keeps every level of the operator's planning; weforge-internal
-  keeps the private work of running WeForge.
+- Making weforge-internal or any other private thing public. The operator's
+  own records stay private; weforge-internal keeps the private work of
+  running WeForge.
 - Deciding now whether conventions WeForge publishes for outside use, such as
   a protocol, live here too. ADR 0001 sent them to "a public commons"; this
   repository is now one, and whether such an artifact belongs here or in a
   home of its own is decided when one exists.
 - A reply to the Gazette, a contributor-relations process, or any machinery
   beyond the ordinary Radicle issue and patch.
-- Changing the Method's Superpowers integration or the outline's rules.
+- Changing the Method's Superpowers integration.
 - Making weforge-method public. ADR 0004 counts the Method's `weforge:radicle`
   skill among the public documents that state the sub-issue rule, and the
   Method is a private repository: its skills reach the operator's hosts, not
@@ -188,9 +188,8 @@ Two decisions were taken in the brainstorm, each from three alternatives.
 
 - **A. This one, renamed and made public.** Keeps the ID that seven members'
   `AGENTS.md`, weforge's two Status notes, the Method's ADR 0014, the
-  sub-issue convention and the outline's decision lines already cite, and
-  under which the live home issues exist. The old weforge-commons retires as
-  weforge-commons-attic.
+  sub-issue convention already cite, and under which the live home issues
+  exist. The old weforge-commons retires as weforge-commons-attic.
 - **B. The old weforge-commons, emptied and refilled.** Keeps the ID that
   app.radicle.xyz links, but inherits a history and name that mislead (the
   reason ADR 0001 rejected adapting weforge-proposals) and forces a change
@@ -225,14 +224,14 @@ the operator has had open since 2026-10-27.
 Before the revision, the plan repeats the audit over everything the storage
 holds, in babbie's Radicle storage for the repository under `rad path`: the
 refs `git ls-remote rad` lists, the whole history behind each of them with
-`git log --all --full-history -p`, so commit messages and past diffs are
-read and not only the tips' trees, and every issue, patch and review,
-searched for credentials, addresses, hostnames and infrastructure detail and
-read for fragments of the outline. The result is recorded in the evidence
-file. The audit of 2026-10-28 over `main`'s full history found only
+`git log --all --full-history -p`, so commit messages and past diffs are read
+and not only the tips' trees, and every issue, patch and review, searched for
+credentials, addresses, hostnames and infrastructure detail and read for
+references to the operator's planning record. The result is recorded in the
+evidence file. The audit of 2026-10-28 over `main`'s full history found only
 weforge-internal's Radicle ID, which stays: the members list records the
-rule's answers, and a private repository's ID opens nothing. Patch 276bbf2,
-an open duplicate of a merged patch, is archived.
+rule's answers, and a private repository's ID opens nothing. Patch 276bbf2, an
+open duplicate of a merged patch, is archived.
 
 Issue b574f029 is deleted before the revision, by the operator's decision of
 2026-10-28, and before the repository is seeded anywhere it is not already:
@@ -247,11 +246,10 @@ reaches them, and the evidence says which. A search for a distinctive phrase
 from the issue across every ref and every collaborative object, on each
 node, confirms the result. Editing the issue was not an option, because an
 edit adds to an issue's history and the original text publishes with it;
-publishing it as it is was declined, because the fragments are the
-outline's thinking, which this change leaves private. The decision the
-issue recorded, that the seven proposals were declined, is already in the
-outline, and the decision line there is rewritten to say the issue was
-removed before the repository went public.
+publishing it as it is was declined, because it quotes the operator's
+planning record.
+The operator's own records were updated. The decision that the seven
+proposals were declined remains in the evidence of the earlier change.
 
 The local checkout holds a branch the storage does not, `nix-config-design`,
 with its worktree: the approved spec of "Create the configuration repository
@@ -274,9 +272,8 @@ commands, `git worktree repair` for the worktrees attached to each
 (`nix-config-design` and the branch of this change are attached to this
 one), the worktrees directory under `/var/mnt/scratch/worktrees` renamed to
 match, and the harness's per-project memory directory, whose name derives
-from the checkout's path, moved with it. The outline's bullets that send the
-next session to `weforge-ecosystem, branch nix-config-design` are rewritten
-to the new path.
+from the checkout's path, moved with it. The operator's own records were
+updated.
 
 ### ADR 0006
 
@@ -301,10 +298,9 @@ Its Decision:
   anyone may read: the decision records that bind more than one repository,
   the list of members, the description of how WeForge plans, and the spec,
   plan and evidence of each change whose home it is.
-- The operator's planning stays in the outline, and the private work of
-  running WeForge stays in weforge-internal. A thing that is nobody else's
-  business has a home in one of those; the Commons is where a thing goes
-  once it is everyone's.
+- The operator's own records stay private, and the private work of
+  running WeForge stays in weforge-internal. The Commons is where a thing
+  goes once it is everyone's.
 - A decision is proposed by the ordinary route: an issue here, or a patch
   that adds a record. Anyone may open either; the delegates accept.
 - Every member's `AGENTS.md` carries the sentence: "Decisions that bind more
@@ -363,8 +359,7 @@ refers to weforge-commons.
   gains the boundary from ADR 0006: a change whose substance is private has
   a private home. "Home issues and sub-issues" keeps the rule and drops its
   last sentence, which says a home here is out of reach of nodes without
-  access. The name changes throughout. "Where planning happens" is
-  unchanged: the outline is private and stays so.
+  access. The name changes throughout.
 - `checks/check.py` changes only if the README's new column needs it.
 
 ### Parts in other repositories
@@ -421,38 +416,9 @@ pointer, once changed, names a repository that exists under that name.
    rewritten so that it is true. Neither is a member; each is worked from
    `rad/main` in a worktree, and weforge-proposals' flake check runs.
 
-### The outline
+### The operator's own records
 
-The change is an item under WeForge › Development, "Make the ecosystem's
-record public as WeForge Commons (home: weforge-commons)", with its
-decision lines and one status line. By the operator's decision of
-2026-10-28 it takes the visible focus slot: its mirror replaces the mirror of
-"Resolve Gazette's repository boundaries" under Current focus › Execution
-priorities, and the decision line there is rewritten to say so. "Resolve
-Gazette's repository boundaries" keeps its status line and its place under
-Gazette; it loses only its mirror, and it is a candidate again at the next
-refill, chosen by the outline's rule like any other. Under "Create the
-ecosystem planning repository", the decision line that says the repository
-is private, and the one that says weforge-commons stays dormant and cites
-issue b574f029, are rewritten to today's truth with a pointer to this item,
-the second saying the issue was removed before the repository went public.
-Every other node that states weforge-ecosystem as current fact is rewritten
-by the outline's snapshot rule; those found on 2026-10-28, besides the
-item's own decision lines that say "weforge-ecosystem's AGENTS.md" and "a
-session started in weforge-ecosystem": the ADR 0001 line under WeForge
-command and seed, which also says "(private)"; the ADR 0002 citations under
-Reliable autonomous development, under Gazette › Permanent publication ›
-Have the Gazette guest follow gazette-works' trunk, and in the cockpit
-branch's handover brief; "No weforge-ecosystem record filed" under Resolve
-Gazette's repository boundaries; and the two bullets under Create the
-configuration repository that send the next session to the
-`nix-config-design` branch here. The builder searches the outline for the
-name and the ID before and after. Whoever closes the last part rewrites the
-status line, removes the mirror and refills the slot by the outline's rule.
-
-The brainstorm that wrote this design creates the item, its decision and
-status lines and the mirror once the design is approved, and before planning
-starts.
+The operator's own records were updated.
 
 ### Order and completion
 
@@ -464,8 +430,8 @@ documents here (one patch: ADR 0006, README, AGENTS.md, planning.md, this
 spec on `main`), which can then state the attic's retirement date as a
 fact; then this repository's identity revision, registration and seeding;
 then the seven member parts and the two retired repositories' notices, in
-any order; then the outline; then the evidence file. One session works
-every part from the home, as the ecosystem repository's own change was
+any order; then the evidence file. One session works every part from the
+home, as the ecosystem repository's own change was
 worked. The README's word "public" is written one step ahead of the
 revision that makes it true, and the evidence patch, last, records the
 revision's acceptance. The checkout rename follows the session, as The
@@ -477,8 +443,7 @@ public is accepted; the repository is registered with the seed and listed in
 the directory at weforge.build; the attic revision is accepted and its README
 says so and its patches are archived; every member's `AGENTS.md`, weforge's
 two Status notes, the Method's three documents and the two retirement
-notices carry the new sentence or note, merged to their `main`; the outline
-is rewritten as above; and
+notices carry the new sentence or note, merged to their `main`; and
 `docs/evidence/2026-10-weforge-commons.md` on `main` records each step with
 its command and observed result, including the audit and both revision IDs.
 

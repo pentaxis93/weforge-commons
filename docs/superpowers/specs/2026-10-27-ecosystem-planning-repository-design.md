@@ -19,11 +19,7 @@ Enhancement Proposals, created 22 October 2026), were each an attempt at the
 same problem and each proved more formal than the planning the operator
 wants to do.
 
-Meanwhile the operator's Dotflowy outline has become the planning surface
-that works: every level of planning in one place, strategy to execution
-detail, conversational, read and written by the operator and the agents
-together. The outline is private and stays so. It is not being replaced,
-projected or duplicated.
+The operator's own records are private and outside the repository.
 
 This design gives the ecosystem a repository for the structures that belong
 in Git, settles how a piece of work that spans repositories is homed, and
@@ -31,19 +27,17 @@ retires the two earlier attempts so one place remains.
 
 The repository is also where WeForge's development is moved along. A session's
 instructions come from where it starts, so the operator, a person or an agent,
-sits in this repository to take the next item off the roadmap and send it on
-its way, and the repository's agent instructions give that session its role.
-That role is the ecosystem seat, named as every seat is, by the repository a
-session sits in (added on 2026-10-27 after the operator's approval of the
-first draft; see The ecosystem seat).
+sits in this repository to move a change along, and the repository's agent
+instructions give that session its role. That role is the ecosystem seat,
+named as every seat is, by the repository a session sits in (added on
+2026-10-27 after the operator's approval of the first draft; see The ecosystem
+seat).
 
 The repository is private, and that is a decision, not a default. The
 operator's planning of WeForge is intertwined with planning that is nobody
-else's business, and the outline already serves that: a private store
-reachable from every environment, the private ones and the agents working in
-public repositories alike. The ecosystem repository supports the same
-private planning in Git, so it has the same visibility. What WeForge
-publishes about its conventions is a different thing with a different home,
+else's business. The ecosystem repository supports that private planning
+in Git, so it has the same visibility. What WeForge publishes about its
+conventions is a different thing with a different home,
 a public commons, which weforge-commons was the first attempt at and which
 WeForge will need again. Private planning, public commons: the distinction
 is what earlier attempts kept confusing, and the repository's name,
@@ -69,10 +63,7 @@ weforge-ecosystem, is chosen to stand apart from it.
 
 ## Non-goals
 
-- Replacing or mirroring the outline. The outline keeps every level of
-  planning, the Current focus slots, their refill rule and its GTD
-  mechanics. None of that is written into the repository.
-- A roadmap document in Git. The roadmap is the outline.
+- Replacing the operator's own records.
 - Deploying Docket to the new repository. Docket serves it like any other
   repository once Docket is deployed and its served list grows; nothing in
   this project builds that.
@@ -83,31 +74,23 @@ weforge-ecosystem, is chosen to stand apart from it.
 
 ## Anti-goals
 
-- A second copy of any planning state. Status lives in the outline as one
-  line with a link; execution record lives in Git. When a status line in the
-  outline grows into a paragraph, that is the signal that some execution
-  detail has no repository home, and the cure is to give it one, never to
-  copy the paragraph into Git or move the planning out of the outline.
+- A second copy of any planning state. The execution record lives in Git.
 - A "blessed" repository that the member repositories' agents do not read.
   Harmel-Law warns against ADRs kept somewhere developers never go; the
   member pointer and the rule that repository-local decisions stay local
   exist to keep this repository close to the work.
-- Three homes for ecosystem decisions. Today there are three (weforge
-  `docs/adr/`, weforge-proposals, and decision lines in the outline). After
-  this project there is one series in Git, and the outline's decision lines
-  cite it.
+- Multiple homes for ecosystem decisions. After this project there is one
+  series in Git, replacing weforge's `docs/adr/` and weforge-proposals as the
+  homes for ecosystem decisions.
 - Publishing planning. Nothing in weforge-ecosystem is WeForge's published
   material. A convention WeForge wants the world to read is published
   through a public commons when there is one, as a separate act.
 
 ## Constraints
 
-- The outline's own rules (its branch "How we use this outline") hold: it is
-  the single home for planning state, only the operator and the operator's
-  agents read and write it, and it is the only place its own usage rules
-  live. The repository describes WeForge's planning for members and outside
-  readers in the terms they need (homes, routing, sub-issues, ADRs, how to
-  file) and does not restate the outline's internal mechanics.
+- The repository describes WeForge's planning for members and outside
+  readers in the terms they need: homes, routing, sub-issues, ADRs and how to
+  file an issue.
 - ADR 0001 chose Michael Nygard's form, in Markdown, numbered
   `NNNN-kebab-title.md`, numbers never reused, superseded records kept and
   marked. The new series keeps that form.
@@ -156,9 +139,9 @@ and are open to correction:
 
 - The member pointer starts as a line in each member repository's agent
   instructions (AGENTS.md), as weforge does for its ADRs today, and moves
-  into the `.weforge` settings block when that block is defined. The outline
-  records that defining the block is a project of its own, scheduled after
-  Docket's trial, so the pointer does not wait on it.
+  into the `.weforge` settings block when that block is defined. Defining the
+  block is a project of its own, scheduled after Docket's trial, so the
+  pointer does not wait on it.
 - The sub-issue mark is a Radicle label plus the first line of the body, so a
   reader of the issue list and an agent parsing one issue both see it.
 
@@ -180,13 +163,11 @@ as weforge, registered with WeForge the way the other private members
   which every session started here reads first.
 - `docs/adr/`: the ecosystem ADR series (below).
 - `docs/planning.md`: how WeForge plans, for whoever works in a member
-  repository. It states: planning happens in the operator's outline; work
-  leaves the outline for the Git workflow with one home repository,
-  chosen as described below; an issue is a home issue unless labelled a
-  sub-issue; ecosystem decisions are ADRs here and repository decisions are
-  ADRs in their repository; how to file an issue here and what happens to
-  one with no obvious home. It does not describe the outline's focus slots,
-  refill rule or GTD mechanics.
+  repository. It states: a change enters the Git workflow with one home
+  repository, chosen as described below; an issue is a home issue unless
+  labelled a sub-issue; ecosystem decisions are ADRs here and repository
+  decisions are ADRs in their repository; how to file an issue here and what
+  happens to one with no obvious home.
 - `docs/superpowers/specs/` and `docs/superpowers/plans/`: the dated design
   and plan of each project whose home this repository is, in the form the
   other members use; this document is the first. `docs/evidence/`: the
@@ -276,9 +257,6 @@ ecosystem decisions is removed, since those records are no longer public;
   ecosystem decisions live; 0002, a service follows its trunk when four
   tests hold (moved); 0003, one home repository per change; 0004, the
   sub-issue convention.
-- The decision lines in the outline that cite "ADR 0002 (weforge docs/adr)"
-  are rewritten to cite the new location. Nothing syncs; whoever moves the
-  record edits the outline.
 - weforge-work's roadmap ledger (`.specify/memory/roadmap.md`) is read once
   by the builder for decisions still in force that no current record states;
   each such decision becomes a proposed ADR, listed for the operator rather
@@ -286,14 +264,12 @@ ecosystem decisions is removed, since those records are no longer public;
 
 ### One home per change
 
-Every piece of work that leaves the outline for the Git workflow has exactly
-one home repository, chosen before any session starts on it.
+Every piece of work that enters the Git workflow has exactly one home
+repository, chosen before any session starts on it.
 
-- **When.** Routing is an explicit step at two points. First, when an item
-  enters Current focus, the chooser names its home and writes it in the
-  item's first line in the outline. Second, inside the brainstorm, where the
-  shape of the change becomes clear and may move the home; a changed home is
-  written back to the outline item. The home issue is opened by the first
+- **When.** The home is chosen before a session starts on a change and
+  confirmed inside the brainstorm, where the shape of the change becomes
+  clear and may move the home. The home issue is opened by the first
   session that starts on the change. If the brainstorm moves the home after
   that, the old issue is closed as routed to the new home issue, or, when
   its repository still has a part, relabelled a sub-issue of it.
@@ -325,9 +301,6 @@ one home repository, chosen before any session starts on it.
   that every listed part is closed and that the home's own completion
   condition is met with its evidence recorded, and only then closes it. A
   member's checks prove the part, not the change.
-- **The outline's part.** The item keeps its one-line status with a link to
-  the home issue, by the outline's existing rule. Nothing else about the
-  outline changes.
 
 ### Sub-issues
 
@@ -365,40 +338,29 @@ Two kinds of session start here, and `AGENTS.md` says which is which:
 - A change whose home is this repository (an ADR to draft, a member to add, a
   convention to change). It is worked as a change in any member is, under the
   Method, and the seat's stages below do not apply to it.
-- A session in the ecosystem seat, which moves the roadmap along. The roadmap
-  is the operator's outline. The session reads the outline's branch "How we
-  use this outline" before writing there, and that branch's rules bind it;
-  `AGENTS.md` points at the branch and does not restate it.
+- A session in the ecosystem seat, which moves a change along.
 
 The seat's work by stage, and where each stage's session starts:
 
-1. **Shaping.** Thinking about an item happens in its working branch in the
-   outline, by the outline's rules. The seat adds nothing to this beyond the
-   pointer.
-2. **Filling a slot.** When a focus slot in the outline's Development branch
-   opens, a seat session fills it by the outline's rule, writes the chosen
-   home repository in the item's first line, writes the handover brief in
-   the item's working branch, and stops. It proposes and does not take: the
-   brainstorm starts in a fresh session, on the operator's word, with the
-   brief as its whole context.
-3. **Brainstorming.** Started here, from the brief, because the seat is the
-   one place that may split a change or move its home, and a session started
-   in a member cannot. It runs `superpowers:brainstorming` under the Method,
-   with the routing step the Method gains, and writes the approved spec into
-   the home's checkout, committed on a branch named for the change, which
-   the next session continues. The members' checkouts sit beside this one on
-   the development host, so the home is reached by path. When the home does
-   not exist yet, the spec is written here and moves with the repository's
-   first commit, as this document did. The session rewrites the item's
-   status line and the decision lines the design settles, and ends. It does
-   not start planning.
+1. **Shaping.** This step was the operator's own; the operator's own records were updated.
+2. **Preparing a change.** This step was the operator's own; the operator's
+   own records were updated.
+3. **Brainstorming.** Started here, in a fresh session on the operator's word,
+   from the change's handover brief, because the seat is the one place that
+   may split a change or move its home, and a session started in a member
+   cannot. It runs `superpowers:brainstorming` under the Method, with the
+   routing step the Method gains, and writes the approved spec into the home's
+   checkout, committed on a branch named for the change, which the next
+   session continues. The members' checkouts sit beside this one on the
+   development host, so the home is reached by path. When the home does not
+   exist yet, the spec is written here and moves with the repository's first
+   commit, as this document did. The session ends without starting planning.
 4. **Planning and execution.** A fresh session started in the home, on the
    branch, plans and executes as Superpowers and the Method direct; parts in
    other repositories follow ADR 0003 and ADR 0004. The seat does not run
    these stages.
 5. **Closing.** Whoever closes the last part closes the home, as ADR 0003
-   requires, rewrites the status line and releases the slot, which brings a
-   seat session back to stage 2.
+   requires. The operator's own records were updated.
 
 The session boundary at the approved spec is deliberate. Superpowers assumes
 a person at the keyboard who carries context from one stage to the next;
@@ -423,11 +385,8 @@ Two request issues to weforge-method, as parts of this project:
 
 - The brainstorming stage gains the routing step: before writing the design,
   the session confirms or changes the change's home and records the result
-  where the project's planning lives. The Method does not name the outline:
-  it is a public methodology for WeForge projects generally, and its
-  sessions include workers with no outline access. The outline is WeForge's
-  instance of "where the planning lives", and the ecosystem repository's
-  planning description says so. Designer's call.
+  where the project's planning lives. The Method is a public methodology
+  for WeForge projects generally. Designer's call.
 - The `weforge:radicle` skill learns the sub-issue label and body line when
   it opens a request issue in another repository, the rule that a labelled
   issue is worked from its home, and the release by removing the label.
@@ -441,16 +400,11 @@ One request issue to docket: Docket skips every issue labelled `sub-issue`,
 neither triaging nor implementing it, and treats one whose label has been
 removed as an ordinary issue. Docket is not deployed today, so nothing races
 now; the constraint is that this change lands before Docket is deployed to
-any member holding a labelled issue, and the plan orders it before Deploy
-Docket in the outline.
+any member holding a labelled issue. Docket deployment follows this change.
 
-### What changes in the outline
+### The operator's own records
 
-The operator's branch "How we use this outline" gains, in its Current focus
-rule, the routing step: when an item enters focus, its home repository is
-chosen and written in the item's first line, and the brainstorm may move it.
-This is an edit the operator makes or approves, since that branch is the
-operator's.
+The operator's own records were updated.
 
 ### Retirements
 
@@ -539,9 +493,9 @@ Amended on 2026-10-27, after the operator approved the first draft, with the
 ecosystem seat: the operator noticed that the repository is also where
 development is moved along, and that a session there needs its role in its
 instructions. Settled in conversation: the role is named by its repository,
-as every seat is; a seat session proposes the next item and does not take it;
-the brainstorm starts in the seat, writes the spec into the home and ends;
-planning starts fresh in the home. The Method's overlay is not changed by this.
+as every seat is; the brainstorm starts in the seat, writes the spec into
+the home and ends; planning starts fresh in the home. The Method's overlay
+is not changed by this.
 
 A second review on 2026-10-27, from outside the conversation, raised nine
 points; seven were taken as given, and two in a lighter form: the drift

@@ -13,8 +13,7 @@ says so.
 Everything ran on 2026-10-27 on the development host, under the Radicle
 identity babbie (`did:key:z6Mkj8Xj5E73628Jhxv2JgTkhWqPod7LNqZsiw9JP5kC6JBD`)
 with `rad` 1.10.3. The operator authorized the run end to end: merges in
-every repository, the issues, the outline edits and the closing of the home
-issue.
+every repository, the issues and the closing of the home issue.
 
 ## Step 1: The identity
 
@@ -82,9 +81,11 @@ fast-forward and no one runs those commits alone.
 The home issue `640b342337ad315a02452afcfcc2abdc6064b13a`, "Create the
 ecosystem planning repository", names the spec and plan, lists the ten parts
 in order and states its completion condition: every part solved, the
-outline's decision lines citing this repository, the operator holding the
-proposal for the Current focus rule, and this file on `main`. Its comment
-`63d5c74` lists each part's issue.
+operator's own records updated, and this file on `main`. Its comment `63d5c74`
+lists each part's issue.
+
+The home issue stays open until this file is on `main`; its closing comment
+names that commit.
 
 Each part is an issue in its own repository, labelled `sub-issue`, whose first
 body line is `Part of weforge-ecosystem (rad:z4AwmzGV2fgzyck7sCvy8cwNqeJpY)
@@ -134,10 +135,11 @@ same commit.
    `44c76afdd32c0619fd1b99a780dc74f3403515bb`. Docket reads issue labels,
    treats output with no `labels` key as no labels, notes labelled issues in
    the run journal's Sync notes, and gives a labelled issue no new record; a
-   record it already has is kept and is neither triaged nor executed. Checks on the final tree: `cargo fmt --check`, `cargo clippy
-   --all-targets -- -D warnings` and `cargo test`, all exit 0, 301 tests
-   passed. Reshape made no change. The part is on `main` ahead of Deploy
-   Docket, as the home's order constraint requires.
+   record it already has is kept and is neither triaged nor executed. Checks
+   on the final tree: `cargo fmt --check`, `cargo clippy --all-targets
+   -- -D warnings` and `cargo test`, all exit 0, 301 tests passed. Reshape
+   made no change. The part is on `main` ahead of Docket's deployment, as
+   the home's order constraint requires.
 4. **weforge-infra** (`rad:z4UfkCMB1pmskpWMQUutj8yr7aLF3`). Sub-issue
    `4c8254f0a22201642cbff532dcd94281df68e3b9`, patch
    `806695de62e3593336598527cee2356012ca82a9`, merged as
@@ -204,8 +206,8 @@ weforge-internal and weforge-explorer.
 
 weforge-work's roadmap ledger (`.specify/memory/roadmap.md` on `rad/main`
 `69bafc1`, version 2.3.0) was read whole against ecosystem ADRs 0001 to 0005,
-weforge's and the Method's ADRs and the outline's decision lines. Its 44
-entries, 27 decisions and 17 open questions, were judged:
+weforge's and the Method's ADRs. Its 44 entries, 27 decisions and 17 open
+questions, were judged:
 
 | Judgment | Count | Entries |
 | --- | --- | --- |
@@ -241,37 +243,9 @@ issues and patch. That change is issue `0e97fb7` in this repository: the
 README's notice landed by patch `23bca5c` there, and the operator decided on
 2026-10-28 that its open issues and patch stay open.
 
-## Step 7: The outline
+## Step 7: The operator's own records
 
-Four decision lines that cited weforge's `docs/adr` now cite
-weforge-ecosystem's:
-
-- `47ba4fcf-cf40-41c1-a27d-aaec9210c090`, Pins stay the rule (Reliable
-  autonomous development): "ADR 0002 in weforge-ecosystem docs/adr".
-- `90886d72-0026-468b-a7ca-4479d6830393`, Have the Gazette guest follow
-  gazette-works' trunk: the same.
-- `1f0727e2-2217-415c-ab22-74a484aecbc6`, the handover brief's inputs for the
-  development loop: the same.
-- `fff0de62-38d1-42bb-8896-60ae3946e86b`, WeForge command and seed: rewritten
-  to the current fact, that cross-repository decisions are recorded in
-  weforge-ecosystem (ADR 0001 there, 27 October 2026) and weforge's
-  `docs/adr` holds its own from ADR 0003 on.
-
-The proposal for the operator is node `145f840a-80b3-472b-b5a8-737e5df63264`,
-a child of the Current focus rule in the operator's branch "How we use this
-outline": "Proposed (27 October 2026, ecosystem repository project): when an
-item enters focus, its home repository is chosen and written in the item's
-first line; the brainstorm may move it and writes the change back. See
-weforge-ecosystem ADR 0003." It is left for the operator to fold into the rule
-or decline. The project item's bullet `105c56da` records that the proposal
-was written beneath the rule.
-
-The project's status line, `5a45e013-8621-45fe-8948-67720e715d1e`, was
-rewritten in place as parts closed. When this record was written it read
-"parts 10 of 10 solved; evidence and closing under way".
-
-The home issue stays open until this file is on `main`; its closing comment
-names that commit.
+This step was the operator's own; the operator's own records were updated.
 
 ## Skipped or decided during execution
 
@@ -374,5 +348,4 @@ names that commit.
   `.specify/extensions/roadmap/roadmap-config.yml` lines 7 and 11. The spec
   scopes the Commons part to its AGENTS.md and the repository is dormant, so
   they were left.
-- The seed request (Step 1), the focus-rule proposal (Step 7) and the three
-  repositories outside the README.
+- The seed request (Step 1) and the three repositories outside the README.

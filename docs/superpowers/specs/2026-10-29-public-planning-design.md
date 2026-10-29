@@ -293,7 +293,7 @@ of running WeForge, at `operations/public-search-terms.md`, written by the
 brainstorm session of 2026-10-29 from the audit of that day: the name of the
 tool, the word the public documents used for the record, and the words for its
 mechanics, each with a note of the generic uses that are not hits (a CSS
-property in weforge-explorer, a terminal status line in pentaxis93-nix-config).
+property in weforge-explorer, a terminal element in pentaxis93-nix-config).
 The home issue points at that file by repository and path. The builder reads
 the terms there, runs the search, and records in this change's evidence that
 it was run, in which repositories, and that it found nothing, without

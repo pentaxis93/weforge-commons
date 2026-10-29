@@ -2,11 +2,11 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Give the WeForge ecosystem its own private Radicle repository, weforge-ecosystem, holding the ecosystem ADR series, the members list and the planning description; home this project there; and land its parts in every member repository, in the two retired repositories and in the operator's outline.
+**Goal:** Give the WeForge ecosystem its own private Radicle repository, weforge-ecosystem, holding the ecosystem ADR series, the members list and the planning description; home this project there; and land its parts in every member repository and in the two retired repositories.
 
-**Architecture:** Three phases. Phase A builds weforge-ecosystem itself (identity, checks, five ADRs, the ecosystem seat's instructions, planning description, README) and merges it as one patch, because every sub-issue points at those records. Phase B opens the home issue and one labelled sub-issue per repository, then works each part from the home as a patch in that repository: weforge, weforge-method, docket, the other members' pointers, weforge-commons, and the two retirements. Phase C harvests weforge-work's ledger, edits the outline, records the evidence and closes the home issue last, as ADR 0003 requires.
+**Architecture:** Three phases. Phase A builds weforge-ecosystem itself (identity, checks, five ADRs, the ecosystem seat's instructions, planning description, README) and merges it as one patch, because every sub-issue points at those records. Phase B opens the home issue and one labelled sub-issue per repository, then works each part from the home as a patch in that repository: weforge, weforge-method, docket, the other members' pointers, weforge-commons, and the two retirements. Phase C harvests weforge-work's ledger, records the evidence and closes the home issue last, as ADR 0003 requires.
 
-**Tech Stack:** Markdown; Radicle 1.10 (`rad`); Python 3 for the repository check (no dependencies, the form weforge-method's `checks/check.py` uses); Rust for the docket part (`cargo`, `CARGO_BUILD_JOBS=2`); the Dotflowy tools for the outline; WeForge Method's `weforge:radicle` and `weforge:ship` skills for patches.
+**Tech Stack:** Markdown; Radicle 1.10 (`rad`); Python 3 for the repository check (no dependencies, the form weforge-method's `checks/check.py` uses); Rust for the docket part (`cargo`, `CARGO_BUILD_JOBS=2`); WeForge Method's `weforge:radicle` and `weforge:ship` skills for patches.
 
 **Spec:** `docs/superpowers/specs/2026-10-27-ecosystem-planning-repository-design.md`, beside this plan.
 
@@ -15,10 +15,9 @@
 - The repository is **private**, named `weforge-ecosystem`, with the three-delegate set weforge uses: babbie `did:key:z6Mkj8Xj5E73628Jhxv2JgTkhWqPod7LNqZsiw9JP5kC6JBD`, mani `did:key:z6MkjhPJfa5NTXyCzafzYns8BgQVois3BDxjPm8oJhbduf5F`, oreb `did:key:z6MkvmyaPn1RRY3T2CcRxRWQjCgkapnVbQSdyzKRpAiMZgjh`, threshold 1.
 - ADRs are Nygard's form in Markdown, named `NNNN-kebab-title.md`, numbers never reused, superseded records kept and marked. Sections in order: title `# N. Title`, `Date: YYYY-MM-DD`, `## Status`, `## Context`, `## Decision`, `## Consequences`.
 - The first five records are fixed: 0001 where ecosystem decisions live; 0002 a service follows its trunk when four tests hold (moved, text and date `2026-10-26` unchanged); 0003 one home repository per change; 0004 the sub-issue convention; 0005 a change is activated from the ecosystem seat.
-- The ecosystem seat is the role of a session started in weforge-ecosystem to move the roadmap along, named by its repository as every seat is. Its instructions live in this repository's `AGENTS.md` only, make no distinction between a person and an agent, point at the outline's branch "How we use this outline" without restating it, and never go into the Method.
+- The ecosystem seat is the role of a session started in weforge-ecosystem to move a change along, named by its repository as every seat is. Its instructions live in this repository's `AGENTS.md` only, make no distinction between a person and an agent, and never go into the Method.
 - The sub-issue mark is the Radicle label `sub-issue` plus the first body line `Part of weforge-ecosystem (rad:z4AwmzGV2fgzyck7sCvy8cwNqeJpY) issue <full id>.` where `rad:z4AwmzGV2fgzyck7sCvy8cwNqeJpY` is the RID Task 1 records and `<full id>` the home issue's full ID.
 - The member pointer sentence, identical in every member's `AGENTS.md`: "Decisions that bind more than one WeForge repository are recorded in weforge-ecosystem (`rad:z4AwmzGV2fgzyck7sCvy8cwNqeJpY`), a private repository; a change that touches such a decision cites the record there or proposes one."
-- Nothing from the outline's branch "How we use this outline" (focus slots, refill rule, GTD mechanics) is written into the repository. The Method's text never names the outline.
 - Both retired repositories' READMEs name weforge-ecosystem as a private repository and do not describe what is in it. (The spec calls both public; `rad ls` shows weforge-work as private. The same wording is used in both regardless.)
 - Nothing in weforge-ecosystem is published; no delegate, allow-list entry or remote is added beyond the three delegates.
 - Documentation follows the `weforge:documentation` skill: each document regenerated whole for a reader who knows nothing of its history, no authoring residue, links that resolve.
@@ -109,7 +108,7 @@ The spec and this plan already sit in `docs/superpowers/`. Replace `rad:z4AwmzGV
 
 - [ ] **Step 4a: Write the section "The ecosystem seat"**
 
-Written from the spec's section of the same name, for the session reading it at the moment it starts here. It states, in this order: that where a session starts decides what it reads, so a session started here sits in the ecosystem seat and reads nothing of any member; that two kinds of session start here, a change homed here (worked as any member change, the stages below not applying) and a seat session, and how to tell which one this is (the request names an item of the roadmap, or a change to this repository); that the roadmap is the operator's outline, whose branch "How we use this outline" the session reads before writing there and whose rules bind it; then the five stages as the spec gives them, each with where its session starts and what it hands over: shaping (in the outline), filling a slot (fill by the outline's rule, write the home in the item's first line and the handover brief in its working branch, stop; propose, do not take), brainstorming (start here from the brief; run `superpowers:brainstorming` under the Method; write the approved spec into the home's checkout beside this one on a branch named for the change, or here when the home does not exist yet; rewrite the status and decision lines; end without starting planning), planning and execution (a fresh session in the home, on the branch), closing (ADR 0003; release the slot). Last, one paragraph with the reason for the session boundary at the spec, and that this instruction takes precedence over the Method's integration for sessions started here and nowhere else. Cite `docs/adr/0005-a-change-is-activated-from-the-ecosystem-seat.md`. No distinction between a person and an agent anywhere in it.
+Written from the spec's section of the same name, for the session reading it at the moment it starts here. It states, in this order: that where a session starts decides what it reads, so a session started here sits in the ecosystem seat and reads nothing of any member; that two kinds of session start here, a change homed here (worked as any member change, the stages below not applying) and a seat session, and how to tell which one this is (the request asks to move a change along, or to change this repository); then the stages as the spec gives them, each with where its session starts and what it hands over: brainstorming (start here from the brief; run `superpowers:brainstorming` under the Method; write the approved spec into the home's checkout beside this one on a branch named for the change, or here when the home does not exist yet; end without starting planning), planning and execution (a fresh session in the home, on the branch), closing (ADR 0003). The operator's own records were updated. Last, one paragraph with the reason for the session boundary at the spec, and that this instruction takes precedence over the Method's integration for sessions started here and nowhere else. Cite `docs/adr/0005-a-change-is-activated-from-the-ecosystem-seat.md`. No distinction between a person and an agent anywhere in it.
 
 - [ ] **Step 5: Give README.md a heading so links resolve**
 
@@ -137,7 +136,7 @@ git commit -m "Connect the repository to WeForge Method and add its check"
 
 - [ ] **Step 1: Write ADR 0001**
 
-Title `# 1. Ecosystem decisions live in weforge-ecosystem`, `Date: 2026-10-27`, Status `Accepted`. Context: from the spec's Intent (weforge's `docs/adr/` was lent to the ecosystem by weforge ADR 0001 and is a code repository's own; weforge-work and weforge-proposals were each more formal than the planning the operator does; the outline is the planning surface and stays private; private planning and public commons are different things). Decision, each as its own sentence: decisions that bind more than one WeForge repository are recorded as ADRs in `docs/adr/` of this repository in Nygard's form, numbered and never reused, superseded records kept and marked; the repository is private because the operator's planning of WeForge is intertwined with planning that is nobody else's business; each repository keeps its own series for decisions contained in it, and WeForge Method's series continues for the Method; a convention WeForge publishes goes to a public commons, separate from this repository, when there is one; this record supersedes weforge ADR 0001 (`rad:zyT4ocmuv2yx1aT2B9CQVwtVoFzr`, `docs/adr/0001-record-ecosystem-decisions.md`). Consequences: a member cites or proposes a record here; the pointer sentence in every member's `AGENTS.md`; an ADR whose decision binds outside contributors names in its Consequences the public documents that must state the rule, and updating them is a part of the change that accepts it; the README's index lists every record newest first. Write the alternatives from the spec's Approaches considered into Context.
+Title `# 1. Ecosystem decisions live in weforge-ecosystem`, `Date: 2026-10-27`, Status `Accepted`. Context: from the spec's Intent (weforge's `docs/adr/` was lent to the ecosystem by weforge ADR 0001 and is a code repository's own; weforge-work and weforge-proposals were each more formal than the planning the operator does; the operator's own records stay private; private planning and public commons are different things). Decision, each as its own sentence: decisions that bind more than one WeForge repository are recorded as ADRs in `docs/adr/` of this repository in Nygard's form, numbered and never reused, superseded records kept and marked; the repository is private because the operator's planning of WeForge is intertwined with planning that is nobody else's business; each repository keeps its own series for decisions contained in it, and WeForge Method's series continues for the Method; a convention WeForge publishes goes to a public commons, separate from this repository, when there is one; this record supersedes weforge ADR 0001 (`rad:zyT4ocmuv2yx1aT2B9CQVwtVoFzr`, `docs/adr/0001-record-ecosystem-decisions.md`). Consequences: a member cites or proposes a record here; the pointer sentence in every member's `AGENTS.md`; an ADR whose decision binds outside contributors names in its Consequences the public documents that must state the rule, and updating them is a part of the change that accepts it; the README's index lists every record newest first. Write the alternatives from the spec's Approaches considered into Context.
 
 - [ ] **Step 2: Write ADR 0002 as a moved copy**
 
@@ -179,7 +178,7 @@ git commit -m "Record where ecosystem decisions live and move the trunk rule her
 
 - [ ] **Step 1: Write ADR 0003**
 
-Title `# 3. One home repository per change`, `Date: 2026-10-27`, Status `Accepted`. Context: a change that spans repositories has had no centre, so two sessions could each believe their repository is it; Newman's two modes for a cross-cutting change (one team submitting changes to others' services, or asking those teams), painful and exceptional, cited as in the spec's Library section. Decision, from the spec's "One home per change": every piece of work that leaves planning for the Git workflow has exactly one home repository, chosen before any session starts; routing is explicit at two points, when the item enters the focus of whoever plans and inside the brainstorm, and a changed home is written back where the planning lives; the home is the repository where most of the change lands, or this repository when the subject is the ecosystem itself (a release that sequences every component, a convention every member adopts, a migration touching all of them); the home holds the spec, the plan, the evidence and the home issue listing the parts, their order and each one's state; each other repository holds one request issue, labelled a sub-issue, whose body states the repository-local change and its completion in full; whether one session works the parts from the home or each repository's session takes its own is decided per change in the home issue; whoever closes the last part checks the home's listed parts and its completion condition with evidence recorded, and only then closes the home. Consequences: a member's checks prove the part, not the change; a home issue moved by the brainstorm is closed as routed to the new home issue or, when its repository still has a part, relabelled a sub-issue of it.
+Title `# 3. One home repository per change`, `Date: 2026-10-27`, Status `Accepted`. Context: a change that spans repositories has had no centre, so two sessions could each believe their repository is it; Newman's two modes for a cross-cutting change (one team submitting changes to others' services, or asking those teams), painful and exceptional, cited as in the spec's Library section. Decision, from the spec's "One home per change": every piece of work that leaves planning for the Git workflow has exactly one home repository, chosen before any session starts; routing chooses the home before a session starts and confirms it inside the brainstorm; the home is the repository where most of the change lands, or this repository when the subject is the ecosystem itself (a release that sequences every component, a convention every member adopts, a migration touching all of them); the home holds the spec, the plan, the evidence and the home issue listing the parts, their order and each one's state; each other repository holds one request issue, labelled a sub-issue, whose body states the repository-local change and its completion in full; whether one session works the parts from the home or each repository's session takes its own is decided per change in the home issue; whoever closes the last part checks the home's listed parts and its completion condition with evidence recorded, and only then closes the home. Consequences: a member's checks prove the part, not the change; a home issue moved by the brainstorm is closed as routed to the new home issue or, when its repository still has a part, relabelled a sub-issue of it.
 
 - [ ] **Step 2: Write ADR 0004**
 
@@ -187,7 +186,7 @@ Title `# 4. A sub-issue is worked from its home`, `Date: 2026-10-27`, Status `Ac
 
 - [ ] **Step 3: Write ADR 0005**
 
-Title `# 5. A change is activated from the ecosystem seat`, `Date: 2026-10-27`, Status `Accepted`. Context: a session's instructions come from where it starts (the harnesses load the working directory's `AGENTS.md`, the Method's route finds the selection from there); routing happens inside the brainstorm, so the brainstorm must start where a change may be split or its home moved, and a session started in a member cannot do either; Superpowers assumes a person carrying context between stages, while WeForge's sessions are often workers carrying nothing; the Method's Superpowers integration gives no answer on sessions by design. Decision: the role of a session started in weforge-ecosystem to move the roadmap along is the ecosystem seat, named by its repository; a seat session fills an open focus slot, writes the home in the item's first line and a handover brief, and stops; the brainstorm starts in the seat from the brief, writes the approved spec into the home on a branch named for the change (or here when the home does not exist yet), rewrites the outline's status and decision lines, and ends without starting planning; planning and execution start fresh in the home on that branch; the session boundary at the approved spec is a project instruction of weforge-ecosystem, applying to sessions started there and nowhere else. Consequences: the instructions live in this repository's `AGENTS.md` and make no distinction between a person and an agent; the Method's overlay is unchanged, and taking the session rule into it for every project is a later Method decision; a member's reader learns from `docs/planning.md` that a change arrives as a branch holding a spec or as a sub-issue.
+Title `# 5. A change is activated from the ecosystem seat`, `Date: 2026-10-27`, Status `Accepted`. Context: a session's instructions come from where it starts (the harnesses load the working directory's `AGENTS.md`, the Method's route finds the selection from there); routing happens inside the brainstorm, so the brainstorm must start where a change may be split or its home moved, and a session started in a member cannot do either; Superpowers assumes a person carrying context between stages, while WeForge's sessions are often workers carrying nothing; the Method's Superpowers integration gives no answer on sessions by design. Decision: the role of a session started in weforge-ecosystem to move a change along is the ecosystem seat, named by its repository; the brainstorm starts in the seat from the brief, writes the approved spec into the home on a branch named for the change (or here when the home does not exist yet), and ends without starting planning; planning and execution start fresh in the home on that branch; the session boundary at the approved spec is a project instruction of weforge-ecosystem, applying to sessions started there and nowhere else. Consequences: the instructions live in this repository's `AGENTS.md` and make no distinction between a person and an agent; the Method's overlay is unchanged, and taking the session rule into it for every project is a later Method decision; a member's reader learns from `docs/planning.md` that a change arrives as a branch holding a spec or as a sub-issue.
 
 - [ ] **Step 4: Run the check and commit**
 
@@ -209,7 +208,7 @@ git commit -m "Record the home rule, the sub-issue convention and the ecosystem 
 
 - [ ] **Step 1: Write `docs/planning.md`**
 
-Title `# How WeForge plans`. For a reader who works in a member repository. Sections, each a few paragraphs: **Where planning happens** (in the operator's outline, read and written by the operator and the operator's agents; the outline is WeForge's instance of "where the planning lives" that WeForge Method's routing step refers to; nothing in Git mirrors it, and status lives there as one line with a link while the execution record lives in Git); **One home per change** (the rule of ADR 0003 in the reader's terms: how the home is chosen, what it holds, what a request issue in another repository holds, who works it, who closes); **Home issues and sub-issues** (ADR 0004: the label, the body line with its exact form, what an agent does on meeting the label, how a part is released); **Where decisions are recorded** (ecosystem decisions here, repository decisions in that repository's `docs/adr/`, the Method's in its own; how to cite; the public-documents consequence for a rule that binds outsiders); **How a change arrives** (one paragraph: a change is activated from the ecosystem seat, ADR 0005, and reaches a member as a branch holding its spec, which a fresh session in that member plans and executes, or as a sub-issue of a change homed elsewhere); **Filing an issue here** (the work of this repository: an ADR to draft, a member to add, a convention to change; the inbox for a report with no obvious home, resolved by routing: a new issue in the repository where the fix lands and a closing comment here naming it). It does not describe focus slots, the refill rule or GTD mechanics.
+Title `# How WeForge plans`. For a reader who works in a member repository. Sections, each a few paragraphs: **One home per change** (the rule of ADR 0003 in the reader's terms: how the home is chosen, what it holds, what a request issue in another repository holds, who works it, who closes); **Home issues and sub-issues** (ADR 0004: the label, the body line with its exact form, what an agent does on meeting the label, how a part is released); **Where decisions are recorded** (ecosystem decisions here, repository decisions in that repository's `docs/adr/`, the Method's in its own; how to cite; the public-documents consequence for a rule that binds outsiders); **How a change arrives** (one paragraph: a change is activated from the ecosystem seat, ADR 0005, and reaches a member as a branch holding its spec, which a fresh session in that member plans and executes, or as a sub-issue of a change homed elsewhere); **Filing an issue here** (the work of this repository: an ADR to draft, a member to add, a convention to change; the inbox for a report with no obvious home, resolved by routing: a new issue in the repository where the fix lands and a closing comment here naming it).
 
 - [ ] **Step 2: Run the check and commit**
 
@@ -279,7 +278,7 @@ Each part below is worked from the home by this plan's executor, which is the pe
 rad issue open -t "Create the ecosystem planning repository" -d "$DESCRIPTION"
 ```
 
-The description, in order: the spec and plan paths; the completion condition (every part below solved, the outline's decision lines cite this repository, the operator has the focus-rule proposal, the evidence file is on `main`); the working mode (one session works every part from this home); the parts, one line each in this order with state `open`: weforge (supersede ADR 0001, mark ADR 0002 moved, remove the README sentence, add the pointer), weforge-method (routing step, sub-issue rule in the radicle skill, connect step, pointer), docket (skip labelled issues, pointer), weforge-infra (pointer), gazette-works (pointer), weforge-internal (pointer), weforge-explorer (AGENTS.md with the pointer), weforge-commons (planning-space sentence), weforge-proposals (retirement README), weforge-work (retirement README); then the order constraint: the docket part lands before Docket is deployed to any member holding a labelled issue, and the plan orders it before Deploy Docket. Record its full ID as `<HOME>`.
+The description, in order: the spec and plan paths; the completion condition (every part below solved, the operator's own records updated, and the evidence file is on `main`); the working mode (one session works every part from this home); the parts, one line each in this order with state `open`: weforge (supersede ADR 0001, mark ADR 0002 moved, remove the README sentence, add the pointer), weforge-method (routing step, sub-issue rule in the radicle skill, connect step, pointer), docket (skip labelled issues, pointer), weforge-infra (pointer), gazette-works (pointer), weforge-internal (pointer), weforge-explorer (AGENTS.md with the pointer), weforge-commons (planning-space sentence), weforge-proposals (retirement README), weforge-work (retirement README); then the order constraint: the docket part lands before Docket is deployed to any member holding a labelled issue. Record its full ID as `<HOME>`.
 
 - [ ] **Step 2: Open the ten sub-issues**
 
@@ -355,7 +354,7 @@ Expected: `brainstorming.md needs a Routing answer`.
 
 - [ ] **Step 3: Write the Routing answer**
 
-Append to `brainstorming.md` a bullet `- Routing:` saying: before writing the design, confirm or change the change's home repository, the one repository that holds its spec, plan, evidence and home issue, and record the result where the project's planning lives; a changed home is written back there; the home holds the order of the parts, and each other repository involved gets a request issue, as the `weforge:radicle` skill describes. It names no outline.
+Append to `brainstorming.md` a bullet `- Routing:` saying: before writing the design, confirm or change the change's home repository, the one repository that holds its spec, plan, evidence and home issue, and record the result where the project's planning lives; a changed home is written back there; the home holds the order of the parts, and each other repository involved gets a request issue, as the `weforge:radicle` skill describes.
 
 - [ ] **Step 4: State the sub-issue rule in the radicle skill**
 
@@ -533,7 +532,7 @@ Expected: `2`.
 
 ---
 
-## Phase C: harvest, outline, evidence, close
+## Phase C: harvest, evidence, close
 
 ### Task 13: Harvest weforge-work's ledger and report on weforge-speckit-weforge
 
@@ -546,7 +545,7 @@ Expected: `2`.
 
 - [ ] **Step 1: Read the ledger once**
 
-For each decision under Constraints & Decisions (the `C-nn` entries) and each Open Question still bearing on current work, judge: still in force and stated by no current record (a candidate), already recorded (cite where), or overtaken (say by what). The current records are the four ecosystem ADRs, weforge's ADRs, the Method's ADRs and the decision lines in the outline's "What WeForge is" and "Development" branches.
+For each decision under Constraints & Decisions (the `C-nn` entries) and each Open Question still bearing on current work, judge: still in force and stated by no current record (a candidate), already recorded (cite where), or overtaken (say by what). The current records are the four ecosystem ADRs, weforge's ADRs and the Method's ADRs.
 
 - [ ] **Step 2: Open the proposals issue**
 
@@ -560,30 +559,9 @@ The description lists each candidate as a bullet: the proposed title stating the
 
 Read its README and `git log -5`. Write one paragraph: what it is, its last commit date, whether anything in the ecosystem depends on it, and the recommendation (leave as is, or retire by the precedent in a later change). This paragraph goes in the evidence file (Task 15) and as a comment on `<HOME>`.
 
-### Task 14: The outline
+### Task 14: The operator's own records
 
-**Files:**
-- State: Dotflowy nodes. Re-read each node immediately before editing it, as the outline's rules require.
-
-**Interfaces:**
-- Consumes: `rad:z4AwmzGV2fgzyck7sCvy8cwNqeJpY`, `<HOME>`.
-
-- [ ] **Step 1: Rewrite the decision lines that cite the old location**
-
-Nodes `47ba4fcf-cf40-41c1-a27d-aaec9210c090`, `90886d72-0026-468b-a7ca-4479d6830393` and `1f0727e2-2217-415c-ab22-74a484aecbc6`: replace "ADR 0002 (weforge docs/adr)" / "ADR 0002 in weforge docs/adr" with "ADR 0002 in weforge-ecosystem docs/adr". Node `fff0de62-38d1-42bb-8896-60ae3946e86b` (the ADR 0001 decision line under WeForge command and seed) is rewritten to the current fact: decisions that bind more than one repository are recorded in weforge-ecosystem (ADR 0001 there, 27 October 2026); weforge's `docs/adr` holds weforge's own from 0003 on. Node `a443ee21-23dd-4cd7-b723-c4b780cd6dd4` names no location and stays.
-
-- [ ] **Step 2: Write the project's status line**
-
-Under WeForge › Development, the project item "Create the ecosystem planning repository (home: weforge-ecosystem)", node `06679c2f-596d-4925-a913-0aea06200369`, added on 2026-10-27 with the decisions as its children; its status line (node `5a45e013-8621-45fe-8948-67720e715d1e`) reads `<date> — <author>: parts n of 10 solved; home issue <HOME> in weforge-ecosystem (rad:z4AwmzGV2fgzyck7sCvy8cwNqeJpY)`, rewritten in place as parts close.
-
-- [ ] **Step 3: Propose the focus-rule edit to the operator**
-
-Under node `56872a0a-93b9-4994-97d2-d3f2bf4539dd` (the Current focus rule), add one child: "Proposed (27 October 2026, ecosystem repository project): when an item enters focus, its home repository is chosen and written in the item's first line; the brainstorm may move it and writes the change back. See weforge-ecosystem ADR 0003." The branch is the operator's; the operator folds it into the rule or declines.
-
-- [ ] **Step 4: Verify**
-
-Run `search_nodes` with `"weforge docs/adr"` scoped to the WeForge node.
-Expected: no decision line cites "ADR 0002 in weforge docs/adr" or "(weforge docs/adr)".
+This task was the operator's own; the operator's own records were updated.
 
 ### Task 15: Evidence and closing
 
@@ -602,7 +580,7 @@ Expected: `Status: closed (solved)` for every one. A part not solved is finished
 
 - [ ] **Step 2: Write the evidence file**
 
-`docs/evidence/2026-10-ecosystem-repository.md`, in the form weforge-infra's evidence takes (a heading, the plan and spec it belongs to, then numbered steps with commands and observed results): the identity (RID, the identity revision, the seed request to mani and oreb and whether it was done); the Phase A patch and merged commit; each part's repository, sub-issue, patch and merged commit, with the check run and its result; the harvest issue's ID and counts; the weforge-speckit-weforge paragraph; the outline nodes rewritten and the proposal left for the operator; anything skipped and why (for example the proposals flake check not run).
+`docs/evidence/2026-10-ecosystem-repository.md`, in the form weforge-infra's evidence takes (a heading, the plan and spec it belongs to, then numbered steps with commands and observed results): the identity (RID, the identity revision, the seed request to mani and oreb and whether it was done); the Phase A patch and merged commit; each part's repository, sub-issue, patch and merged commit, with the check run and its result; the harvest issue's ID and counts; the weforge-speckit-weforge paragraph; that the operator's own records were updated; anything skipped and why (for example the proposals flake check not run).
 
 - [ ] **Step 3: Run the check, commit, patch, merge**
 
@@ -623,6 +601,8 @@ rad issue comment <HOME> -m "All ten parts solved; evidence in docs/evidence/202
 rad issue state --solved <HOME>
 ```
 
-- [ ] **Step 5: Complete the outline item**
+Report to the operator: the RID, the seed request, the harvest issue, and that the docket part is on `main` ahead of Docket's deployment.
 
-Rewrite the project's status line to complete with the evidence link, mark the task complete, and if the operator placed it in Current focus, remove its mirror and report that a slot is open. Then report to the operator: the RID, the seed request, the harvest issue, the focus-rule proposal, and that the docket part is on `main` ahead of Deploy Docket.
+- [ ] **Step 5: Complete the operator's own work**
+
+This step was the operator's own; the operator's own records were updated.

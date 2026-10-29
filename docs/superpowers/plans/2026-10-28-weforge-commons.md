@@ -4,9 +4,9 @@
 
 **Goal:** Make this repository public as weforge-commons, record the decision as ADR 0006, give every reference to the record in a member a public target, and retire the old weforge-commons as weforge-commons-attic.
 
-**Architecture:** Five phases in the order the spec's "Order and completion" fixes. Phase A records the approval, opens the home issue and removes issue b574f029 from every node while the repository is still private. Phase B retires the old Commons, so the name is free and its retirement date known. Phase C lands this repository's documents (ADR 0006, README, AGENTS.md, planning.md, the spec and this plan) as one patch, then audits everything the storage holds and makes the repository public, registered and seeded. Phase D lands the nine parts in other repositories. Phase E rewrites the outline, records the evidence, closes the home issue and hands the operator the host rename.
+**Architecture:** Five phases in the order the spec's "Order and completion" fixes. Phase A records the approval, opens the home issue and removes issue b574f029 from every node while the repository is still private. Phase B retires the old Commons, so the name is free and its retirement date known. Phase C lands this repository's documents (ADR 0006, README, AGENTS.md, planning.md, the spec and this plan) as one patch, then audits everything the storage holds and makes the repository public, registered and seeded. Phase D lands the nine parts in other repositories. Phase E records the evidence, closes the home issue and hands the operator the host rename.
 
-**Tech Stack:** Markdown; Radicle 1.10.3 (`rad`); `weforge init --existing` for registration; Python 3 for `checks/check.py`; the Dotflowy tools for the outline; WeForge Method's `weforge:radicle`, `superpowers:finishing-a-development-branch` and `weforge:ship` for patches.
+**Tech Stack:** Markdown; Radicle 1.10.3 (`rad`); `weforge init --existing` for registration; Python 3 for `checks/check.py`; WeForge Method's `weforge:radicle`, `superpowers:finishing-a-development-branch` and `weforge:ship` for patches.
 
 **Spec:** `docs/superpowers/specs/2026-10-28-weforge-commons-design.md`, beside this plan. Its "What the library says" carries the design research (Harmel-Law, *Facilitating Software Architecture*, ch. 6 and 8; McCabe, *Fundamentals of Enterprise Architecture*, ch. 4; Newman, *Building Microservices* 2nd ed., ch. 15). ADR 0006's Context cites them from there.
 
@@ -20,7 +20,7 @@
 - The sub-issue mark (ADR 0004): label `sub-issue`, first body line `Part of <home name> (rad:z4AwmzGV2fgzyck7sCvy8cwNqeJpY) issue <full home id>.`, where `<home name>` is the name the identity carries when the sub-issue is opened.
 - ADRs 0001 to 0005, the Method's ADR 0014 and weforge's ADR texts are immutable; only a Status section moves. ADR 0001's Status becomes `Superseded by [ADR 0006](0006-ecosystem-decisions-are-public-in-weforge-commons.md) on <date>.`
 - Rules are stated positively: the ADR, README and planning page say what goes where, not what is forbidden.
-- Nothing from the deleted issue, and nothing from the outline beyond what the spec already names, enters a commit, issue, patch description, review or comment in this repository: it all publishes with it. The search terms for the issue's fragments live in `$PHRASES`, a file in the session's scratch directory, and never in a tracked file.
+- Nothing from the deleted issue enters a commit, issue, patch description, review or comment in this repository: it all publishes with it. The search terms for the issue's fragments live in `$PHRASES`, a file in the session's scratch directory, and never in a tracked file.
 - Worktrees at `/var/mnt/scratch/worktrees/<clone directory>/<name>`, branched from `rad/main`. A worktree branch tracks `rad/main`, so push only to `HEAD:refs/patches` (a new patch) or `HEAD:refs/patches/<full patch id>` (a revision), never a bare `git push rad`.
 - Every patch in another repository ends its description with `Resolves issue <sub-issue full id>.`, opens with `superpowers:finishing-a-development-branch` and merges with `weforge:ship`. Commit subjects are imperative sentences without a prefix.
 - The session reaches mani and oreb with `ssh mani …` and `ssh oreb …` (both answered with rad 1.10.3 on 2026-10-28); the operator is not on either node. Each remote command and its output goes into the notes. If ssh to a node fails, the step waits and the session reports it; it does not go on without that node.
@@ -29,7 +29,7 @@
 
 ## Review Focus
 
-- **The spec carries the deleted issue's fragments onto public `main`.** Its Intent quotes outline fragments to describe b574f029, and a commit keeps them in history even if a later commit removes them; the same holds for any search term naming them. Expected: they are struck before the spec's first commit, the search terms stay in `$PHRASES` outside the repository, and no commit on any branch pushed to `rad` contains them. Pinned to Task 1, Step 2 and Task 6, Step 2.
+- **The spec carries the deleted issue's fragments onto public `main`.** Its Intent quotes the operator's planning record to describe b574f029, and a commit keeps them in history even if a later commit removes them; the same holds for any search term naming them. Expected: they are struck before the spec's first commit, the search terms stay in `$PHRASES` outside the repository, and no commit on any branch pushed to `rad` contains them. Pinned to Task 1, Step 2 and Task 6, Step 2.
 - **The audit misses what arrives after it.** The docs patch, its review, the home issue and its comments are written after the early deletion. Expected: the full audit runs immediately before the identity revision, over every ref's history and every collaborative object, the spec and this plan included. Pinned to Task 6.
 - **A copy of b574f029 survives on mani or oreb.** On 2026-10-28 mani and oreb each held one ref for it in storage; mani's node runs, oreb's was stopped. Expected: after the deletion and a fetch, neither node has a ref for the issue in any namespace. Pinned to Task 2, Steps 4–5.
 - **The host rename collides with the attic's paths.** `/var/mnt/scratch/worktrees/weforge-commons` and `/var/lib/orca/.claude/projects/-var-home-core-src-weforge-commons` (the old Commons' memory) already exist. Expected: the attic's paths move first and every `mv` refuses an existing target. Pinned to Task 12, Step 5.
@@ -39,17 +39,16 @@
 
 ## Phase A: approval, home issue, deletion
 
-### Task 1: Record the approval and the outline item
+### Task 1: Record the approval
 
 **Files:**
 - Modify: `docs/superpowers/specs/2026-10-28-weforge-commons-design.md` (Status line; Intent's description of issue b574f029)
 - Commit: the spec and this plan, on branch `weforge-commons`
-- State: the outline
 
 **Interfaces:**
-- Produces: the outline item `Make the ecosystem's record public as WeForge Commons (home: weforge-commons)`, its status-line node ID, and its mirror under Current focus › Execution priorities (`8702211a-f19c-4921-bc87-3e8535550447`). Tasks 11 and 12 rewrite them.
+- Produces: the approved spec and this plan, committed on the change's branch.
 
-The brainstorm left these undone: the spec is uncommitted and says draft, and the outline has no item.
+The brainstorm left the spec uncommitted and marked draft.
 
 - [ ] **Step 1: Mark the spec approved**
 
@@ -57,7 +56,7 @@ Its second line becomes `Date: 2026-10-28. Status: approved by the operator on 2
 
 - [ ] **Step 2: Strike the fragments from the spec's Intent**
 
-First copy each quoted fragment in that sentence, one per line, into `$PHRASES` (`<scratch directory>/phrases`). Then the sentence beginning "The third, b574f029", which ends with the list of four fragments, becomes: `The third, b574f029 "Proposed ADRs from weforge-work's roadmap ledger", closed and declined, summarises seven proposals against the outline's strategy and quotes fragments of it.` The next sentence ("It is deleted before…") stays.
+First copy each quoted fragment in that sentence, one per line, into `$PHRASES` (`<scratch directory>/phrases`). Then the sentence beginning "The third, b574f029", which ends with the list of four fragments, becomes: `The third, b574f029 "Proposed ADRs from weforge-work's roadmap ledger", closed and declined, summarises seven proposals and quotes the operator's planning record.` The next sentence ("It is deleted before…") stays.
 
 Run: `grep -ciF -f "$PHRASES" docs/superpowers/specs/*.md docs/superpowers/plans/*.md`
 Expected: `0` for every file.
@@ -69,15 +68,13 @@ git add docs/superpowers/specs/2026-10-28-weforge-commons-design.md docs/superpo
 git commit -m "Design and plan WeForge Commons"
 ```
 
-- [ ] **Step 4: Create the outline item**
+- [ ] **Step 4: Update the operator's own records**
 
-Read "How we use this outline" first. Under WeForge › Development, a task `Make the ecosystem's record public as WeForge Commons (home: weforge-commons)` with these children: the two design decisions (operator, 28 October 2026: make this repository public rather than publish a second copy or only finish ADR 0001's mitigation; rename it weforge-commons and retire the old one as weforge-commons-attic); the decision to delete issue b574f029 before the repository goes public; the decision that the item takes the visible slot; the spec's path and branch; a status line `28 October 2026 — planning session: designed and planned; spec and plan on weforge-ecosystem branch weforge-commons. Next: execution, Task 2.`
+This step was the operator's own; the operator's own records were updated.
 
-- [ ] **Step 5: Swap the mirror**
+- [ ] **Step 5: Complete the operator's own work**
 
-Under Execution priorities, delete the mirror `32b62cc1-1095-48da-8b13-3e8bf71a11d4` (Resolve Gazette's repository boundaries; its original `9cd5a6c4-e9e4-435a-88ba-a1617c093d9f` stays) and mirror the new item in its place. Rewrite decision line `ac7b041c-b3bc-4d47-b89f-60c2f4aa5613` so it also says: by the operator's decision of 28 October 2026 the visible slot passes to Make the ecosystem's record public as WeForge Commons; Resolve Gazette's repository boundaries is a candidate again at the next refill.
-
-Verify: `get_outline` on `8702211a-f19c-4921-bc87-3e8535550447` lists the new mirror and no mirror of `9cd5a6c4…`.
+This step was the operator's own; the operator's own records were updated.
 
 ### Task 2: The home issue and the deletion of b574f029
 
@@ -93,7 +90,7 @@ Verify: `get_outline` on `8702211a-f19c-4921-bc87-3e8535550447` lists the new mi
 rad issue open -t "Make the ecosystem's record public as WeForge Commons" -d "$BODY"
 ```
 
-`$BODY`, in order: the spec and plan paths on branch `weforge-commons`; the working mode (one session works every part from this home); the parts, one line each with state `open`, in this order: the deletion of b574f029 and archiving of patch 276bbf2; weforge-commons-attic (`rad:z6k5SHCkrAeE5ZMJiURaLvBkEN3c`); this repository's documents; this repository's identity revision, registration and seeding; weforge, weforge-method, docket, weforge-explorer, gazette-works, weforge-infra, weforge-internal (any order); weforge-proposals and weforge-work-attic; the outline; the evidence file; then the completion condition copied from the spec's "Order and completion". Describe the deletion only as "a closed issue holding private planning"; quote nothing from it.
+`$BODY`, in order: the spec and plan paths on branch `weforge-commons`; the working mode (one session works every part from this home); the parts, one line each with state `open`, in this order: the deletion of b574f029 and archiving of patch 276bbf2; weforge-commons-attic (`rad:z6k5SHCkrAeE5ZMJiURaLvBkEN3c`); this repository's documents; this repository's identity revision, registration and seeding; weforge, weforge-method, docket, weforge-explorer, gazette-works, weforge-infra, weforge-internal (any order); weforge-proposals and weforge-work-attic; the evidence file; then the completion condition copied from the spec's "Order and completion". Describe the deletion only as "a closed issue holding private planning"; quote nothing from it.
 
 - [ ] **Step 2: Archive patch 276bbf2 if it is still open**
 
@@ -250,7 +247,7 @@ The first paragraph names the repository weforge-commons, WeForge Commons. The p
 
 - [ ] **Step 3: planning.md**
 
-As the spec's "This repository's documents" says: "Where decisions are recorded" cites ADR 0006 beside ADR 0001, quotes the new pointer sentence, and replaces its last paragraph with the public route (anyone reads the record and proposes one by issue or patch; a member's public documents state the rules its contributors follow and link the record). "One home per change" names weforge-commons and gains ADR 0006's boundary (a change whose substance is private infrastructure or the private work of running WeForge has its home in weforge-infra or weforge-internal; a spec staged here under ADR 0005 is for a public home); its sentence on an outside contributor who cannot read a private home goes. "Home issues and sub-issues": the example line names weforge-commons, and the last sentence ("That matters because…") goes. "Where planning happens" is unchanged.
+As the spec's "This repository's documents" says: "Where decisions are recorded" cites ADR 0006 beside ADR 0001, quotes the new pointer sentence, and replaces its last paragraph with the public route (anyone reads the record and proposes one by issue or patch; a member's public documents state the rules its contributors follow and link the record). "One home per change" names weforge-commons and gains ADR 0006's boundary (a change whose substance is private infrastructure or the private work of running WeForge has its home in weforge-infra or weforge-internal; a spec staged here under ADR 0005 is for a public home); its sentence on an outside contributor who cannot read a private home goes. "Home issues and sub-issues": the example line names weforge-commons, and the last sentence ("That matters because…") goes.
 
 - [ ] **Step 4: Verify**
 
@@ -283,7 +280,7 @@ git log --all --full-history -p | grep -nEi 'pass(word)?|secret|token|api[_-]?ke
 git log --all --full-history -p | grep -ciF -f "$PHRASES"
 ```
 
-Read every hit of the first search and judge it, recording each judgment. The second must print `0`. Then read each issue, patch and review in full (`rad issue list --all`, `rad patch list --all`, `rad issue show`, `rad patch show -v`) for fragments of the outline. A finding stops the task until the operator decides it.
+Read every hit of the first search and judge it, recording each judgment. The second must print `0`. Then read each issue, patch and review in full (`rad issue list --all`, `rad patch list --all`, `rad issue show`, `rad patch show -v`) for references to the operator's planning record. A finding stops the task until the operator decides it.
 
 - [ ] **Step 3: Propose the revision**
 
@@ -361,16 +358,11 @@ Expected: four files; exactly two removed and two added lines in `docs/adr`; `ca
 
 ---
 
-## Phase E: outline, evidence, close
+## Phase E: evidence, close
 
-### Task 11: The outline
+### Task 11: The operator's own records
 
-**Files:**
-- State: Dotflowy nodes. Re-read each node immediately before editing it.
-
-- [ ] **Step 1: Search before**: `search_nodes` for `weforge-ecosystem` and for `z4AwmzGV2fgzyck7sCvy8cwNqeJpY`; record the node IDs.
-- [ ] **Step 2: Rewrite the lines the spec names** to today's fact, naming weforge-commons (public): `fff0de62-38d1-42bb-8896-60ae3946e86b` (also drops "(private)"); `47ba4fcf-cf40-41c1-a27d-aaec9210c090`, `90886d72-0026-468b-a7ca-4479d6830393`, `1f0727e2-2217-415c-ab22-74a484aecbc6` (ADR 0002 citations); `d34169ba-56b8-4489-9887-23b16e3d88ac` ("No weforge-commons record filed"); `bbdccf89-e441-4242-80c9-837189e7f1c6` and `3024bb61-2f8f-486c-8848-da8c6a0b9867` (the branch now sits in weforge-commons, `/var/home/core/src/weforge-commons`, once the operator's rename in Task 12 is done). Under Create the ecosystem planning repository: `360475dd-1bad-4053-a824-e28e7320ac2d` gains that the repository was made public as weforge-commons on `<date>` (see the new item); `91f07414-58d6-4a21-b071-987b483cacd1` says weforge-commons was retired as weforge-commons-attic on `<ATTIC_DATE>` and that issue b574f029 was removed before the repository went public. Any other current-fact node the search found gets the same treatment; history lines keep their words.
-- [ ] **Step 3: Search after**: the same two searches. Expected: every remaining hit is history, a status line of a closed item, or the new item's own lines.
+This task was the operator's own; the operator's own records were updated.
 
 ### Task 12: Evidence, closing and the host rename
 
@@ -391,15 +383,15 @@ Expected: only `done`. (The old Commons' checkout is still at `/var/home/core/sr
 
 - [ ] **Step 2: Write the evidence**
 
-In the form of `docs/evidence/2026-10-ecosystem-repository.md`: one numbered step per part, each with its command and observed result: the deletion and the checks on each node (the phrase withheld), the attic (archived patch count, refiled issue, revision ID, `<ATTIC_DATE>`, patch), the docs patch, the audit (search terms, hits and judgments), `<REVISION>` and its acceptance, registration and seeding, each part's sub-issue, patch, merged commit and check, the outline nodes rewritten, and the host rename handed to the operator with its commands. It quotes nothing from the outline or the deleted issue.
+In the form of `docs/evidence/2026-10-ecosystem-repository.md`: one numbered step per part, each with its command and observed result: the deletion and the checks on each node (the phrase withheld), the attic (archived patch count, refiled issue, revision ID, `<ATTIC_DATE>`, patch), the docs patch, the audit (search terms, hits and judgments), `<REVISION>` and its acceptance, registration and seeding, each part's sub-issue, patch, merged commit and check, that the operator's own records were updated, and the host rename handed to the operator with its commands. It quotes nothing from the deleted issue.
 
 - [ ] **Step 3: Check, commit, patch, merge**
 
 Run: `python3 checks/check.py` (exit 0). In a fresh worktree from `rad/main`: `git commit -m "Record how WeForge Commons went public"`, then patch and ship.
 
-- [ ] **Step 4: Close the home and the outline item**
+- [ ] **Step 4: Close the home**
 
-`rad issue comment <HOME> -m "All parts done; evidence in docs/evidence/2026-10-weforge-commons.md on main at <commit>."` and `rad issue state --solved <HOME>`. In the outline: the item's status line says complete with the evidence path; the item is marked complete; its mirror is removed; the slot is refilled by the outline's rule (keeping one slot on visible work), with the choice written as a decision line under Execution priorities.
+`rad issue comment <HOME> -m "All parts done; evidence in docs/evidence/2026-10-weforge-commons.md on main at <commit>."` and `rad issue state --solved <HOME>`. The operator's own records were updated.
 
 - [ ] **Step 5: Hand the operator the host rename**
 
