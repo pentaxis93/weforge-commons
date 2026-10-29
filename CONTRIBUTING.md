@@ -66,8 +66,8 @@ its home issue is closed.
 Radicle issues have a title, a body and free-text labels, and no relation
 between a parent issue and its parts, so
 [ADR 0004](docs/adr/0004-a-sub-issue-is-worked-from-its-home.md) builds the mark
-from a label and a body line. A home issue needs no mark; only sub-issues are
-marked. A sub-issue carries both of these:
+from a label and a body line. A home issue needs no sub-issue mark; only sub-issues
+are marked. A sub-issue carries all of these:
 
 - the Radicle label `sub-issue`, which a reader of the issue list sees beside
   the title;
@@ -75,12 +75,15 @@ marked. A sub-issue carries both of these:
   `Part of <home repository name> (<home RID>) issue <full id>.`, where the
   home RID is the home repository's Radicle ID and the full ID is the home
   issue's full Radicle issue ID, not an abbreviation of it, so the pointer
-  resolves without a directory listing.
+  resolves without a directory listing;
+- the change's slug, as a label and as the second body line `Slug: <slug>`,
+  as [Filing an issue here](#filing-an-issue-here) describes.
 
 A part whose home is this repository therefore begins:
 
 ```text
 Part of weforge-commons (rad:z4AwmzGV2fgzyck7sCvy8cwNqeJpY) issue <full id>.
+Slug: <slug>
 ```
 
 A sub-issue is worked from its home: read the home issue first and work the
@@ -198,9 +201,36 @@ home issue and closes or relabels the first issue as "One home per change"
 describes. In a public home, the spec becomes public with the change's patch;
 until then the brief stands on its own.
 
-**A change has a short name.** Two or three words in kebab case, chosen when
-its issue is opened or, at the latest, in the brainstorm. It is the change's
-branch name, the stem of its spec's and plan's filenames after the date, and
-a label on its home issue, so that the same name means the same change in Git
-and in Radicle. The change that introduced this convention is
-`public-planning`.
+**A change has a slug.** The slug is the one name by which a change is pointed
+at in Git, in Radicle and in any record that refers to it: two or three words
+in kebab case that pair the change's subject with its point, as
+`public-planning` and `landmark-slugs` do. It names the thing, not its state or
+its place in a larger unit, and it is not an action with an object, such as
+`fix-labels`, since names of that kind recur across members over time. Slugs
+form one flat namespace: a slug is unique across every WeForge repository and
+carries no prefix from any larger unit.
+
+The slug is chosen when the change is first named, and at the latest in its
+brainstorm, which puts it on the home issue. Anyone may open an issue without
+one; the issue gains its slug when the change is brainstormed from it. A larger
+unit of work, such as an arc of changes, has a slug by the same rules when it
+has an issue or a record of its own, and an issue carries exactly one slug,
+that of the change or unit it is the issue of.
+
+The slug appears, unchanged, in each of these places:
+
+- the change's branch name, and its worktree's name;
+- the stem of its spec's and plan's filenames after the date;
+- a `Slug:` line in the spec's header;
+- a label on the home issue and on every sub-issue, so that one label search
+  in any member finds every part of the change;
+- the body line `Slug: <slug>` on each of those issues, the first line on a
+  home issue and the line after the "Part of" line on a sub-issue, so that a
+  reader who cannot tell a slug label from any other label finds the slug in
+  the text.
+
+A part worked in another member carries the change's slug in its sub-issue,
+branch and worktree there, not a slug of its own. Once the slug is in Git it
+does not change, because every one of these places depends on it. The change
+`public-planning` introduced the convention, and `landmark-slugs` made it the
+slug, as ADR 0008 records.
