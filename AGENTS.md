@@ -1,6 +1,6 @@
 # Project instructions
 
-weforge-commons, WeForge Commons, is the public planning home of the WeForge
+weforge-commons, WeForge Commons, is the public commons of the WeForge
 ecosystem, the Radicle repositories in which WeForge's agents develop under
 shared rules. It holds the decision records that bind more than one of those
 repositories, in [docs/adr/](docs/adr/); the list of members, in
@@ -33,39 +33,25 @@ a change already placed there; when that change turns out to reach other
 repositories, the session takes it back here, where its home and its parts are
 settled.
 
-The roadmap is the operator's outline. Before writing anything there, read the
-outline's branch "How we use this outline". Its rules bind every session
-started here, and these instructions do not restate them.
-
 Tell what a session started here does by what its request asks:
 
-- **Fill an open focus slot.** When a focus slot in the outline's Development
-  branch opens, the session fills it by the outline's rule. The request names
-  no item, because choosing the item is the session's work. The session writes
-  the handover brief in the item's working branch, and the item's home
-  repository in its first line when the home is known, then stops. It proposes
-  the next change and leaves the start to the operator: the brainstorm begins
-  in a fresh session, on the operator's word, with the brief as its whole
-  context.
-- **Brainstorm an item from its handover brief.** The session runs
-  `superpowers:brainstorming` under the Method, from the brief, and settles
-  the home as part of the design. It writes the home in the item's first
-  line, if it is not there yet or has changed, and the approved spec confirms
-  it. The session writes the approved spec into the home's checkout and
-  commits it on a branch named for the change. When the home does not exist
-  yet, it writes the spec here, and the spec moves with the home's first
-  commit. It rewrites the item's status line and the decision
-  lines the design settles, and ends without starting planning.
-- **Work a change whose home is this repository.** Any other request is such a
-  change, such as an ADR to draft, a member to add or a convention to change.
-  Work it under the Method as a change in any member is worked. Planning and
-  executing a roadmap item whose home is this repository is such a change,
-  started in a fresh session on the spec's branch.
+- **Brainstorm a change.** From a request or from the change's issue, the
+  session runs `superpowers:brainstorming` under the Method and settles the
+  home as part of the design. It writes the approved spec into the home's
+  checkout and commits it on a branch named for the change. When the home
+  does not exist yet, it writes the spec here, and the spec moves with the
+  home's first commit. It records the brief in the home issue as
+  [CONTRIBUTING.md](CONTRIBUTING.md#filing-an-issue-here) describes, updating
+  the issue when it exists and opening it when it does not, and ends at the
+  approved spec without starting planning.
+- **Work a change whose home is this repository.** Such a change may be an
+  ADR to draft, a member to add or a convention to change. Work it under the
+  Method as a change in any member is worked. This includes planning and
+  executing a change homed here, started in a fresh session on the spec's
+  branch.
 
 The other work on a change happens as follows:
 
-- Shaping an item happens in its working branch in the outline, by the
-  outline's rules.
 - Planning and execution happen in a fresh session started in the home, on the
   spec's branch, as Superpowers and the Method direct. Parts in other
   repositories follow
@@ -74,11 +60,7 @@ The other work on a change happens as follows:
   [ADR 0004](docs/adr/0004-a-sub-issue-is-worked-from-its-home.md), the
   sub-issue convention.
 - Whoever closes a change's last part closes the home issue, as
-  [ADR 0003](docs/adr/0003-one-home-repository-per-change.md) requires. When
-  it can reach the outline, it also rewrites the item's status line and
-  releases its focus slot. Otherwise the closed home issue is the signal: the
-  next session started here that finds it closed rewrites the status line and
-  releases the slot.
+  [ADR 0003](docs/adr/0003-one-home-repository-per-change.md) requires.
 
 A brainstorm ends at the approved spec, and planning starts in a fresh
 session, on purpose. Superpowers assumes that one session carries its context
