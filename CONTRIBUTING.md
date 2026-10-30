@@ -166,6 +166,106 @@ Superpowers and WeForge Method direct, starting from the spec and needing
 nothing from the session that wrote it. When the change is homed elsewhere, its
 part arrives as a sub-issue, worked as the previous sections describe.
 
+## Continuous integration
+
+WeForge CI runs a repository's Ambient plan on every push to its default
+branch and every patch revision, when the registry entitles the repository and
+its delegates have enabled CI. The declaration follows
+[ADR 0009](docs/adr/0009-a-repository-turns-a-weforge-service-on-in-its-weforge-directory.md)
+and its explicit switch in
+[ADR 0010](docs/adr/0010-a-service-file-carries-an-enabled-switch.md).
+
+To declare CI, commit `.weforge/config.toml` naming the seed:
+
+```toml
+[forge]
+seed = "seed.weforge.build"
+```
+
+Alongside it, commit `.weforge/ci.toml`:
+
+```toml
+# WeForge CI runs .radicle/ambient.yaml on every push to the default
+# branch and every patch revision, when the registry entitles this
+# repository.
+enabled = true
+```
+
+`enabled` is a top-level boolean and the only key CI currently reads; later
+keys can be added without breaking an older poller. A missing file, a missing
+key or `enabled = false` means off. Setting it to false keeps the file's
+settings for later use. The service reads these declarations from the
+canonical default head, so a change proposed in a patch takes effect when the
+delegates merge it.
+
+The plan is upstream's `.radicle/ambient.yaml` at the commit under test, read
+by the Ambient adapter. `ci.toml` says whether WeForge runs it; the plan says
+what runs. Use the actions and syntax in the
+[Ambient user guide](https://doc.liw.fi/ambient-ci/userguide.html). A commit
+without `.radicle/ambient.yaml` gets no run and no reported result: the
+broker's `HasFile` filter passes it over.
+
+For a Rust member, use this standard plan, replacing the example channel with
+the channel pinned in that repository's `rust-toolchain.toml`:
+
+```yaml
+pre_plan:
+  - action: deb_get
+    packages: [build-essential, pkg-config, libssl-dev]
+  - action: rustup
+    channel: "1.98.0"
+    profile: default
+  - action: cargo_fetch
+plan:
+  - action: deb_install
+  - action: cargo_fmt
+  - action: cargo_clippy
+  - action: cargo_test
+```
+
+The pre-plan downloads the packages, pinned toolchain and crate dependencies
+in a networked preparation VM. The actual plan installs those packages and
+runs the checks in a fresh VM without network access.
+
+weforge adds `target: aarch64-apple-darwin` to the `rustup` action and appends
+these actions to `plan`:
+
+```yaml
+  - action: shell
+    shell: cargo xtask check-versions
+  - action: shell
+    shell: cargo xtask check-macos
+  - action: shell
+    shell: cargo xtask check-publish
+```
+
+A member without Rust, including weforge-commons and weforge-method, uses only
+this plan, since `git` and `python3` are in the image:
+
+```yaml
+plan: [ { action: shell, shell: python3 checks/check.py } ]
+```
+
+At its first live run, each member records any adjustments to this sequence
+and updates this section with the proven form. Its `AGENTS.md` names checks CI
+does not run, so contributors know what still needs local or operator
+verification.
+
+The seed's registry grants CI entitlements and names the CI node. Read
+`GET /registry/v1/services/ci` on the seed named by `config.toml` to learn that
+node's DID and the entitled repositories. A Succeeded job COB of type
+`xyz.radworks.job` from that node means the exact commit it names ran in
+isolation under the repository's own plan. The job records the commit, node,
+outcome and log link and is replicated to the seed. A job by another node is
+not WeForge's evidence.
+
+A merge gate that reads these jobs is the next change. CI supplies evidence;
+it does not yet enforce merging. The gate must require a Succeeded job for
+the exact commit it merges by fast-forward against the current default head.
+When the target advances, rebase the patch and obtain a new run before
+merging. Changes to `.radicle/ambient.yaml` or `.weforge/` require delegate
+handling, because such a patch would test itself under its own rules.
+
 ## Filing an issue here
 
 This repository's issues hold two kinds of work. The first is the work of the

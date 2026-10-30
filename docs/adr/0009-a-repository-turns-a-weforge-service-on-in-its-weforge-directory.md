@@ -6,6 +6,9 @@ Date: 2026-10-30
 
 Accepted
 
+Amended by [0010](0010-a-service-file-carries-an-enabled-switch.md), dated
+2026-10-30: a service file carries an explicit `enabled` switch.
+
 ## Context
 
 WeForge Method keeps a project's methodology selection in
