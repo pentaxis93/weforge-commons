@@ -58,7 +58,7 @@ repository that replaced it.
 | Repository | Retired | Replaced by | RID |
 | --- | --- | --- | --- |
 | weforge-ops | 2026-10-22 | weforge-infra | `rad:z3ndq6bqb61mu7hUwfwFjZDZNJEJb` |
-| weforge, the earlier private repository | 2026-10-01 | weforge (`rad:zyT4ocmuv2yx1aT2B9CQVwtVoFzr`) | `rad:z3fE3U8LRdvp5L7T6Kt6Ai4JBiMc2` |
+| weforge-v2-attic, formerly weforge, the earlier private repository | 2026-10-01 | weforge (`rad:zyT4ocmuv2yx1aT2B9CQVwtVoFzr`) | `rad:z3fE3U8LRdvp5L7T6Kt6Ai4JBiMc2` |
 | weforge-work-attic, formerly weforge-work | 2026-10-27 | weforge-ecosystem (`rad:z4AwmzGV2fgzyck7sCvy8cwNqeJpY`) | `rad:z5FC16HK8tZVyRCmuugFxsAwsUiU` |
 | weforge-speckit-weforge-attic, formerly weforge-speckit-weforge | 2026-10-28 | weforge-method | `rad:z4RxmYmq46bwrPmXYMhtMxAx4e8QB` |
 | weforge-commons-attic, formerly weforge-commons | 2026-10-28 | weforge-commons (`rad:z4AwmzGV2fgzyck7sCvy8cwNqeJpY`) | `rad:z6k5SHCkrAeE5ZMJiURaLvBkEN3c` |
