@@ -81,6 +81,7 @@ title states the decision, and the status says whether the record still binds.
 
 | ADR | Title | Status |
 | --- | --- | --- |
+| [0011](docs/adr/0011-a-service-reports-a-repository-s-status-in-a-document-the-seed-advertises.md) | A service reports a repository's status in a document the seed advertises | Accepted |
 | [0010](docs/adr/0010-a-service-file-carries-an-enabled-switch.md) | A service file carries an enabled switch | Accepted |
 | [0009](docs/adr/0009-a-repository-turns-a-weforge-service-on-in-its-weforge-directory.md) | A repository turns a WeForge service on in its `.weforge` directory | Accepted |
 | [0008](docs/adr/0008-a-change-s-slug-names-it-in-every-tool.md) | A change's slug names it in every tool | Accepted |
