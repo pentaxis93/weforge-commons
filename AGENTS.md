@@ -17,7 +17,7 @@ change that touches such a decision cites the record there or proposes one.
 
 Checks: python3 checks/check.py
 
-Delivery: Radicle patches to main. A change is done once its patch is merged to main.
+Delivery: Radicle patches to main. A change is done once its patch is merged to main. main also receives the planning store's hourly export commits.
 
 ## Sessions started here
 
@@ -41,9 +41,10 @@ Tell what a session started here does by what its request asks:
   checkout and commits it on a branch named for the change. When the home
   does not exist yet, it writes the spec here, and the spec moves with the
   home's first commit. It records the brief on the change's epic in the
-  planning store, with the change's slug as its label, and in the home issue
-  when one exists, as
-  [CONTRIBUTING.md](CONTRIBUTING.md#filing-an-issue-here) describes, and ends
+  planning store, with the change's slug as its label and the priority the
+  operator gives it, and names the issue it started from, if any, as the
+  epic's external reference, as
+  [CONTRIBUTING.md](CONTRIBUTING.md#how-weforge-is-planned) describes. It ends
   at the approved spec without starting planning.
 - **Work a change whose home is this repository.** Such a change may be an
   ADR to draft, a member to add or a convention to change. Work it under the
@@ -58,10 +59,10 @@ The other work on a change happens as follows:
   repositories follow
   [ADR 0003](docs/adr/0003-one-home-repository-per-change.md), one home
   repository per change, and
-  [ADR 0004](docs/adr/0004-a-sub-issue-is-worked-from-its-home.md), the
-  sub-issue convention.
-- Whoever closes a change's last part closes the home issue, as
-  [ADR 0003](docs/adr/0003-one-home-repository-per-change.md) requires.
+  [ADR 0013](docs/adr/0013-weforge-s-work-runs-on-its-beads.md), a part as a
+  bead beneath the change's epic.
+- Whoever closes a change's last part closes the change's epic, as
+  [ADR 0013](docs/adr/0013-weforge-s-work-runs-on-its-beads.md) requires.
 
 A brainstorm ends at the approved spec, and planning starts in a fresh
 session, on purpose. Superpowers assumes that one session carries its context
