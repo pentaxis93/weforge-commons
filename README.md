@@ -81,11 +81,12 @@ title states the decision, and the status says whether the record still binds.
 
 | ADR | Title | Status |
 | --- | --- | --- |
+| [0012](docs/adr/0012-weforge-s-work-is-planned-in-its-beads.md) | WeForge's work is planned in its beads | Accepted |
 | [0011](docs/adr/0011-a-service-reports-a-repository-s-status-in-a-document-the-seed-advertises.md) | A service reports a repository's status in a document the seed advertises | Accepted |
 | [0010](docs/adr/0010-a-service-file-carries-an-enabled-switch.md) | A service file carries an enabled switch | Accepted |
 | [0009](docs/adr/0009-a-repository-turns-a-weforge-service-on-in-its-weforge-directory.md) | A repository turns a WeForge service on in its `.weforge` directory | Accepted |
 | [0008](docs/adr/0008-a-change-s-slug-names-it-in-every-tool.md) | A change's slug names it in every tool | Accepted |
-| [0007](docs/adr/0007-weforge-s-work-is-planned-in-its-issues.md) | WeForge's work is planned in its issues | Accepted |
+| [0007](docs/adr/0007-weforge-s-work-is-planned-in-its-issues.md) | WeForge's work is planned in its issues | Superseded |
 | [0006](docs/adr/0006-ecosystem-decisions-are-public-in-weforge-commons.md) | Ecosystem decisions are public, in weforge-commons | Accepted |
 | [0005](docs/adr/0005-a-change-is-designed-from-weforge-ecosystem.md) | A change is designed from weforge-ecosystem | Accepted |
 | [0004](docs/adr/0004-a-sub-issue-is-worked-from-its-home.md) | A sub-issue is worked from its home | Accepted |

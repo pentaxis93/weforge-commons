@@ -4,7 +4,7 @@ Date: 2026-10-29
 
 ## Status
 
-Accepted
+Superseded by [ADR 0012](0012-weforge-s-work-is-planned-in-its-beads.md) on 2026-10-31.
 
 Amended 2026-10-29 by [ADR 0008](0008-a-change-s-slug-names-it-in-every-tool.md): the short name is the change's slug, which ADR 0008 defines and extends.
 
