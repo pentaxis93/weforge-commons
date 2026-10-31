@@ -9,22 +9,68 @@ record governs wherever this document and a record differ.
 
 ## How WeForge is planned
 
-WeForge's work is planned in its beads, as
-[ADR 0012](docs/adr/0012-weforge-s-work-is-planned-in-its-beads.md) decides.
-One public [Beads](https://github.com/gastownhall/beads) store, kept in this
+WeForge's work runs on its beads, as
+[ADR 0012](docs/adr/0012-weforge-s-work-is-planned-in-its-beads.md) and
+[ADR 0013](docs/adr/0013-weforge-s-work-runs-on-its-beads.md) decide. One
+public [Beads](https://github.com/gastownhall/beads) store, kept in this
 repository's `.beads/`, holds every change in flight as an epic and its work
 as beads beneath it, with the dependencies between them, who has claimed
 what, and the work discovered along the way. A session asks the store what is
 ready instead of rebuilding the picture from the repositories, and it files
 what it notices at once, linked to the work that revealed it.
 
-Issues are where anyone reports a problem or asks for work. Each member's
+Work reaches the beads through two doors. Issues are where anyone who is not
+one of WeForge's sessions reports a problem or asks for work: each member's
 issues hold requests for that member, and this repository's issues hold
-requests that span members or concern the ecosystem itself. WeForge's own
-planning may start from an issue or directly as a bead. Anyone may pick up an
-issue, open one, or send a patch, in whatever order they choose; how a
-contributor orders their own work is their own affair. Git holds each
-change's record: its spec, plan, patches and evidence.
+requests that span members or concern the ecosystem itself, as
+[Filing an issue here](#filing-an-issue-here) describes. The other door is
+the operator's own record, where WeForge's intent forms and from which it
+reaches a session as a change's slug. WeForge's sessions file their own work
+as beads. Anyone may pick up an issue, open one, or send a patch, in whatever
+order they choose; how a contributor orders their own work is their own
+affair. Git holds each change's record: its spec, plan, patches and evidence.
+
+**The loop.** A change passes through seven moments, and the stage in which
+each happens owns it:
+
+1. **Intent** arrives as a slug from the operator's own record, through an
+   issue, or as work a session notices and files at once.
+2. **The brainstorm**, in a session started in weforge-commons, ends at the
+   approved spec on the slug's branch in the home and at the change's epic,
+   `bd create "<title>" -t epic -l <slug> -p <N> -d "<brief>"`. A change's
+   brief is on its epic: the request, the home, the parts in each repository
+   and their order, the completion condition, and the spec's path on its
+   branch. In a public home the spec becomes public with the change's patch;
+   until then the brief stands on its own.
+3. **Planning**, in a fresh session in the home, decomposes the approved plan
+   into one part per repository and one task per plan task beneath it, each
+   at the epic's priority, as [A change's parts](#a-changes-parts) describes.
+4. **Execution** claims and closes the tasks under its repository's part, in
+   the order `bd ready --parent <part> --exclude-type epic` gives them, or
+   under every part with `--parent <epic>` when one session works them all.
+5. **The ship**, when a part's patch merges, closes the part with the merge
+   commit in the reason and closes the issues its beads answer.
+6. **The epic's close**: whoever closes the last part checks the epic's
+   completion condition against the recorded evidence, closes the epic, and
+   recommends the change that should take the slot next.
+7. **Sync**: every session runs `bd sync` before it ends.
+
+**Priority is capacity.** The operator works two changes at a time, one in
+each of two focus slots, and the store writes that capacity as priority:
+
+| Priority | Meaning | Who sets it |
+| --- | --- | --- |
+| P0 | Broken and preempting the slots | The operator, or a session at once, saying so |
+| P1 | In a focus slot; at most two changes | The session that fills the slot, at the operator's word |
+| P2 | Planned and next when a slot opens | The brainstorm, or the operator |
+| P3 | Filed and waiting | The default for a new epic or standalone bead |
+| P4 | Parked | The operator |
+
+Every bead under an epic carries the epic's priority, so the store's ready
+list reads in slot order. `bd` gives a new bead P2 unless told otherwise,
+so every bead is created with its priority named. A slot may be held by work
+outside this store, so whether a slot is open is the operator's word rather
+than a count of P1 changes.
 
 ## Reading the planning store
 
@@ -32,8 +78,9 @@ The store's JSONL export, `.beads/issues.jsonl` on `main`, holds every bead
 and is refreshed hourly. It opens in any text viewer and imports into `bd`.
 
 The store's full history is published here as the ref `refs/dolt/data`, so
-anyone can rebuild its database. Babbie's node,
-`z6Mkj8Xj5E73628Jhxv2JgTkhWqPod7LNqZsiw9JP5kC6JBD`, publishes it in its own
+anyone can rebuild its database. Babbie, the host where WeForge's agent
+sessions run, publishes it from its Radicle node,
+`z6Mkj8Xj5E73628Jhxv2JgTkhWqPod7LNqZsiw9JP5kC6JBD`, in that node's own
 namespace; the clone's `rad` remote fetches only the canonical branch, so the
 ref is fetched from that namespace by URL. With `bd` 1.3.2 and Dolt 2.6.2
 installed, these commands copy the ref into a local bare repository, with
@@ -51,7 +98,7 @@ git clone --no-checkout ../weforge-dolt.git ../weforge-beads && cd ../weforge-be
 ```
 
 The store's writers are WeForge's own sessions, which sync through a hub on
-Babbie, the host where they run. A contributor proposes work through issues
+Babbie. A contributor proposes work through issues
 and patches.
 
 ## One home per change
@@ -71,80 +118,55 @@ here while its home does not exist yet, as
 for a public home.
 
 The home is part of the change's design, so the brainstorm settles it, and it
-may be clear earlier. The home issue names the home as soon as it is known,
-and the brainstorm's approved spec confirms it. A session in a member
-therefore works a change already placed there. When that change
-turns out to reach other repositories, the session takes it back to
-weforge-commons, where its home and its parts are settled. The first session
-that starts on a change opens the home issue. When the brainstorm then settles
-a different home, that issue is closed as routed to the new home issue or, if
-its repository still has a part of the change, relabelled a sub-issue of it.
+may be clear earlier. A session in a member therefore works a change already
+placed there. When that change turns out to reach other repositories, the
+session takes it back to weforge-commons, where its home and its parts are
+settled.
 
-The home holds the spec, the plan, the evidence and the home issue. The home
-issue lists the change's parts in each repository involved, their order and the
-current state of each. It holds the order and the integration. A part's local
-specification lives in its request issue. Each other repository involved holds
-one request issue for its part, marked as a sub-issue as the next section
-describes. That issue's body states the repository-local change and what
-completes it, in full, so that someone who cannot read the home can work the
-part and judge it done.
-
+The home holds the spec, the plan and the evidence. The change's epic in the
+planning store holds the rest of its record, as
+[ADR 0013](docs/adr/0013-weforge-s-work-runs-on-its-beads.md) decides: the
+brief, the parts in each repository, their order and the state of each.
 Whether one session works every part from the home, or each repository's own
-session takes its part, is decided per change in the home issue. The structure
-is the same either way.
+session takes its part, is decided per change in the brief. The structure is
+the same either way.
 
 A member's checks prove its part, not the change. Whoever closes the last part
-goes to the home issue, checks that every listed part is closed and that the
-home's own completion condition is met with its evidence recorded, and only
-then closes the home issue. A change that spans repositories is finished when
-its home issue is closed.
+checks that the epic's completion condition is met with its evidence recorded,
+closes the epic, and recommends the change that should take the slot next. A
+change that spans repositories is finished when its epic is closed.
 
-## Home issues and sub-issues
+## A change's parts
 
-In the planning store, a part of a change worked in another member is a child
-bead of the change's epic, labelled `member:<repository>`. A sub-issue is
-opened in that member when the part wants public discussion there or the
-repository's own loop or session, and it is marked as this section describes.
+A change lands in one or more repositories, and each landing is a part: what
+one patch to that repository delivers. In the planning store each part is a
+bead beneath the change's epic, labelled `member:<repository>` and carrying
+the change's slug. Its description states in full what the part changes in
+that repository and what completes it, so that someone who cannot read the
+home can work the part and judge it done. A part is an epic itself, because
+it holds that repository's tasks rather than being work to claim: planning
+puts one task
+bead beneath it for each task of the plan that lands there, execution claims
+and closes the tasks, and the ship closes the part when its patch merges, with
+the merge commit in the reason.
 
-Radicle issues have a title, a body and free-text labels, and no relation
-between a parent issue and its parts, so
-[ADR 0004](docs/adr/0004-a-sub-issue-is-worked-from-its-home.md) builds the mark
-from a label and a body line. A home issue needs no sub-issue mark; only sub-issues
-are marked. A sub-issue carries all of these:
-
-- the Radicle label `sub-issue`, which a reader of the issue list sees beside
-  the title;
-- a first body line naming the home issue, in the form
-  `Part of <home repository name> (<home RID>) issue <full id>.`, where the
-  home RID is the home repository's Radicle ID and the full ID is the home
-  issue's full Radicle issue ID, not an abbreviation of it, so the pointer
-  resolves without a directory listing;
-- the change's slug, as a label and as the second body line `Slug: <slug>`,
-  as [Filing an issue here](#filing-an-issue-here) describes.
-
-A part whose home is this repository therefore begins:
-
-```text
-Part of weforge-commons (rad:z4AwmzGV2fgzyck7sCvy8cwNqeJpY) issue <full id>.
-Slug: <slug>
-```
-
-A sub-issue is worked from its home: read the home issue first and work the
-part as the home directs. An unattended loop such as Docket, WeForge's nightly
-issue loop, skips a labelled issue, neither triaging nor implementing it.
-
-When the home wants the part's repository to take the part with its own loop
-or session, it releases the part by removing the label, in that repository:
+A session told a change's slug finds the change's epic and reads its brief,
+then finds the part labelled with its own repository and takes the ready
+tasks beneath it:
 
 ```sh
-rad issue label --delete sub-issue <issue id>
+bd list --label <slug> -t epic --no-parent
+bd list --label <slug> --label member:<repository>
+bd ready --parent <part> --exclude-type epic
 ```
 
-The "Part of" line stays, for context. The label is therefore a state, not a
-description: present, it means the home is working the part; absent, it means
-the repository is. Whether an issue may be worked on its own is decided from
-the issue alone, so a loop or session can tell whether it may work an issue
-without reading the home issue.
+A reader of a public member whose home is private reads the change's beads in
+this repository's public export, as
+[Reading the planning store](#reading-the-planning-store) describes. The
+home issues and sub-issues that changes kept before
+[ADR 0013](docs/adr/0013-weforge-s-work-runs-on-its-beads.md) have retired and
+are closed, each named as the external reference of the bead that took its
+place.
 
 ## Where decisions are recorded
 
@@ -207,7 +229,9 @@ arrives as a branch named for the change, holding the approved spec; a fresh
 session started in the member, on that branch, plans and executes it as
 Superpowers and WeForge Method direct, starting from the spec and needing
 nothing from the session that wrote it. When the change is homed elsewhere, its
-part arrives as a sub-issue, worked as the previous sections describe.
+part arrives as the change's slug: a session started in the member is told the
+slug and finds its part in the planning store, as
+[A change's parts](#a-changes-parts) describes.
 
 ## Continuous integration
 
@@ -311,39 +335,36 @@ handling, because such a patch would test itself under its own rules.
 
 ## Filing an issue here
 
-This repository's issues hold two kinds of work. The first is the work of the
-repository itself: an ADR to draft, a member to add, a convention to change.
-Such a change is homed here and worked under WeForge Method as a change in any
-member is. When it spans repositories, its issue is the home issue: the body
-lists each part with its repository, its order and its current state, says
-whether one session works every part from here or each repository's own
-session takes its part, and states the condition that completes the change.
+This repository's issues are a door into WeForge's work for anyone who is not
+one of WeForge's sessions, and they hold two kinds of request. The first is
+for the work of the repository itself: an ADR to draft, a member to add, a
+convention to change. Such a change is homed here and worked under WeForge
+Method as a change in any member is.
 
 The second is the inbox. A report with no obvious home, such as a problem
 whose cause could lie in any of several members, is filed here. An inbox issue
-is resolved by routing: whoever takes it finds the repository where the fix
-lands, opens a new issue there that states the problem in full, so that its
-readers need nothing from this repository, and closes the inbox issue
-here with a comment naming the new issue by its repository and full ID. A
-report that plainly belongs to one member is filed in that member instead.
+is resolved by routing, which answers it by decision: whoever takes it finds
+the repository where the fix lands, files the bead for that work there with
+the report stated in full, and closes the inbox issue with
+`rad issue state --closed` and a comment naming the repository where the work
+went and the change's slug. A report that plainly belongs to one member is
+filed in that member instead.
 
 Either kind is filed with `rad issue open` in a checkout of this repository.
 Give it a title that states the work or the problem, and a body that says what
-is wanted and what completes it.
+is wanted and what completes it. A fresh session can brainstorm a change from
+that issue alone.
 
-**A change's brief is on its epic.** Anyone may open an issue before a
-brainstorm, stating the problem or the request and what would complete it; a
-fresh session can brainstorm the change from that issue alone, or from a
-request made directly. When the brainstorm ends, the session records the
-brief on the change's epic in the planning store, with the change's slug as a
-bare label: the problem or request, the home, the parts in each repository
-and their order, the completion condition, and the spec's path on its branch
-in the home. When the change has a home issue, the session also writes the
-brief there, with `rad issue edit`. When the home differs from the repository
-of the issue the brainstorm started from, the session closes or relabels the
-first issue as "One home per change" describes. In a public home, the spec
-becomes public with the change's patch; until then the brief stands on its
-own.
+**An issue closes when the work lands.** A session that takes an issue files a
+bead for the work with the issue as its external reference,
+`--external-ref "<repository> issue <full id>"`, leaves one comment on the
+issue, "Taken up as `<slug>`; it closes when the work lands," and works the
+bead. The comment tells the reporter and the next session that the issue is
+held; the bead carries the work's state. When the patch that answers the issue
+merges, the ship closes the issue as solved, `rad issue state --solved`, with
+a comment naming the slug and the merge commit. An issue answered by a
+decision or a comment is closed at once by whoever gives the answer, with
+`rad issue state --closed`. Open therefore means one thing: not yet answered.
 
 **A change has a slug.** The slug is the one name by which a change is pointed
 at in Git, in Radicle and in any record that refers to it: two or three words
@@ -355,31 +376,30 @@ form one flat namespace: a slug is unique across every WeForge repository and
 carries no prefix from any larger unit.
 
 The slug is chosen when the change is first named, and at the latest in its
-brainstorm, which puts it on the home issue. Anyone may open an issue without
-one; the issue gains its slug when the change is brainstormed from it. A larger
-unit of work, such as an arc of changes, has a slug by the same rules when it
-has an issue or a record of its own, and an issue carries exactly one slug,
-that of the change or unit it is the issue of.
+brainstorm. Anyone may open an issue without one; the issue gains the slug of
+the change that answers it. A larger unit of work, such as an arc of changes,
+has a slug by the same rules when it has a record of its own, and an issue
+carries exactly one slug, that of the change that answers it.
 
 The slug appears, unchanged, in each of these places:
 
 - the change's branch name, and its worktree's name;
 - the stem of its spec's and plan's filenames after the date;
 - a `Slug:` line in the spec's header;
-- a label on the home issue and on every sub-issue, so that one label search
-  in any member finds every part of the change;
-- the body line `Slug: <slug>` on each of those issues, the first line on a
-  home issue and the line after the "Part of" line on a sub-issue, so that a
-  reader who cannot tell a slug label from any other label finds the slug in
-  the text;
-- a bare label on the change's epic in the planning store, so that
-  `bd list --label <slug> -t epic` resolves a slug to its epic.
+- a bare label on the change's epic and on each of its parts in the planning
+  store, so that `bd list --label <slug> -t epic --no-parent` resolves a slug
+  to its epic and `bd list --label <slug> --label member:<repository>` to a
+  part;
+- a label on each issue the change answers, so that one label search in any
+  member finds them, and the comment on that issue that says it was taken up.
 
-A part worked in another member carries the change's slug in its sub-issue,
-branch and worktree there, not a slug of its own. Once the slug is in Git it
-does not change, because every one of these places depends on it. A public
-record names a change by its slug, never by a bead ID. The change
-`public-planning` introduced the convention, `landmark-slugs` made it the
-slug, as [ADR 0008](docs/adr/0008-a-change-s-slug-names-it-in-every-tool.md)
-records, and `planning-beads` put it on the change's epic, as
-[ADR 0012](docs/adr/0012-weforge-s-work-is-planned-in-its-beads.md) records.
+A part worked in another repository carries the change's slug in its branch
+and worktree there, not a slug of its own. Once the slug is in Git it does not
+change, because every one of these places depends on it. A public record names
+a change by its slug, never by a bead ID. The change `public-planning`
+introduced the convention, `landmark-slugs` made it the slug, as
+[ADR 0008](docs/adr/0008-a-change-s-slug-names-it-in-every-tool.md) records,
+`planning-beads` put it on the change's epic, as
+[ADR 0012](docs/adr/0012-weforge-s-work-is-planned-in-its-beads.md) records,
+and `beads-loop` made the epic the change's whole record, as
+[ADR 0013](docs/adr/0013-weforge-s-work-runs-on-its-beads.md) records.
