@@ -8,6 +8,8 @@ Accepted
 
 Amended 2026-10-29 by [ADR 0007](0007-weforge-s-work-is-planned-in-its-issues.md): the home issue records the home as soon as it is known.
 
+Amended 2026-10-31 by [ADR 0013](0013-weforge-s-work-runs-on-its-beads.md): the epic holds what the home issue held, and the home issue retires.
+
 ## Context
 
 Most WeForge changes land in one repository, and that repository holds

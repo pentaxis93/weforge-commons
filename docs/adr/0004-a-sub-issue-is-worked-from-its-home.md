@@ -4,7 +4,7 @@ Date: 2026-10-27
 
 ## Status
 
-Accepted
+Superseded by [ADR 0013](0013-weforge-s-work-runs-on-its-beads.md) on 2026-10-31.
 
 ## Context
 

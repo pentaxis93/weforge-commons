@@ -8,6 +8,8 @@ Accepted
 
 Amended 2026-10-29 by [ADR 0007](0007-weforge-s-work-is-planned-in-its-issues.md): the brainstorm starts from a request or an issue and records its brief in the home issue.
 
+Amended 2026-10-31 by [ADR 0013](0013-weforge-s-work-runs-on-its-beads.md): the brainstorm records the brief on the change's epic alone.
+
 ## Context
 
 A session's instructions come from where it starts. Claude Code and Codex load

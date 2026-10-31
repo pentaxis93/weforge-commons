@@ -8,6 +8,8 @@ Accepted
 
 Amended 2026-10-29 by [ADR 0007](0007-weforge-s-work-is-planned-in-its-issues.md): a contributor's own planning is outside WeForge.
 
+Amended 2026-10-31 by [ADR 0013](0013-weforge-s-work-runs-on-its-beads.md): the sub-issue rule it says CONTRIBUTING.md states publicly retired with ADR 0004.
+
 ## Context
 
 [ADR 0001](0001-ecosystem-decisions-live-in-weforge-ecosystem.md) made this

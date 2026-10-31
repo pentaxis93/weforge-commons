@@ -81,6 +81,7 @@ title states the decision, and the status says whether the record still binds.
 
 | ADR | Title | Status |
 | --- | --- | --- |
+| [0013](docs/adr/0013-weforge-s-work-runs-on-its-beads.md) | WeForge's work runs on its beads | Accepted |
 | [0012](docs/adr/0012-weforge-s-work-is-planned-in-its-beads.md) | WeForge's work is planned in its beads | Accepted |
 | [0011](docs/adr/0011-a-service-reports-a-repository-s-status-in-a-document-the-seed-advertises.md) | A service reports a repository's status in a document the seed advertises | Accepted |
 | [0010](docs/adr/0010-a-service-file-carries-an-enabled-switch.md) | A service file carries an enabled switch | Accepted |
@@ -89,7 +90,7 @@ title states the decision, and the status says whether the record still binds.
 | [0007](docs/adr/0007-weforge-s-work-is-planned-in-its-issues.md) | WeForge's work is planned in its issues | Superseded |
 | [0006](docs/adr/0006-ecosystem-decisions-are-public-in-weforge-commons.md) | Ecosystem decisions are public, in weforge-commons | Accepted |
 | [0005](docs/adr/0005-a-change-is-designed-from-weforge-ecosystem.md) | A change is designed from weforge-ecosystem | Accepted |
-| [0004](docs/adr/0004-a-sub-issue-is-worked-from-its-home.md) | A sub-issue is worked from its home | Accepted |
+| [0004](docs/adr/0004-a-sub-issue-is-worked-from-its-home.md) | A sub-issue is worked from its home | Superseded |
 | [0003](docs/adr/0003-one-home-repository-per-change.md) | One home repository per change | Accepted |
 | [0002](docs/adr/0002-a-service-follows-its-trunk-when-four-tests-hold.md) | A service follows its trunk when four tests hold | Accepted |
 | [0001](docs/adr/0001-ecosystem-decisions-live-in-weforge-ecosystem.md) | Ecosystem decisions live in weforge-ecosystem | Superseded |

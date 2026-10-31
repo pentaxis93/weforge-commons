@@ -8,6 +8,8 @@ Accepted
 
 Supersedes [ADR 0007](0007-weforge-s-work-is-planned-in-its-issues.md).
 
+Amended 2026-10-31 by [ADR 0013](0013-weforge-s-work-runs-on-its-beads.md): the brief is on the epic alone, and parts and tasks are beads beneath it.
+
 ## Context
 
 WeForge Method hands a change from stage to stage through documents: the
