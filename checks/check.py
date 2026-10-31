@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Check the repository: the decision records, documentation links and the README's tables."""
+"""Check the repository: the decision records, documentation links, the README's tables and the tests."""
 from datetime import date
 from pathlib import Path
+import io
 import re
 import subprocess
+import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 LINK = re.compile(r"\[[^]\n]+\]\(([^)\s]+)\)")
@@ -156,10 +158,21 @@ def check_readme():
     print(f"Validated {count} repository rows and {len(listed)} decision rows in {README}")
 
 
+def check_tests():
+    """Run every checks/test_*.py with unittest."""
+    suite = unittest.defaultTestLoader.discover(
+        str(ROOT / "checks"), pattern="test_*.py", top_level_dir=str(ROOT / "checks"))
+    output = io.StringIO()
+    result = unittest.TextTestRunner(stream=output, verbosity=1).run(suite)
+    assert result.wasSuccessful(), f"the tests failed:\n{output.getvalue()}"
+    print(f"Ran {result.testsRun} tests")
+
+
 def main():
     check_adrs()
     check_links()
     check_readme()
+    check_tests()
 
 
 if __name__ == "__main__":
