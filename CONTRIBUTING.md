@@ -9,12 +9,50 @@ record governs wherever this document and a record differ.
 
 ## How WeForge is planned
 
-WeForge's work is planned in its issues. Each member's issues hold its work,
-and this repository's issues hold the work that spans members or concerns the
-ecosystem itself. Anyone may pick up an issue, open one, or send a patch, in
-whatever order they choose; how a contributor orders their own work is their
-own affair, and WeForge Method names no planning tool. Git holds each change's
-record: its issues, spec, plan, patches and evidence.
+WeForge's work is planned in its beads, as
+[ADR 0012](docs/adr/0012-weforge-s-work-is-planned-in-its-beads.md) decides.
+One public [Beads](https://github.com/gastownhall/beads) store, kept in this
+repository's `.beads/`, holds every change in flight as an epic and its work
+as beads beneath it, with the dependencies between them, who has claimed
+what, and the work discovered along the way. A session asks the store what is
+ready instead of rebuilding the picture from the repositories, and it files
+what it notices at once, linked to the work that revealed it.
+
+Issues are where anyone reports a problem or asks for work. Each member's
+issues hold requests for that member, and this repository's issues hold
+requests that span members or concern the ecosystem itself. WeForge's own
+planning may start from an issue or directly as a bead. Anyone may pick up an
+issue, open one, or send a patch, in whatever order they choose; how a
+contributor orders their own work is their own affair. Git holds each
+change's record: its spec, plan, patches and evidence.
+
+## Reading the planning store
+
+The store's JSONL export, `.beads/issues.jsonl` on `main`, holds every bead
+and is refreshed hourly. It opens in any text viewer and imports into `bd`.
+
+The store's full history is published here as the ref `refs/dolt/data`, so
+anyone can rebuild its database. Babbie's node,
+`z6Mkj8Xj5E73628Jhxv2JgTkhWqPod7LNqZsiw9JP5kC6JBD`, publishes it in its own
+namespace; the clone's `rad` remote fetches only the canonical branch, so the
+ref is fetched from that namespace by URL. With `bd` 1.3.2 and Dolt 2.6.2
+installed, these commands copy the ref into a local bare repository, with
+`main` beside it because Dolt reads only from a repository that has a branch,
+bootstrap the database from it and list the beads. The local clone is made
+without a checkout, so that `bd bootstrap` reads the history from it rather
+than from the hub that the tracked `.beads/config.yaml` names for WeForge's
+own machines:
+
+```sh
+rad clone rad:z4AwmzGV2fgzyck7sCvy8cwNqeJpY && cd weforge-commons
+git fetch rad://z4AwmzGV2fgzyck7sCvy8cwNqeJpY/z6Mkj8Xj5E73628Jhxv2JgTkhWqPod7LNqZsiw9JP5kC6JBD refs/dolt/data:refs/dolt/data
+git init --bare ../weforge-dolt.git && git push ../weforge-dolt.git refs/dolt/data:refs/dolt/data main:main
+git clone --no-checkout ../weforge-dolt.git ../weforge-beads && cd ../weforge-beads && bd bootstrap --yes && bd list --all
+```
+
+The store's writers are WeForge's own sessions, which sync through a hub on
+Babbie, the host where they run. A contributor proposes work through issues
+and patches.
 
 ## One home per change
 
@@ -62,6 +100,11 @@ then closes the home issue. A change that spans repositories is finished when
 its home issue is closed.
 
 ## Home issues and sub-issues
+
+In the planning store, a part of a change worked in another member is a child
+bead of the change's epic, labelled `member:<repository>`. A sub-issue is
+opened in that member when the part wants public discussion there or the
+repository's own loop or session, and it is marked as this section describes.
 
 Radicle issues have a title, a body and free-text labels, and no relation
 between a parent issue and its parts, so
@@ -288,18 +331,19 @@ Either kind is filed with `rad issue open` in a checkout of this repository.
 Give it a title that states the work or the problem, and a body that says what
 is wanted and what completes it.
 
-**A change's brief is its home issue's body.** A change's issue has two
-moments. Anyone may open it before a brainstorm, stating the problem or the
-request and what would complete it; a fresh session can brainstorm the change
-from that issue alone. When the brainstorm ends, the session records in the
-home issue what the design settled: the home, the parts in each repository
+**A change's brief is on its epic.** Anyone may open an issue before a
+brainstorm, stating the problem or the request and what would complete it; a
+fresh session can brainstorm the change from that issue alone, or from a
+request made directly. When the brainstorm ends, the session records the
+brief on the change's epic in the planning store, with the change's slug as a
+bare label: the problem or request, the home, the parts in each repository
 and their order, the completion condition, and the spec's path on its branch
-in the home. It updates the home issue with `rad issue edit` when it exists
-and opens it when it does not. When the home differs from the repository of
-the issue the brainstorm started from, the session records the brief in the
-home issue and closes or relabels the first issue as "One home per change"
-describes. In a public home, the spec becomes public with the change's patch;
-until then the brief stands on its own.
+in the home. When the change has a home issue, the session also writes the
+brief there, with `rad issue edit`. When the home differs from the repository
+of the issue the brainstorm started from, the session closes or relabels the
+first issue as "One home per change" describes. In a public home, the spec
+becomes public with the change's patch; until then the brief stands on its
+own.
 
 **A change has a slug.** The slug is the one name by which a change is pointed
 at in Git, in Radicle and in any record that refers to it: two or three words
@@ -327,11 +371,15 @@ The slug appears, unchanged, in each of these places:
 - the body line `Slug: <slug>` on each of those issues, the first line on a
   home issue and the line after the "Part of" line on a sub-issue, so that a
   reader who cannot tell a slug label from any other label finds the slug in
-  the text.
+  the text;
+- a bare label on the change's epic in the planning store, so that
+  `bd list --label <slug> -t epic` resolves a slug to its epic.
 
 A part worked in another member carries the change's slug in its sub-issue,
 branch and worktree there, not a slug of its own. Once the slug is in Git it
-does not change, because every one of these places depends on it. The change
-`public-planning` introduced the convention, and `landmark-slugs` made it the
+does not change, because every one of these places depends on it. A public
+record names a change by its slug, never by a bead ID. The change
+`public-planning` introduced the convention, `landmark-slugs` made it the
 slug, as [ADR 0008](docs/adr/0008-a-change-s-slug-names-it-in-every-tool.md)
-records.
+records, and `planning-beads` put it on the change's epic, as
+[ADR 0012](docs/adr/0012-weforge-s-work-is-planned-in-its-beads.md) records.

@@ -40,10 +40,11 @@ Tell what a session started here does by what its request asks:
   home as part of the design. It writes the approved spec into the home's
   checkout and commits it on a branch named for the change. When the home
   does not exist yet, it writes the spec here, and the spec moves with the
-  home's first commit. It records the brief in the home issue as
-  [CONTRIBUTING.md](CONTRIBUTING.md#filing-an-issue-here) describes, updating
-  the issue when it exists and opening it when it does not, and ends at the
-  approved spec without starting planning.
+  home's first commit. It records the brief on the change's epic in the
+  planning store, with the change's slug as its label, and in the home issue
+  when one exists, as
+  [CONTRIBUTING.md](CONTRIBUTING.md#filing-an-issue-here) describes, and ends
+  at the approved spec without starting planning.
 - **Work a change whose home is this repository.** Such a change may be an
   ADR to draft, a member to add or a convention to change. Work it under the
   Method as a change in any member is worked. This includes planning and
