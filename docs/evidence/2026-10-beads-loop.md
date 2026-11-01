@@ -17,8 +17,9 @@ Orca controller on the current Babbie, under the Radicle identity babbie
 (`did:key:z6Mkj8Xj5E73628Jhxv2JgTkhWqPod7LNqZsiw9JP5kC6JBD`), with `rad`
 1.10.3 and `bd` 1.3.2. It reached the CoreOS host as `ssh babbie` and
 `ssh babbie-host`, and the workstations as `ssh mani` and `ssh oreb`. One
-session worked every part from this home. Each of the change's four patches,
-the three before this record's and this record's own, was reviewed before it
+session worked every part from this home, and a later session applied Oreb.
+Each of the change's five patches, the three before this record's, this
+record's own and the later one that records Oreb's step, was reviewed before it
 merged by a fresh reviewer on the most capable model, Claude Opus 5.5 at high
 effort.
 
@@ -150,10 +151,19 @@ the journal read "ac02667..c92cb75 main -> rad/main", "Sync complete." and "No
 stale leases to reclaim". The store checkout stood clean at `c92cb75`, held
 `.beads/PRIME.md`, listed the epics, and `bd prime` printed WeForge's text.
 
-Oreb is not applied. Its dotfiles `main` carries two local commits absent from
-`rad/main`, `1fe1b51` and `0eddd02`, and lags the canonical `main`, and its
-`chezmoi apply` stops at package convergence, which needs the operator's sudo.
-The step is a task under the dotfiles part, left for the operator.
+A session later, Oreb was applied by that session over `ssh oreb`. Its dotfiles
+`main` had carried two local commits absent from `rad/main`, `1fe1b51` and
+`0eddd02`, and lacked `00fff8c` and `d742307`; it was rebased onto `rad/main`
+and now holds the two as `8bdfc16` and `a4b4edd`, still unpublished. A full
+`chezmoi apply` stops at package convergence, which needs the operator's sudo,
+so `chezmoi apply --exclude scripts` wrote the files alone: `chezmoi diff
+--exclude scripts` showed only the unit and `.zshenv`, changed by `d742307` and
+`00fff8c`. After `systemctl --user daemon-reload` and `systemctl --user start
+bd-sync.service` the unit's result was `success`, and the journal read "HEAD is
+now at 4d991ef Export the planning store", "Sync complete." and "No stale leases
+to reclaim". The store checkout stood clean at weforge-commons' `main`,
+`4d991ef`, and `bd prime` printed WeForge's text. Package convergence runs at
+Oreb's next full apply.
 
 ## The store's migration
 
@@ -241,7 +251,7 @@ store's own text lacked: a part closes only when no task beneath it is open,
 the epic's close resolves the issues the epic itself answers, and the change's
 own discovered work is a task beneath its part carrying the slug. This record's
 own review then found that a part's last task may be work no patch delivers,
-as Oreb's step is, and that a migrated epic carries retired issues that are
+as Oreb's step was, and that a migrated epic carries retired issues that are
 closed already. `PRIME.md`, CONTRIBUTING.md and ADR 0013 now say that a part
 closes at the merge that leaves no task open beneath it, or with its last task
 by whoever closes that task, and that the epic's close resolves the issues it
@@ -272,7 +282,7 @@ The in-progress beads before and after the trials were the same two.
 
 For each epic, `bd ready --parent <epic> --exclude-type epic` lists exactly the
 work its repositories' `main` has not merged, and `bd list -t epic --no-parent`
-shows two P1 changes.
+showed two P1 changes.
 
 ## What went differently from the plan
 
@@ -292,29 +302,15 @@ shows two P1 changes.
   Code, and no Codex session ran.
 - `weforge-ci`'s weforge registry part, held by another session, kept its old
   shape.
-- Oreb is not applied, and the change's epic stays open until it is.
+- Oreb was applied a session later, by that session over `ssh oreb` rather
+  than by the operator, with `chezmoi apply --exclude scripts`, since package
+  convergence needs the operator's sudo.
 
 ## What remains
 
-The change's epic stays open, with one task left: applying the dotfiles step on
-Oreb, which needs the operator. On Oreb, the operator brings
-`~/src/pentaxis93-dotfiles` up to the canonical `main` with its two local
-commits on top, publishes them as they choose, runs `chezmoi apply` and
-`systemctl --user daemon-reload`, then `systemctl --user start bd-sync.service`;
-the store's checkout should then be at the canonical `main`, clean, with
-`bd prime` printing WeForge's text.
-
-Whoever closes that task then finishes the change, as the store's text directs
-for a part whose last task no patch delivers:
-
-1. close the dotfiles part, merged as `d742307`, naming Oreb's result;
-2. record Oreb's result in this record, in a short patch to `main`;
-3. check the brief's completion condition against this record and close the
-   epic with this record's path in the reason;
-4. recommend the change for the freed slot: `gascity-pilot` is the one change
-   planned next and waits on `weforge-ci`, so the recommendation names that and
-   the unblocked changes filed and waiting, oldest first.
-
-The weforge-commons part closes at this record's merge: its last task, this
-verification, closes then, with the epic's close passing to whoever closes the
-Oreb task.
+Nothing remains of the change. Oreb's two local dotfiles commits, `8bdfc16` and
+`a4b4edd`, are the operator's to publish, and its package convergence waits for
+its next full `chezmoi apply`. WeForge Method's ship answer does not yet say
+that, when no patch delivers a part's last task, whoever closes that task
+closes the part; a bead filed at P3 brings it to the rule that `PRIME.md`,
+CONTRIBUTING.md and ADR 0013 state.
