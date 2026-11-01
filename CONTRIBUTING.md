@@ -311,8 +311,6 @@ these actions to `plan`:
     shell: cargo xtask check-versions
   - action: shell
     shell: cargo xtask check-macos
-  - action: shell
-    shell: cargo xtask check-publish
 ```
 
 A member without Rust, including weforge-commons and weforge-method, uses only
