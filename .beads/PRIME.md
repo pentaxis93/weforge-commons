@@ -37,15 +37,19 @@ gives the store's side of it.
    when one session works every part. Claim a task as it starts,
    `bd update <id> --claim`; close it as it completes,
    `bd close <id> --reason "<what was done>"`.
-4. Work you notice: file it at once. For this change's work, put it under the
-   part at the epic's priority; otherwise
-   `bd create "<title>" --deps discovered-from:<id> -p 3`.
-5. Merge: the part closes,
+4. Work you notice: file it at once. This change's work goes beneath its part
+   at the epic's priority,
+   `bd create "<title>" --parent <part> --no-inherit-labels -l <slug> --deps discovered-from:<id> -p <N>`;
+   other work is `bd create "<title>" --deps discovered-from:<id> -p 3`.
+5. Merge: each issue the part's beads name as external references closes as
+   solved. The part closes once its patch has merged and the last task beneath
+   it is closed, by the ship or by whoever closes that task, since `bd`
+   refuses to close a bead with open children:
    `bd list --label <slug> --label member:<repository>` then
-   `bd close <part> --reason "Merged as <commit>"`, and each issue its beads
-   name as external references closes as solved.
+   `bd close <part> --reason "Merged as <commit>"`.
 6. Last part closed: check the brief's completion condition against the
-   evidence, close the epic with the evidence's path in the reason, and
+   evidence, close each issue the epic carries as an external reference that is
+   still open as solved, close the epic with the evidence's path in the reason, and
    recommend the next change for the slot.
 7. Before the session ends: `bd sync`. Run it also before and after a claim and
    after a close.

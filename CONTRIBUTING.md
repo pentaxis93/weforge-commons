@@ -48,11 +48,18 @@ each happens owns it:
 4. **Execution** claims and closes the tasks under its repository's part, in
    the order `bd ready --parent <part> --exclude-type epic` gives them, or
    under every part with `--parent <epic>` when one session works them all.
-5. **The ship**, when a part's patch merges, closes the part with the merge
-   commit in the reason and closes the issues its beads answer.
+   Work it notices for the change is filed at once as a task beneath the part,
+   carrying the slug and the epic's priority.
+5. **The ship**, when a part's patch merges, closes the issues its beads
+   answer, and closes the part with the merge commit in the reason when no
+   task beneath it is left open. Otherwise the part closes with its last task,
+   by whoever closes that task, since `bd` refuses to close a bead with open
+   children.
 6. **The epic's close**: whoever closes the last part checks the epic's
-   completion condition against the recorded evidence, closes the epic, and
-   recommends the change that should take the slot next.
+   completion condition against the recorded evidence, closes the issues the
+   epic itself answers that are still open, such as the one its brainstorm
+   started from, closes
+   the epic, and recommends the change that should take the slot next.
 7. **Sync**: every session runs `bd sync` before it ends.
 
 **Priority is capacity.** The operator works two changes at a time, one in
@@ -139,16 +146,18 @@ change that spans repositories is finished when its epic is closed.
 ## A change's parts
 
 A change lands in one or more repositories, and each landing is a part: what
-one patch to that repository delivers. In the planning store each part is a
+the change's patches to that repository deliver, usually one. In the planning
+store each part is a
 bead beneath the change's epic, labelled `member:<repository>` and carrying
 the change's slug. Its description states in full what the part changes in
 that repository and what completes it, so that someone who cannot read the
 home can work the part and judge it done. A part is an epic itself, because
 it holds that repository's tasks rather than being work to claim: planning
-puts one task
-bead beneath it for each task of the plan that lands there, execution claims
-and closes the tasks, and the ship closes the part when its patch merges, with
-the merge commit in the reason.
+puts one task bead beneath it for each task of the plan that lands there, and
+execution claims and closes the tasks. The ship closes the part at the merge
+that leaves no task open beneath it, with the merge commit in the reason; when
+the last task is work that no patch delivers, such as a step on a machine,
+whoever closes that task closes the part.
 
 A session told a change's slug finds the change's epic and reads its brief,
 then finds the part labelled with its own repository and takes the ready

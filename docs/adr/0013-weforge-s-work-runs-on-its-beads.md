@@ -8,6 +8,8 @@ Accepted
 
 Supersedes [ADR 0004](0004-a-sub-issue-is-worked-from-its-home.md). Amends [ADR 0003](0003-one-home-repository-per-change.md), [ADR 0005](0005-a-change-is-designed-from-weforge-ecosystem.md), [ADR 0006](0006-ecosystem-decisions-are-public-in-weforge-commons.md), [ADR 0008](0008-a-change-s-slug-names-it-in-every-tool.md) and [ADR 0012](0012-weforge-s-work-is-planned-in-its-beads.md) in place.
 
+Corrected 2026-11-01, while its change was still open: a part closes at the merge that leaves no task open beneath it, or with its last task.
+
 ## Context
 
 [ADR 0012](0012-weforge-s-work-is-planned-in-its-beads.md) built WeForge's
@@ -97,12 +99,15 @@ whether a slot is open is the operator's word, not a count of P1 epics.
 
 A change's epic is its home record. Beneath it, one part per repository the
 change lands in, the home included, is an epic of its own labelled
-`member:<repository>`; it holds that repository's tasks and is what one patch
-delivers, and its description states in full what the part changes there and
+`member:<repository>`; it holds that repository's tasks and is what the
+change's patches to that repository deliver, and its description states in full what the part changes there and
 what completes it. Parts are epics because they are containers rather than
 work to claim, and a ready list filtered with `--exclude-type epic` leaves
-every container out while keeping their tasks. The ship
-closes a part when its patch merges, and resolves the issues its beads answer.
+every container out while keeping their tasks. The ship resolves the issues a
+part's beads answer when its patch merges, and closes the part at the merge
+that leaves no task open beneath it, since Beads refuses to close a bead with
+open children; when the last task is work no patch delivers, whoever closes
+that task closes the part.
 Whoever closes the last part closes the change's epic, after checking its
 completion condition against the recorded evidence, and recommends the next
 change for the slot by the dependencies between epics. The route from one
