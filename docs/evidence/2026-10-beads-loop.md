@@ -14,9 +14,9 @@ things changed together:
   change in a slot is P1.
 - Issues became the door through which anyone outside WeForge's sessions asks
   for work. The two kinds of issue that had held a change's planning, the home
-  issue (one per change, holding its brief) and the sub-issue (one per
-  repository the change touched), retired, because the store's beads now carry
-  that planning.
+  issue (one per change, holding its brief) and the sub-issue (one per other
+  repository the change touched), retired, because the store's beads now
+  carry that planning.
 
 The record belongs to the
 [spec](../superpowers/specs/2026-10-31-beads-loop-design.md), the
@@ -32,8 +32,8 @@ bead is one item in it. A change is an epic, a bead that holds other beads. A
 part is the share of a change that lands in one repository, itself an epic
 beneath the change's epic, and a task is one step of the plan, a bead beneath
 its part. The slug is the change's short name, here `beads-loop`, which labels
-its beads and appears in its commits. Babbie is the Orca controller and agent
-identity that ran the work, Mani and Oreb are the operator's two workstations,
+its beads and names its branch, spec and plan. Babbie is the host where
+WeForge's agent sessions run, Mani and Oreb are the operator's two workstations,
 and an answer is the Method's text for one stage, such as the text that tells a
 brainstorming session where to record a brief.
 
@@ -66,8 +66,8 @@ so ... would inherit the block and never close
 ```
 
 Parts became epics nested under the change's epic instead, the way Beads models
-a container. A part is ready to work only through its tasks, so the ready list
-excludes epics. On the store, after the change:
+a container, and `--exclude-type epic` keeps them off the ready list, which
+then holds tasks alone. On the store, after the change:
 
 - `bd ready --parent <epic> --exclude-type epic` listed the first task and no
   part;
@@ -135,8 +135,8 @@ request or the issue's label, and the radicle skill leaves a reporter's
 description as written; the brainstorming and ship answers take the
 acknowledgement and the priority scale from the project's conventions and
 `PRIME.md`; and work needed in a repository outside the store stays an issue.
-The review's findings were then re-graded by their effect on a reader, and three
-more were fixed: a part closes only once its
+The review's findings were then re-graded by their effect, and three more
+were fixed: a part closes only once its
 tasks are, since in a throwaway store `bd close <part>` with an open task
 beneath it refused ("cannot close …: 1 open child issue(s); close children
 first or use --force"); the priority move names the entering change's slug; and
@@ -152,7 +152,8 @@ by fast-forward, `main` `abfead9..9cf9a7e`.
 
 Delivery followed weforge-method's `docs/delivery.md`, which describes how the
 Method reaches the Orca controller that the Babbie Ops repository runs. Its
-prerequisite, an issue asking Babbie Ops for the managed settings, is solved.
+prerequisite, an issue asking Babbie Ops to remove the start-up hooks from
+the controller's managed settings, is solved.
 The host's storage held `9cf9a7e` as `main`;
 `p93-orca host refresh --json` reported weforge-method at revision `9cf9a7e`,
 changed, with no error in any source; the managed checkout
@@ -164,8 +165,8 @@ installed route, run from this repository, printed the Workspace section and
 
 ## pentaxis93-dotfiles: the workstations' checkout
 
-`bd-sync.service`, the workstations' scheduled unit that keeps the store's
-dedicated checkout in step with the hub, now fetches `rad` in the store's dedicated checkout and, when
+`bd-sync.service`, the workstations' hourly unit that syncs the store with
+the hub on Babbie, now fetches `rad` in the store's dedicated checkout and, when
 the checkout is on `main`, resets it to `rad/main` before `bd sync`; a failed
 fetch stops the run. Three new tests failed before the unit changed and passed
 after. In the controller the full suite has eleven errors that `rad/main` has
@@ -173,9 +174,9 @@ too, because chezmoi and a Python module are absent there; on Mani, from
 `git archive` of the branch and of its base, all 60 tests passed for both.
 Before the change, both workstations' store checkouts were clean, on `main`,
 with no `node_id` in a tracked file, so the hourly reset to `rad/main` discards
-nothing. (`node_id` names a machine as one replica of the store and belongs in
-that machine's own Beads configuration; a copy in a tracked file would be a
-machine-specific setting that the reset overwrites.)
+nothing. (`node_id` is each machine's own setting, which pentaxis93-dotfiles'
+README sets with `bd config set node_id "$(hostname -s)"`; written into a
+tracked file, it is what the reset would discard.)
 
 Patch `db9e2a1c0324a7898632547ac9de1b8a3c19b436` opened at `0862bb2`. The review
 found no critical or important issue; it ran `systemd-analyze verify` on a copy
@@ -208,9 +209,10 @@ Oreb's next full apply.
 ## The store's migration
 
 Before: six top-level epics, `beads-loop` and `weforge-ci` at P1 and the other
-four at P2, and 22 part beads, all typed `task`; the parts that stood for a change's home had no
-`member:` label. Each open part was matched against its repository's `main` and patches,
-and the merged ones closed with their merge commits:
+four at P2, and 22 part beads, all typed `task`; the parts that landed in
+their change's home repository had no `member:` label. Each open part was
+matched against its repository's `main` and patches, and the merged ones
+closed with their merge commits:
 
 | Change | Part | Merged as |
 | --- | --- | --- |
@@ -247,9 +249,10 @@ repositories keep no `member:` label until their planning splits them.
 Priorities moved with `bd update <epic> -p <N>` and
 `bd list --label <slug> -n 0 --json | jq -r '.[].id' | xargs -n1 bd update -p <N>`.
 Each slug's open beads then carried one priority, equal to its epic's; the
-output of that check was not kept. `gascity-pilot` entered at P2 with the operator's decision as its brief,
-depending on `weforge-ci`, and the prime-text task that `planning-beads` filed
-closed as absorbed. After: `beads-loop` and `weforge-ci` at P1, `gascity-pilot`
+output of that check was not kept. `gascity-pilot` entered at P2 with the
+operator's decision as its brief, depending on `weforge-ci`, and the
+prime-text task that `planning-beads` filed closed as absorbed. After:
+`beads-loop` and `weforge-ci` at P1, `gascity-pilot`
 at P2, and `chosen-labels`, `radicle-releases`, `declared-pages` and
 `weforge-pages` at P3. `bd ready --exclude-type epic` listed tasks only, P1
 first. These priorities are the store's state at the end of the session; the
@@ -292,12 +295,13 @@ fetched.
 
 ## The store's text after the Method's review
 
-The review of the Method's patch found three rules that the answers now state and the
-store's own text lacked: a part closes only when no task beneath it is open,
-the epic's close resolves the issues the epic itself answers, and the change's
-own discovered work is a task beneath its part carrying the slug. The review of
-this record's own patch then found that a part's last task may be work no patch delivers,
-as Oreb's step was, and that a migrated epic carries retired issues that are
+The review of the Method's patch found three rules that the answers now state
+and the store's own text lacked: a part closes only when no task beneath it is
+open, the epic's close resolves the issues the epic itself answers, and the
+change's own discovered work is a task beneath its part carrying the slug. The
+review of this record's own patch then found that a part's last task may be
+work no patch delivers, as Oreb's step was, and that a migrated epic carries
+retired issues that are
 closed already. `PRIME.md`, CONTRIBUTING.md and ADR 0013 now say that a part
 closes at the merge that leaves no task open beneath it, or with its last task
 by whoever closes that task, and that the epic's close resolves the issues it
@@ -313,14 +317,15 @@ file. Two of those claims can be observed again. On 2026-11-02, at `main`
 `73331ab` plus this record's revision, `python3 checks/check.py` here printed
 "Validated 13 decision records", "Validated 135 documentation links",
 "Validated 18 repository rows and 13 decision rows in README.md" and "Ran 18
-tests". The route, run the same day from this repository, named `working.md`,
-`brainstorming.md`, `planning.md`, `executing.md`, `finishing.md` and `ship.md`
-under "Reading", and `working.md` contains the phrase the integration check
-requires, "session's name". The Method checkout's own `python3 checks/check.py`
-was not repeated: it has moved on from `9cf9a7e` to `f0a2bb1`, and its suite
-builds scratch Beads stores for a long run, which a read-only observation should
-not start. Its `checks/installation.py` was run instead and printed eleven
-`ok:` lines, though for `f0a2bb1`, not for the delivered revision.
+tests". The Method checkout has since moved on from the delivered `9cf9a7e`
+to `f0a2bb1`, so what follows observes `f0a2bb1`. The route, run the same day
+from this repository, named `working.md`, `brainstorming.md`, `planning.md`,
+`executing.md`, `finishing.md` and `ship.md` under "Reading", and `working.md`
+contains the phrase the integration check requires, "session's name". The
+Method checkout's own `python3 checks/check.py` was not repeated, since its
+suite builds scratch Beads stores for a long run, which a read-only observation
+should not start; its `checks/installation.py` was run instead and printed
+eleven `ok:` lines.
 
 Two fresh sessions ran as `claude --print`, Claude Code's non-interactive mode,
 on Claude Opus 5.5 at high effort, from this repository's checkout on Babbie.
@@ -345,9 +350,9 @@ Codex.
 At the end of the session, `bd ready --parent <epic> --exclude-type epic`
 listed, for each epic, the work that its repositories' `main` had not merged,
 and `bd list -t epic --no-parent` showed two P1 changes, `beads-loop` and
-`weforge-ci`. The store has changed since, so this cannot be repeated now: on 2026-11-02 the same
-list shows `weforge-ci`, the Babbie cutover (added later) and the Gas City
-pilot (raised from P2) at P1, and `beads-loop` no longer appears.
+`weforge-ci`. The store has changed since, so this cannot be repeated now: on
+2026-11-02 the same list shows `weforge-ci`, the Babbie cutover and the Gas
+City pilot (since raised from P2) at P1, and `beads-loop` no longer appears.
 
 ## What went differently from the plan
 
@@ -363,9 +368,9 @@ pilot (raised from P2) at P1, and `beads-loop` no longer appears.
 - The store's text was revised again after the Method's review, in this
   record's patch, the second of the change's patches to this repository.
 - Delivery of the Method ran the route rather than the qualification
-  scenarios (the Method's scripted trials of fresh sessions, which its delivery
-  procedure asks for); the fresh-session trials above exercise the new answers in Claude
-  Code, and no Codex session ran.
+  scenarios (the Method's trials in fresh sessions against a disposable
+  fixture, which its delivery procedure asks for); the fresh-session trials
+  above exercise the new answers in Claude Code, and no Codex session ran.
 - `weforge-ci`'s weforge registry part, held by another session, kept its old
   shape.
 - Oreb was applied a session later, by that session over `ssh oreb` rather
