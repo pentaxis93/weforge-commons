@@ -72,7 +72,7 @@
 # - github.token    → use GITHUB_TOKEN env var instead
 
 sync:
-    remote: "git+ssh://core@babbie.tailee4ebe.ts.net/var/mnt/stores/orca/controller-profile/beads/hub.git"
+    remote: "git+ssh://pentaxis93@babbie.tailee4ebe.ts.net/var/home/pentaxis93/.local/share/weforge/beads/hub.git"
 export:
     auto: false
 prime:
