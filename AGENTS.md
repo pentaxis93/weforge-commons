@@ -42,10 +42,13 @@ Tell what a session started here does by what its request asks:
   does not exist yet, it writes the spec here, and the spec moves with the
   home's first commit. It records the brief on the change's epic in the
   planning store, with the change's slug as its label and the priority the
-  operator gives it, and names the issue it started from, if any, as the
-  epic's external reference, as
-  [CONTRIBUTING.md](CONTRIBUTING.md#how-weforge-is-planned) describes. It ends
-  at the approved spec without starting planning.
+  operator gives it, and links the epic to any change it waits on with
+  `bd dep add`, as
+  [CONTRIBUTING.md](CONTRIBUTING.md#how-weforge-is-planned) describes. It
+  names the issue it started from, if any, as the epic's external reference,
+  puts the slug on that issue and leaves the comment that says it was taken
+  up, as [CONTRIBUTING.md](CONTRIBUTING.md#filing-an-issue-here) describes.
+  It ends at the approved spec without starting planning.
 - **Work a change whose home is this repository.** Such a change may be an
   ADR to draft, a member to add or a convention to change. Work it under the
   Method as a change in any member is worked. This includes planning and

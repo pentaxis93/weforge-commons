@@ -41,7 +41,10 @@ each happens owns it:
    brief is on its epic: the request, the home, the parts in each repository
    and their order, the completion condition, and the spec's path on its
    branch. In a public home the spec becomes public with the change's patch;
-   until then the brief stands on its own.
+   until then the brief stands on its own. A change that waits on another
+   change is linked to it with `bd dep add <this epic> <other epic>`, and a
+   change started from an issue carries the issue as the epic's external
+   reference, as [Filing an issue here](#filing-an-issue-here) describes.
 3. **Planning**, in a fresh session in the home, decomposes the approved plan
    into one part per repository and one task per plan task beneath it, each
    at the epic's priority, as [A change's parts](#a-changes-parts) describes.
@@ -58,8 +61,8 @@ each happens owns it:
 6. **The epic's close**: whoever closes the last part checks the epic's
    completion condition against the recorded evidence, closes the issues the
    epic itself answers that are still open, such as the one its brainstorm
-   started from, closes
-   the epic, and recommends the change that should take the slot next.
+   started from, closes the epic with the path of that evidence in the reason,
+   and recommends the change that should take the slot next.
 7. **Sync**: every session runs `bd sync` before it ends.
 
 **Priority is capacity.** The operator works two changes at a time, one in
@@ -69,7 +72,7 @@ each of two focus slots, and the store writes that capacity as priority:
 | --- | --- | --- |
 | P0 | Broken and preempting the slots | The operator, or a session at once, saying so |
 | P1 | In a focus slot; at most two changes | The session that fills the slot, at the operator's word |
-| P2 | Planned and next when a slot opens | The brainstorm, or the operator |
+| P2 | Planned and next when a slot opens | The brainstorm, when the operator names no priority and no slot is open; or the operator |
 | P3 | Filed and waiting | The default for a new epic or standalone bead |
 | P4 | Parked | The operator |
 
@@ -364,7 +367,8 @@ that issue alone.
 
 **An issue closes when the work lands.** A session that takes an issue files a
 bead for the work with the issue as its external reference,
-`--external-ref "<repository> issue <full id>"`, leaves one comment on the
+`--external-ref "<repository> issue <full id>"`, puts the change's slug on the
+issue with `rad issue label <id> --add <slug>`, leaves one comment on the
 issue, "Taken up as `<slug>`; it closes when the work lands," and works the
 bead. The comment tells the reporter and the next session that the issue is
 held; the bead carries the work's state. When the patch that answers the issue
@@ -393,10 +397,10 @@ The slug appears, unchanged, in each of these places:
 - the change's branch name, and its worktree's name;
 - the stem of its spec's and plan's filenames after the date;
 - a `Slug:` line in the spec's header;
-- a bare label on the change's epic and on each of its parts in the planning
-  store, so that `bd list --label <slug> -t epic --no-parent` resolves a slug
-  to its epic and `bd list --label <slug> --label member:<repository>` to a
-  part;
+- a bare label on the change's epic, on each of its parts and on each of the
+  tasks beneath them in the planning store, so that
+  `bd list --label <slug> -t epic --no-parent` resolves a slug to its epic and
+  `bd list --label <slug> --label member:<repository>` to a part;
 - a label on each issue the change answers, so that one label search in any
   member finds them, and the comment on that issue that says it was taken up.
 
