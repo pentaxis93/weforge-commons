@@ -17,7 +17,7 @@ change that touches such a decision cites the record there or proposes one.
 
 Checks: python3 checks/check.py
 
-Delivery: Radicle patches to main. A change is done once its patch is merged to main. main also receives the planning store's hourly export commits.
+Delivery: Radicle patches to main. A change is done once its patch is merged to main.
 
 ## Sessions started here
 
@@ -41,7 +41,7 @@ Tell what a session started here does by what its request asks:
   checkout and commits it on a branch named for the change. When the home
   does not exist yet, it writes the spec here, and the spec moves with the
   home's first commit. It records the brief on the change's epic in the
-  planning store, with the change's slug as its label and the priority the
+  planning store, in the city's scope, with the change's slug as its label and the priority the
   operator gives it, and links the epic to any change it waits on with
   `bd dep add`, as
   [CONTRIBUTING.md](CONTRIBUTING.md#how-weforge-is-planned) describes. It
@@ -63,9 +63,19 @@ The other work on a change happens as follows:
   [ADR 0003](docs/adr/0003-one-home-repository-per-change.md), one home
   repository per change, and
   [ADR 0013](docs/adr/0013-weforge-s-work-runs-on-its-beads.md), a part as a
-  bead beneath the change's epic.
+  bead beneath the change's epic, or, during the Gas City pilot, in its rig's
+  scope joined to the epic by the slug.
 - Whoever closes a change's last part closes the change's epic, as
   [ADR 0013](docs/adr/0013-weforge-s-work-runs-on-its-beads.md) requires.
+
+During the Gas City pilot, a session Gas City starts (`GC_SESSION_ID` is set)
+follows its slung step's scope and artifact paths, and reads the rest of these
+instructions as the conventions it works under. A hand session's scope is its
+rig's when it runs in a rig, or the city's, reached with
+`gc bd --city ~/cities/weforge`, when it runs elsewhere; a change's epic is
+always in the city's scope, so a session started here, in a rig, creates and
+updates it there with `gc bd --city ~/cities/weforge`, as
+[CONTRIBUTING.md](CONTRIBUTING.md#how-weforge-is-planned) describes.
 
 A brainstorm ends at the approved spec, and planning starts in a fresh
 session, on purpose. Superpowers assumes that one session carries its context

@@ -11,13 +11,43 @@ record governs wherever this document and a record differ.
 
 WeForge's work runs on its beads, as
 [ADR 0012](docs/adr/0012-weforge-s-work-is-planned-in-its-beads.md) and
-[ADR 0013](docs/adr/0013-weforge-s-work-runs-on-its-beads.md) decide. One
-public [Beads](https://github.com/gastownhall/beads) store, kept in this
-repository's `.beads/`, holds every change in flight as an epic and its work
-as beads beneath it, with the dependencies between them, who has claimed
-what, and the work discovered along the way. A session asks the store what is
-ready instead of rebuilding the picture from the repositories, and it files
-what it notices at once, linked to the work that revealed it.
+[ADR 0013](docs/adr/0013-weforge-s-work-runs-on-its-beads.md) decide. The
+[Beads](https://github.com/gastownhall/beads) planning store holds every
+change in flight as an epic and its work as beads beneath it, with the
+dependencies between them, who has claimed what, and the work discovered
+along the way. A session asks the store what is ready instead of rebuilding
+the picture from the repositories, and it files what it notices at once,
+linked to the work that revealed it.
+
+Since 2 November 2026 the planning store is piloted in a
+[Gas City](https://github.com/gastownhall/gascity) city, `weforge`, on Babbie,
+under the change `gascity-pilot`, and this repository no longer tracks it.
+The city's scope keeps each change's epic, and a rig's scope keeps that
+repository's parts and tasks. The record is ADR 0014, on the
+`gascity-pilot` branch in Babbie's namespace of this repository, fetched by
+URL as [Reading the planning store](#reading-the-planning-store) fetches the
+ref. It lands on `main` if the pilot is adopted; if it is not, the branch is
+dropped, and with it the pilot's text in this document and in
+[AGENTS.md](AGENTS.md).
+
+**Finding your work.** A session's `BEADS_ACTOR` is its name, so a claim shows
+who holds what. A session in a rig's checkout reaches the rig's scope with
+`bd`; elsewhere it names the city, `gc bd --city ~/cities/weforge`, and
+reaches a rig's scope with `gc --city ~/cities/weforge bd --rig <rig>`. A
+change's epic is always in the city's scope, so a session creates, reads,
+links, reprioritises and closes it with `gc bd --city ~/cities/weforge`,
+wherever it runs. A part is in its repository's rig scope when the
+repository is a rig, linked to its epic by the slug, since no edge crosses
+scopes; a part in a repository that is not a rig is in the city's scope,
+beneath its epic. Told a slug, a session finds the change's epic, whose
+description is its brief, with `bd list --label <slug> -t epic --no-parent`
+in the city's scope, then its own repository's part with
+`bd list --label <slug> --label member:<repository>` in the part's scope, and
+the part's ready tasks with `bd ready --parent <part> --exclude-type epic`.
+Told nothing, a session lists the ready tasks in priority order with
+`bd ready --exclude-type epic` in its scope, or across every scope with
+`gc --city ~/cities/weforge ready`, proposes what it would take and why, and
+claims once the operator agrees.
 
 Work reaches the beads through two doors. Issues are where anyone who is not
 one of WeForge's sessions reports a problem or asks for work: each member's
@@ -37,7 +67,8 @@ each happens owns it:
    issue, or as work a session notices and files at once.
 2. **The brainstorm**, in a session started in weforge-commons, ends at the
    approved spec on the slug's branch in the home and at the change's epic,
-   `bd create "<title>" -t epic -l <slug> -p <N> -d "<brief>"`. A change's
+   created in the city's scope,
+   `gc bd --city ~/cities/weforge create "<title>" -t epic -l <slug> -p <N> -d "<brief>"`. A change's
    brief is on its epic: the request, the home, the parts in each repository
    and their order, the completion condition, and the spec's path on its
    branch. In a public home the spec becomes public with the change's patch;
@@ -48,22 +79,39 @@ each happens owns it:
 3. **Planning**, in a fresh session in the home, decomposes the approved plan
    into one part per repository and one task per plan task beneath it, each
    at the epic's priority, as [A change's parts](#a-changes-parts) describes.
+   A part in a rig is created in the rig's scope, carrying the slug, since
+   it has no parent to take it from,
+   `bd create "<title>" -t epic -l <slug> -l member:<repository> -p <N> -d "<the part's change and what completes it>"`;
+   a part in a repository that is not a rig is created beneath the epic in
+   the city's scope,
+   `bd create "<title>" -t epic --parent <epic> -l member:<repository> -p <N> -d "<the part's change and what completes it>"`.
+   A task is
+   `bd create "<title>" --parent <part> --no-inherit-labels -l <slug> -p <N>`,
+   in its part's scope, and where order matters, `bd dep add <later> <earlier>`.
 4. **Execution** claims and closes the tasks under its repository's part, in
    the order `bd ready --parent <part> --exclude-type epic` gives them, or
-   under every part with `--parent <epic>` when one session works them all.
-   Work it notices for the change is filed at once as a task beneath the part,
-   carrying the slug and the epic's priority.
+   under each part in turn, in the part's own scope, when one session works
+   them all. It
+   claims a task as it starts, `bd update <id> --claim`, and closes it as it
+   completes, `bd close <id> --reason "<what was done>"`. Work it notices for
+   the change is filed at once as a task beneath the part, carrying the slug
+   and the epic's priority,
+   `bd create "<title>" --parent <part> --no-inherit-labels -l <slug> --deps discovered-from:<id> -p <N>`;
+   other work it notices is
+   `bd create "<title>" --deps discovered-from:<id> -p 3`.
 5. **The ship**, when a part's patch merges, closes the issues its beads
    answer, and closes the part with the merge commit in the reason when no
-   task beneath it is left open. Otherwise the part closes with its last task,
-   by whoever closes that task, since `bd` refuses to close a bead with open
-   children.
+   task beneath it is left open, `bd close <part> --reason "Merged as <commit>"`.
+   Otherwise the part closes once its patch has merged and the last task
+   beneath it is closed, by whoever closes that task, since `bd` refuses to
+   close a bead with open children.
 6. **The epic's close**: whoever closes the last part checks the epic's
    completion condition against the recorded evidence, closes the issues the
    epic itself answers that are still open, such as the one its brainstorm
    started from, closes the epic with the path of that evidence in the reason,
    and recommends the change that should take the slot next.
-7. **Sync**: every session runs `bd sync` before it ends.
+7. **Sync**: every session runs `bd sync` before it ends, and also before and
+   after a claim and after a close, in each scope it wrote to.
 
 **Priority is capacity.** The operator works two changes at a time, one in
 each of two focus slots, and the store writes that capacity as priority:
@@ -78,17 +126,26 @@ each of two focus slots, and the store writes that capacity as priority:
 
 Every bead under an epic carries the epic's priority, so the store's ready
 list reads in slot order. `bd` gives a new bead P2 unless told otherwise,
-so every bead is created with its priority named. A slot may be held by work
+so every bead is created with its priority named. When a change enters a
+slot, its epic and its open beads move together: `bd update <epic> -p 1` in
+the city's scope, then
+`bd list --label <slug> -n 0 --json | jq -r '.[].id' | xargs -n1 bd update -p 1`
+in the city's scope and in each rig's scope that holds one of its parts. A
+slot may be held by work
 outside this store, so whether a slot is open is the operator's word rather
 than a count of P1 changes.
 
 ## Reading the planning store
 
-The store's JSONL export, `.beads/issues.jsonl` on `main`, holds every bead
-and is refreshed hourly. It opens in any text viewer and imports into `bd`.
+During the Gas City pilot this repository's copy of the store stands still.
+The JSONL export, `.beads/issues.jsonl`, was last committed to `main` on
+2 November 2026 at 23:05 UTC, in `557ceeb`, and is read from that commit;
+the file has left `main`. The store's history up to the pilot's cutover, the
+same day, is published here as the ref `refs/dolt/data`, so anyone can
+rebuild the database as it stood then. What is planned after the cutover is
+kept in the city, which is private until the pilot's verdict.
 
-The store's full history is published here as the ref `refs/dolt/data`, so
-anyone can rebuild its database. Babbie, the host where WeForge's agent
+Babbie, the host where WeForge's agent
 sessions run, publishes it from its Radicle node,
 `z6Mkj8Xj5E73628Jhxv2JgTkhWqPod7LNqZsiw9JP5kC6JBD`, in that node's own
 namespace; the clone's `rad` remote fetches only the canonical branch, so the
@@ -96,9 +153,7 @@ ref is fetched from that namespace by URL. With `bd` 1.3.2 and Dolt 2.6.2
 installed, these commands copy the ref into a local bare repository, with
 `main` beside it because Dolt reads only from a repository that has a branch,
 bootstrap the database from it and list the beads. The local clone is made
-without a checkout, so that `bd bootstrap` reads the history from it rather
-than from the hub that the tracked `.beads/config.yaml` names for WeForge's
-own machines:
+without a checkout, so that `bd bootstrap` reads the history from it alone:
 
 ```sh
 rad clone rad:z4AwmzGV2fgzyck7sCvy8cwNqeJpY && cd weforge-commons
@@ -107,8 +162,8 @@ git init --bare ../weforge-dolt.git && git push ../weforge-dolt.git refs/dolt/da
 git clone --no-checkout ../weforge-dolt.git ../weforge-beads && cd ../weforge-beads && bd bootstrap --yes && bd list --all
 ```
 
-The store's writers are WeForge's own sessions, which sync through a hub on
-Babbie. A contributor proposes work through issues
+The store's writers are WeForge's own sessions, which sync each scope through
+a hub of its own on Babbie. A contributor proposes work through issues
 and patches.
 
 ## One home per change
@@ -150,9 +205,10 @@ change that spans repositories is finished when its epic is closed.
 
 A change lands in one or more repositories, and each landing is a part: what
 the change's patches to that repository deliver, usually one. In the planning
-store each part is a
-bead beneath the change's epic, labelled `member:<repository>` and carrying
-the change's slug. Its description states in full what the part changes in
+store each part is a bead labelled `member:<repository>` and carrying the
+change's slug, beneath the change's epic in the city's scope, or, during the
+Gas City pilot, in its rig's scope and joined to the epic by the slug when its
+repository is a rig. Its description states in full what the part changes in
 that repository and what completes it, so that someone who cannot read the
 home can work the part and judge it done. A part is an epic itself, because
 it holds that repository's tasks rather than being work to claim: planning
@@ -172,8 +228,9 @@ bd list --label <slug> --label member:<repository>
 bd ready --parent <part> --exclude-type epic
 ```
 
-A reader of a public member whose home is private reads the change's beads in
-this repository's public export, as
+A reader of a public member whose home is private read the change's beads in
+this repository's public export until the Gas City pilot; what is planned
+since is kept in the city, as
 [Reading the planning store](#reading-the-planning-store) describes. The
 home issues and sub-issues that changes kept before
 [ADR 0013](docs/adr/0013-weforge-s-work-runs-on-its-beads.md) have retired and

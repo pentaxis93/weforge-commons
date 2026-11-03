@@ -1,3 +1,21 @@
 __pycache__/
 .superpowers/
 .beads.gate.lock
+
+# As a rig of the weforge city, this repository's Beads scope lives on
+# Babbie's Dolt server, and of .beads only identity.toml may be tracked
+# (ADR 0014).
+.beads/*
+!.beads/identity.toml
+.gc/
+.claude/
+# A link to the rig's worktrees, which the directory pattern worktrees/
+# would not match.
+/worktrees
+
+# What bd init appends and commits when these are missing.
+.dolt/
+*.db
+.beads-credential-key
+.beads/proxieddb/
+*.gate.lock*
