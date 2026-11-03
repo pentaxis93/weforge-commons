@@ -81,6 +81,7 @@ title states the decision, and the status says whether the record still binds.
 
 | ADR | Title | Status |
 | --- | --- | --- |
+| [0014](docs/adr/0014-weforge-writes-its-programs-in-rust.md) | WeForge writes its programs in Rust | Accepted |
 | [0013](docs/adr/0013-weforge-s-work-runs-on-its-beads.md) | WeForge's work runs on its beads | Accepted |
 | [0012](docs/adr/0012-weforge-s-work-is-planned-in-its-beads.md) | WeForge's work is planned in its beads | Accepted |
 | [0011](docs/adr/0011-a-service-reports-a-repository-s-status-in-a-document-the-seed-advertises.md) | A service reports a repository's status in a document the seed advertises | Accepted |
