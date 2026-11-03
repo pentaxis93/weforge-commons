@@ -9,6 +9,10 @@ Accepted
 Amended by [0010](0010-a-service-file-carries-an-enabled-switch.md), dated
 2026-10-30: a service file carries an explicit `enabled` switch.
 
+Amended 2026-11-03 by [ADR 0014](0014-weforge-writes-its-programs-in-rust.md):
+WeForge Method is no longer a `.weforge/` service, so `method.toml` is
+withdrawn from the service files.
+
 ## Context
 
 WeForge Method keeps a project's methodology selection in
@@ -68,16 +72,16 @@ its default branch. `config.toml` declares the repository's forge:
 seed = "seed.weforge.build"
 ```
 
-Each service has one file named for it, `method.toml`, `pages.toml`,
-`docket.toml`, whose schema the service owns and documents. A service is on for
-a repository when `config.toml` names the service's seed and the service's file
-is present, and off otherwise; these two files are the switch. Services read
-these files from the canonical default head, the delegates' statement under the
-identity's threshold, so a change to them proposed in a patch or on a
-delegate's own branch takes effect once it is merged. Each service reads its
-own file and passes over the others. `weforge init` writes `config.toml` when
-it registers a repository. A later repository-wide fact is a table in
-`config.toml` added by a change that cites this record. The format is TOML.
+Each service has one file named for it, `pages.toml`, `docket.toml`, whose
+schema the service owns and documents. A service is on for a repository when
+`config.toml` names the service's seed and the service's file is present, and
+off otherwise; these two files are the switch. Services read these files from
+the canonical default head, the delegates' statement under the identity's
+threshold, so a change to them proposed in a patch or on a delegate's own branch
+takes effect once it is merged. Each service reads its own file and passes over
+the others. `weforge init` writes `config.toml` when it registers a repository.
+A later repository-wide fact is a table in `config.toml` added by a change that
+cites this record. The format is TOML.
 
 ## Consequences
 
@@ -99,6 +103,5 @@ this record:
   turn a site on, and `agents.md` states the same capability for agents.
 
 Docket's per-repository settings become `docket.toml` under this rule. Services
-that were running before this record, following-main and the compute pool,
-adopt it through their own changes. WeForge Method's `method.toml` already
-conforms.
+that were running before this record, following-main and the compute pool, adopt
+it through their own changes.

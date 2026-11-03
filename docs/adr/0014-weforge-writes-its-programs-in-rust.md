@@ -88,6 +88,21 @@ nothing of WeForge's needs them. Gas City's packs still need `python3` on the
 supervisor's `PATH` for their build checks and the Mayor's task conversion,
 and it is provided there as Gas City's dependency until upstream changes.
 
+The WeForge Method plugin, which served sessions started by hand, is retired
+with its Python rather than ported: sessions start through the weforge city,
+whose WeForge pack carries the Method's skills, as the operator decided on
+2026-11-03 in the `rust-shop` design. Nothing then reads
+`.weforge/method.toml`, and WeForge Method is no longer a `.weforge/` service.
+This amends [ADR 0010](0010-a-service-file-carries-an-enabled-switch.md) in
+place, withdrawing its Consequences paragraph that began "WeForge Method's
+route reads `enabled` from `.weforge/method.toml`", whose route, member
+declarations and migration are overtaken, and
+[ADR 0009](0009-a-repository-turns-a-weforge-service-on-in-its-weforge-directory.md),
+withdrawing `method.toml` from its list of service files and its sentence
+"WeForge Method's `method.toml` already conforms." ADR 0010's switch still
+governs Pages, CI and Docket. Each repository removes its `method.toml` in its
+part of `rust-shop`.
+
 Rust's toolchain, compile times and the Rust crates WeForge depends on are the
 cost taken, against one stack, checked types and binaries that run without an
 interpreter or a checkout.

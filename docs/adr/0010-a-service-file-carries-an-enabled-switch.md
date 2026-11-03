@@ -6,6 +6,10 @@ Date: 2026-10-30
 
 Accepted
 
+Amended 2026-11-03 by [ADR 0014](0014-weforge-writes-its-programs-in-rust.md):
+WeForge Method is no longer a `.weforge/` service, and the Consequences
+paragraph on its route and the `enabled` migration is withdrawn.
+
 ## Context
 
 [ADR 0009](0009-a-repository-turns-a-weforge-service-on-in-its-weforge-directory.md)
@@ -17,7 +21,7 @@ settings a repository may want to keep for its next use.
 An explicit switch lets a repository keep those settings while the service is
 off. A reader can see the intended state in the file, without knowing that its
 presence carries a meaning. CI needs this declaration in `ci.toml`, and the
-same rule serves Pages, WeForge Method and Docket.
+same rule serves Pages and Docket.
 
 ## Decision
 
@@ -45,12 +49,6 @@ Pages reads `enabled` from `.weforge/pages.toml` from its first live use. The
 Pages reader in weforge-infra gains the switch before the publication gate
 opens, and pentaxis93.dev adds `enabled = true` to its `pages.toml` before its
 site goes live.
-
-WeForge Method's route reads `enabled` from `.weforge/method.toml`, and every
-member adds `enabled = true` to that file. During this migration the route
-treats a missing key as on until every member carries the line; after the
-migration, a missing key means off. The Method's change coordinates the route
-and the member declarations.
 
 Docket's `docket.toml`, when its design defines it, carries the key. CI uses
 `ci.toml`; its plan remains upstream's `.radicle/ambient.yaml`, read at the
