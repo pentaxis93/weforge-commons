@@ -168,7 +168,8 @@ says.
    row public; the check ported and `AGENTS.md`'s `Checks:` line changed;
    `CONTRIBUTING.md` names ADR 0014 where a plan chooses its stack; its
    `AGENTS.md` and `CONTRIBUTING.md` say sessions start through the city, in
-   place of the `weforge:method` pointer.
+   place of the `weforge:method` pointer. ADR 0010 and ADR 0009 are amended
+   in place (below).
 2. **weforge-method**: made public after a review that it holds nothing that
    must not be published; a Cargo workspace and a flake providing one
    package with the pack's programs; the pack, order, formulas and
@@ -183,8 +184,10 @@ says.
 4. **The weforge city**: the pack's pin moved to the commit whose programs are
    installed; its `AGENTS.md` follows weforge-commons.
 5. **The other members** (weforge, weforge-infra, docket, weforge-explorer,
-   gazette-works, weforge-internal): the `AGENTS.md` pointer changed.
-   weforge-infra also changes its VM tests.
+   gazette-works, weforge-internal): the `AGENTS.md` pointer changed and
+   `.weforge/method.toml` removed. weforge-infra also changes its VM tests.
+   weforge-method and weforge-commons remove their own `method.toml` in their
+   parts.
 
 `parcel.py` in gazette-works stays: it is material an exercise examines, not
 a program WeForge runs. *(Designer's call.)*
@@ -223,6 +226,22 @@ per stage stay in `methodologies/superpowers/` as Markdown that nothing loads,
 the material adoption carries into the pack's prompts; its `checks/` Python
 goes. `loader/`, `harnesses/` and the plugin manifests go. *(Designer's call:
 keeping the answers keeps adoption's input without porting anything.)*
+
+### ADR 0010 and ADR 0009
+
+With the loader retired, nothing reads `.weforge/method.toml`, and the
+Method is no longer a `.weforge/` service. ADR 0010, "A service file carries
+an enabled switch", still governs Pages, CI and Docket, so it is amended, not
+superseded: an "Amended 2026-11-03 by [ADR 0014]" line under its Status, and
+its Consequences paragraph on WeForge Method's route and the `enabled`
+migration removed. ADR 0009 is amended the same way where it names
+`method.toml` as a service's file. ADR 0014 names the sentences it replaces,
+as the repository's convention requires. The WeForge CI plan's Tasks 3 and 4
+(the `enabled` migration in the route) are overtaken; their part, `wf-6rx.8`,
+was closed on 2026-11-03. Every member's `.weforge/method.toml` is removed in
+that member's part. *(Operator's direction to record ADR 0010's Method
+consequence as overtaken; amendment rather than supersession is the
+designer's call, because the record's switch still serves other services.)*
 
 ### Checks and tests
 
