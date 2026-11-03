@@ -15,7 +15,7 @@ Decisions that bind more than one WeForge repository are recorded in
 weforge-commons (`rad:z4AwmzGV2fgzyck7sCvy8cwNqeJpY`), a public repository; a
 change that touches such a decision cites the record there or proposes one.
 
-Checks: python3 checks/check.py
+Checks: cargo test
 
 Delivery: Radicle patches to main. A change is done once its patch is merged to main.
 
