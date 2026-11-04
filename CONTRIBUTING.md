@@ -88,6 +88,10 @@ each happens owns it:
    A task is
    `bd create "<title>" --parent <part> --no-inherit-labels -l <slug> -p <N>`,
    in its part's scope, and where order matters, `bd dep add <later> <earlier>`.
+   A plan's Tech Stack follows
+   [ADR 0014](docs/adr/0014-weforge-writes-its-programs-in-rust.md): Rust for
+   the programs WeForge writes, and a plan that chooses otherwise names the
+   record beside its Tech Stack.
 4. **Execution** claims and closes the tasks under its repository's part, in
    the order `bd ready --parent <part> --exclude-type epic` gives them, or
    under each part in turn, in the part's own scope, when one session works
@@ -296,11 +300,15 @@ its home, and a session started in a member sees only that member. The change
 then reaches a member in one of two forms. When the member is its home, it
 arrives as a branch named for the change, holding the approved spec; a fresh
 session started in the member, on that branch, plans and executes it as
-Superpowers and WeForge Method direct, starting from the spec and needing
+Superpowers and the WeForge pack direct, starting from the spec and needing
 nothing from the session that wrote it. When the change is homed elsewhere, its
 part arrives as the change's slug: a session started in the member is told the
 slug and finds its part in the planning store, as
 [A change's parts](#a-changes-parts) describes.
+
+A session starts through the city, as each member's `AGENTS.md` says, and
+reaches the pack's skills by the names Gas City gives them, such as
+`weforge-method.ship`.
 
 ## Continuous integration
 
@@ -373,12 +381,8 @@ these actions to `plan`:
     shell: cargo xtask check-macos
 ```
 
-A member without Rust, including weforge-commons and weforge-method, uses only
-this plan, since `git` and `python3` are in the image:
-
-```yaml
-plan: [ { action: shell, shell: python3 checks/check.py } ]
-```
+A member whose `Checks:` line is one command the image can run uses only the
+shell action, as `plan: [ { action: shell, shell: <that command> } ]`.
 
 At its first live run, each member records any adjustments to this sequence
 and updates this section with the proven form. Its `AGENTS.md` names checks CI
@@ -405,8 +409,8 @@ handling, because such a patch would test itself under its own rules.
 This repository's issues are a door into WeForge's work for anyone who is not
 one of WeForge's sessions, and they hold two kinds of request. The first is
 for the work of the repository itself: an ADR to draft, a member to add, a
-convention to change. Such a change is homed here and worked under WeForge
-Method as a change in any member is.
+convention to change. Such a change is homed here and worked
+as a change in any member is.
 
 The second is the inbox. A report with no obvious home, such as a problem
 whose cause could lie in any of several members, is filed here. An inbox issue

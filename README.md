@@ -32,7 +32,7 @@ change that creates it: the same work adds it here and puts in its
 | --- | --- | --- | --- |
 | weforge | The `weforge` command and the seed's programs | public | `rad:zyT4ocmuv2yx1aT2B9CQVwtVoFzr` |
 | weforge-infra | Declared hosts | private | `rad:z4UfkCMB1pmskpWMQUutj8yr7aLF3` |
-| weforge-method | Development methodologies | private | `rad:z2LuffJQq988nTwt4xePkdaD8kpYE` |
+| weforge-method | Development methodologies | public | `rad:z2LuffJQq988nTwt4xePkdaD8kpYE` |
 | docket | The nightly issue loop | public | `rad:z4De6Hp2tRvKbzFq85uyybQucNnii` |
 | weforge-explorer | weforge.build and the Explorer | public | `rad:zfDzx7HXQQjT1x9ue1iMyHsjydQy` |
 | gazette-works | The newspaper's works | public | `rad:z3uwKPq1r8VKRzdvFBNmyJbBouZUW` |

@@ -22,8 +22,9 @@ Delivery: Radicle patches to main. A change is done once its patch is merged to 
 ## Sessions started here
 
 Where a session starts decides what it reads. Claude Code and Codex load the
-`AGENTS.md` of the working directory, and WeForge Method's route finds
-`.weforge/method.toml` from there. A session started in this repository
+`AGENTS.md` of the working directory, and a session started through the city,
+`gc session new weforge-commons/claude`, works in this repository's checkout
+with the WeForge pack's skills. A session started in this repository
 therefore reads these instructions and none of any member's. The members'
 checkouts sit beside this one on the development host, so a session started
 here reaches every member by path. That is why a change is designed here: its
@@ -36,7 +37,7 @@ settled.
 Tell what a session started here does by what its request asks:
 
 - **Brainstorm a change.** From a request or from the change's issue, the
-  session runs `superpowers:brainstorming` under the Method and settles the
+  session runs `superpowers.brainstorming` and settles the
   home as part of the design. It writes the approved spec into the home's
   checkout and commits it on a branch named for the change. When the home
   does not exist yet, it writes the spec here, and the spec moves with the
@@ -51,14 +52,14 @@ Tell what a session started here does by what its request asks:
   It ends at the approved spec without starting planning.
 - **Work a change whose home is this repository.** Such a change may be an
   ADR to draft, a member to add or a convention to change. Work it under the
-  Method as a change in any member is worked. This includes planning and
+  WeForge pack as a change in any member is worked. This includes planning and
   executing a change homed here, started in a fresh session on the spec's
   branch.
 
 The other work on a change happens as follows:
 
 - Planning and execution happen in a fresh session started in the home, on the
-  spec's branch, as Superpowers and the Method direct. Parts in other
+  spec's branch, as Superpowers and the WeForge pack direct. Parts in other
   repositories follow
   [ADR 0003](docs/adr/0003-one-home-repository-per-change.md), one home
   repository per change, and
@@ -81,15 +82,17 @@ A brainstorm ends at the approved spec, and planning starts in a fresh
 session, on purpose. Superpowers assumes that one session carries its context
 from one stage to the next, while WeForge's sessions often carry nothing
 between them, so each stage starts clean from a handover artifact: the brief,
-then the spec. The Method's Superpowers integration gives no answer on
-sessions and leaves them to Superpowers' default, so this rule is a project
-instruction of this repository. It takes precedence over the integration for
+then the spec. The WeForge pack's Superpowers skills give no answer on
+sessions and leave them to Superpowers' default, so this rule is a project
+instruction of this repository. It takes precedence over those skills for
 sessions started here only.
 [ADR 0005](docs/adr/0005-a-change-is-designed-from-weforge-ecosystem.md)
 records the decision.
 
-## WeForge Method
+## Sessions
 
-This project works under WeForge Method. Before acting on a request, use the
-`weforge:method` skill (`/weforge:method` in Claude Code, `$weforge:method` in
-Codex) and follow what it gives you.
+WeForge's sessions start through the weforge city on Babbie: `gc session new
+claude` in `~/cities/weforge`, or `gc session new <rig>/claude` for a session in
+a rig's scope. The city gives a session the WeForge pack's skills and its scope
+in the planning store; weforge-commons' CONTRIBUTING.md
+(`rad:z4AwmzGV2fgzyck7sCvy8cwNqeJpY`) says how the work runs.
