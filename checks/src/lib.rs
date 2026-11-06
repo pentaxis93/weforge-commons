@@ -245,3 +245,55 @@ pub fn first_word(lines: &[String]) -> String {
         .map(|m| m.as_str().to_string())
         .unwrap_or_default()
 }
+
+/// The number in a decision record's file name, as `ADR_NAME` matches it; or the naming message.
+/// The path is relative to the root or under it. `\d` matches any Unicode digit, so a name whose
+/// number is not ASCII digits matches `ADR_NAME` but does not parse: it fails as misnamed.
+pub fn record_number(root: &Path, path: impl AsRef<Path>) -> Result<u32, String> {
+    let path = root.join(path);
+    let name = path
+        .file_name()
+        .map(|name| name.to_string_lossy())
+        .unwrap_or_default();
+    ADR_NAME
+        .captures(&name)
+        .and_then(|captures| captures.get(1))
+        .and_then(|digits| digits.as_str().parse().ok())
+        .ok_or_else(|| {
+            format!(
+                "{}: a decision record is named docs/adr/NNNN-kebab-title.md",
+                relative(root, &path)
+            )
+        })
+}
+
+/// Whether a `YYYY-MM-DD` value is a date: a year from 0001 to 9999, a month from 01 to 12 and
+/// a day from 01 to the length of that month, February having 29 days in a leap year and 28
+/// otherwise. These are the dates Python's `date.fromisoformat` accepted. Any other value,
+/// digits that are not ASCII included, is not a date; the value is split on `-`, never sliced.
+pub fn is_date(value: &str) -> bool {
+    let number = |part: Option<&str>, width: usize| {
+        part.filter(|digits| {
+            digits.len() == width && digits.bytes().all(|byte| byte.is_ascii_digit())
+        })
+        .and_then(|digits| digits.parse::<u32>().ok())
+    };
+    let mut parts = value.split('-');
+    let (Some(year), Some(month), Some(day), None) = (
+        number(parts.next(), 4),
+        number(parts.next(), 2),
+        number(parts.next(), 2),
+        parts.next(),
+    ) else {
+        return false;
+    };
+    let leap = year.is_multiple_of(4) && (!year.is_multiple_of(100) || year.is_multiple_of(400));
+    let length = match month {
+        2 if leap => 29,
+        2 => 28,
+        4 | 6 | 9 | 11 => 30,
+        1..=12 => 31,
+        _ => return false,
+    };
+    year >= 1 && (1..=length).contains(&day)
+}
