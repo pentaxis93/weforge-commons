@@ -1,11 +1,11 @@
 use regex::Regex;
 use std::fs;
-use weforge_commons_checks::{first_word, records, root, sections};
+use weforge_commons_checks::{OrFail, first_word, records, root, sections};
 
 fn adrs() -> Vec<(std::path::PathBuf, String)> {
     let root = root();
     assert!(root.join("docs/adr").is_dir(), "docs/adr is missing");
-    let found = records(&root);
+    let found = records(&root).or_fail();
     assert!(!found.is_empty(), "docs/adr holds no decision records");
     found
         .into_iter()
@@ -123,5 +123,32 @@ fn records_are_numbered_from_0001_without_gap_or_repeat() {
     assert_eq!(
         numbers, expected,
         "docs/adr must be numbered 0001 upward with no gap or repeat"
+    );
+}
+
+#[test]
+fn records_are_the_files_under_docs_adr_that_the_walk_reads() {
+    let tree = tempfile::tempdir().unwrap();
+    for (name, text) in [
+        (".gitignore", "docs/adr/drafts/\n"),
+        ("docs/adr/0001-x.md", "text\n"),
+        ("docs/adr/notes.txt", "text\n"),
+        ("docs/adr/sub/0002-y.md", "text\n"),
+        ("docs/adr/drafts/0003-z.md", "text\n"),
+    ] {
+        let path = tree.path().join(name);
+        fs::create_dir_all(path.parent().unwrap()).unwrap();
+        fs::write(path, text).unwrap();
+    }
+    // The root is reached through `docs/..`, as root() is through `checks/..`, so the root's
+    // anchored pattern must match through that component.
+    let root = tree.path().join("docs").join("..");
+    assert_eq!(
+        records(&root),
+        Ok(vec![
+            root.join("docs/adr/0001-x.md"),
+            root.join("docs/adr/notes.txt"),
+            root.join("docs/adr/sub/0002-y.md"),
+        ])
     );
 }

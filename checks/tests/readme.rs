@@ -1,7 +1,9 @@
 use regex::Regex;
 use std::fs;
 use std::path::PathBuf;
-use weforge_commons_checks::{NONE_YET, first_word, links, records, root, sections, tables};
+use weforge_commons_checks::{
+    NONE_YET, OrFail, first_word, links, records, root, sections, tables,
+};
 
 fn readme() -> Vec<(String, Vec<String>)> {
     sections(
@@ -71,7 +73,7 @@ fn listed() -> Vec<PathBuf> {
 
 #[test]
 fn the_decisions_table_lists_every_record_newest_first() {
-    let mut expected = records(&root());
+    let mut expected = records(&root()).or_fail();
     expected.reverse();
     assert_eq!(
         listed(),

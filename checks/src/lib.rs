@@ -1,11 +1,17 @@
 //! The repository check of weforge-commons: the decision records, the documentation links,
-//! the README's tables and the planning conventions. It walks the tree from the crate's
-//! parent directory and never calls git, so it runs wherever the tree is copied to.
+//! the README's tables and the planning conventions.
+//!
+//! The check reads the files that the tree's own `.gitignore` files do not ignore, dot
+//! directories included, so the rule for which files it reads lives in one place, the
+//! `.gitignore` the repository already keeps for git, and the check carries no second list. It
+//! reads them without calling git, walking the tree from the crate's parent directory, so it
+//! runs wherever the tree is copied to.
 //!
 //! Each input is parsed once, by a function that returns the parsed value or a message that
 //! begins with the path of the file it concerns, relative to the root, and names the defect. A
 //! test fails with such a message through [`OrFail`].
 
+use ignore::WalkBuilder;
 use regex::Regex;
 use std::collections::BTreeMap;
 use std::fs;
@@ -79,42 +85,78 @@ pub fn read(root: &Path, path: impl AsRef<Path>) -> Result<String, String> {
     String::from_utf8(bytes).map_err(|_| format!("{name}: the file is not UTF-8 text"))
 }
 
-fn walk(directory: &Path, found: &mut Vec<PathBuf>, keep: &dyn Fn(&Path) -> bool) {
-    let Ok(entries) = fs::read_dir(directory) else {
-        return;
-    };
-    for entry in entries.flatten() {
-        let path = entry.path();
-        let name = entry.file_name().to_string_lossy().into_owned();
-        if path.is_dir() {
-            if !name.starts_with('.') && name != "target" && name != "worktrees" {
-                walk(&path, found, keep);
-            }
-        } else if keep(&path) {
-            found.push(path);
+/// Every file of the tree that its own `.gitignore` files do not ignore, sorted; or a message
+/// that begins with the path of the first error the walk reports, relative to the root.
+///
+/// Each `.gitignore` applies to the directory that holds it and the directories below, as git
+/// applies it, whether or not a `.git` directory is present. The walk names `.gitignore` as a
+/// custom ignore file instead of reading it as git's, which would apply it only inside a
+/// repository and would read the `.gitignore` of every directory above the root. No other
+/// source of ignore rules applies: not `.ignore` files, `.git/info/exclude`, the user's global
+/// excludes or any ignore file above the root. Hidden files and directories are read, but never
+/// a directory named `.git`, and no symbolic link is followed or listed.
+fn walk(root: &Path) -> Result<Vec<PathBuf>, String> {
+    let entries = WalkBuilder::new(root)
+        .hidden(false)
+        .parents(false)
+        .ignore(false)
+        .git_ignore(false)
+        .git_global(false)
+        .git_exclude(false)
+        .add_custom_ignore_filename(".gitignore")
+        .follow_links(false)
+        .filter_entry(|entry| entry.file_name() != ".git")
+        .build();
+    let mut found = Vec::new();
+    for entry in entries {
+        let entry = entry.map_err(|error| walk_error(root, &error))?;
+        if let Some(error) = entry.error() {
+            return Err(walk_error(root, error));
+        }
+        if entry.file_type().is_some_and(|kind| kind.is_file()) {
+            found.push(entry.into_path());
         }
     }
-}
-
-/// Every `*.md` under the root, skipping directories named `.*`, `target` and `worktrees`, sorted.
-pub fn documents(root: &Path) -> Vec<PathBuf> {
-    let mut found = Vec::new();
-    walk(root, &mut found, &|path| {
-        path.extension().is_some_and(|extension| extension == "md")
-    });
     found.sort();
-    found
+    Ok(found)
 }
 
-/// The decision records, oldest first.
-pub fn records(root: &Path) -> Vec<PathBuf> {
-    let directory = root.join(ADR_DIRECTORY);
-    let mut found = Vec::new();
-    if directory.is_dir() {
-        walk(&directory, &mut found, &|_| true);
+/// A walk error as a message: the path it concerns, relative to the root, then the error. The
+/// crate gives the path in a `WithPath` around the error, which may hold a `WithDepth`, and puts
+/// several errors of one ignore file in a `Partial`; an error with no path is put on the root.
+fn walk_error(root: &Path, error: &ignore::Error) -> String {
+    match error {
+        ignore::Error::WithPath { path, err } => format!("{}: {err}", relative(root, path)),
+        ignore::Error::WithDepth { err, .. } => walk_error(root, err),
+        ignore::Error::Partial(errors) => match errors.first() {
+            Some(first) => walk_error(root, first),
+            None => format!("{}: {error}", relative(root, root)),
+        },
+        _ => format!("{}: {error}", relative(root, root)),
     }
-    found.sort();
-    found
+}
+
+/// Every Markdown document of the tree, sorted: each `*.md` file the walk reads. The walk reads
+/// the files that the tree's own `.gitignore` files do not ignore, dot directories included, so
+/// the rule for which documents are checked lives in the `.gitignore` the repository already
+/// keeps for git, and the check carries no second list. It reads them without calling git, so
+/// the check runs wherever the tree is copied to. It never enters `.git` and follows no
+/// symbolic link.
+pub fn documents(root: &Path) -> Result<Vec<PathBuf>, String> {
+    Ok(walk(root)?
+        .into_iter()
+        .filter(|path| path.extension().is_some_and(|extension| extension == "md"))
+        .collect())
+}
+
+/// The decision records, oldest first: every file the walk reads under `docs/adr/`, at any
+/// depth, so that the naming test sees a misnamed or misplaced one.
+pub fn records(root: &Path) -> Result<Vec<PathBuf>, String> {
+    let directory = root.join(ADR_DIRECTORY);
+    Ok(walk(root)?
+        .into_iter()
+        .filter(|path| path.starts_with(&directory))
+        .collect())
 }
 
 /// Each heading at the level, with the lines under it up to the next heading at that level.
