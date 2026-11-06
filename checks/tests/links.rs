@@ -1,22 +1,24 @@
 use std::fs;
-use weforge_commons_checks::{documents, links, root};
+use weforge_commons_checks::{OrFail, documents, links, read, relative, root};
 
 #[test]
 fn every_relative_link_resolves() {
     let root = root();
     let mut count = 0;
     for path in documents(&root) {
-        let text = fs::read_to_string(&path).unwrap();
+        let text = read(&root, &path).or_fail();
         for target in links(&text) {
             if target.contains("://") || target.starts_with('#') || target.starts_with("mailto:") {
                 continue;
             }
-            let without_anchor = target.split('#').next().unwrap();
-            let resolved = path.parent().unwrap().join(without_anchor);
+            let without_anchor = target
+                .split_once('#')
+                .map_or(target.as_str(), |(file, _)| file);
+            let resolved = path.parent().unwrap_or(&root).join(without_anchor);
             assert!(
                 resolved.exists(),
                 "{}: missing {target}",
-                path.strip_prefix(&root).unwrap().display()
+                relative(&root, &path)
             );
             count += 1;
         }
@@ -50,4 +52,26 @@ fn documents_are_found_without_git() {
 fn links_leave_out_code_spans_and_fences() {
     let text = "[a](one.md) `[b](two.md)`\n```\n[c](three.md)\n```\n~~~\n[d](four.md)\n~~~\n[e](five.md#x)\n";
     assert_eq!(links(text), vec!["one.md", "five.md#x"]);
+}
+
+#[test]
+fn a_file_that_is_not_utf8_fails_with_its_path() {
+    let tree = tempfile::tempdir().unwrap();
+    fs::create_dir_all(tree.path().join("docs")).unwrap();
+    fs::write(tree.path().join("docs/notes.md"), [0xFF_u8]).unwrap();
+    assert_eq!(
+        read(tree.path(), "docs/notes.md"),
+        Err("docs/notes.md: the file is not UTF-8 text".to_string())
+    );
+}
+
+#[test]
+fn a_file_that_cannot_be_read_fails_with_its_path() {
+    let tree = tempfile::tempdir().unwrap();
+    let message = read(tree.path(), "docs/absent.md").expect_err("docs/absent.md does not exist");
+    // What follows the path is the operating system's account of the error.
+    assert!(
+        message.starts_with("docs/absent.md: ") && message.len() > "docs/absent.md: ".len(),
+        "{message}"
+    );
 }
