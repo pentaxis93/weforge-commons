@@ -24,8 +24,9 @@ pub const NONE_YET: &str = "none yet";
 pub const ADR_DIRECTORY: &str = "docs/adr";
 pub const ADR_SECTIONS: [&str; 4] = ["## Status", "## Context", "## Decision", "## Consequences"];
 
+/// A Markdown link: its text, then its target.
 pub static LINK: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"\[[^\]\n]+\]\(([^)\s]+)\)").unwrap());
+    LazyLock::new(|| Regex::new(r"\[([^\]\n]+)\]\(([^)\s]+)\)").unwrap());
 /// A fenced block of three backticks or three tildes. Python's pattern closes a fence with
 /// a backreference, which `regex` lacks, so each fence character has its own alternative.
 pub static FENCE: LazyLock<Regex> =
@@ -172,33 +173,61 @@ pub fn sections(text: &str, level: &str) -> Vec<(String, Vec<String>)> {
     found
 }
 
-/// Each table in a section, as its columns and one map per row.
-pub fn tables(section: &[String]) -> Vec<Table> {
-    fn cells(row: &str) -> Vec<String> {
-        row.trim_matches('|')
-            .split('|')
-            .map(|cell| cell.trim().to_string())
-            .collect()
-    }
+fn cells(row: &str) -> Vec<String> {
+    row.trim_matches('|')
+        .split('|')
+        .map(|cell| cell.trim().to_string())
+        .collect()
+}
 
+/// A block of lines that start with `|` as a table: a header row, a separator row of `|`, `-`,
+/// `:` and spaces, and body rows, each row with as many cells as the header. Otherwise a
+/// message that names the first row breaking that shape by its first cell, after `place`,
+/// which names the file and the section.
+fn table(place: &str, header: &str, rest: &[&str]) -> Result<Table, String> {
+    let columns = cells(header);
+    let row =
+        |found: &[String]| format!("{place} row {:?}", found.first().map_or("", String::as_str));
+    if !rest
+        .first()
+        .is_some_and(|line| line.chars().all(|c| "|-: ".contains(c)))
+    {
+        return Err(format!("{} has no separator row under it", row(&columns)));
+    }
+    let rows: Vec<Vec<String>> = rest.iter().copied().map(cells).collect();
+    if let Some(odd) = rows.iter().find(|found| found.len() != columns.len()) {
+        let unit = if odd.len() == 1 { "cell" } else { "cells" };
+        return Err(format!(
+            "{} has {} {unit} where the header has {}",
+            row(odd),
+            odd.len(),
+            columns.len()
+        ));
+    }
+    let body: Vec<BTreeMap<String, String>> = rows
+        .into_iter()
+        .skip(1)
+        .map(|found| columns.iter().cloned().zip(found).collect())
+        .collect();
+    Ok((columns, body))
+}
+
+/// Each table in the section `## {heading}` of a file, as its columns and one map per row:
+/// every block of consecutive lines that start with `|`. A block that is not a regular table
+/// fails with a message that names the file, the section and the row.
+pub fn tables(file: &str, heading: &str, section: &[String]) -> Result<Vec<Table>, String> {
+    let place = format!("{file}: '## {heading}'");
     let mut found = Vec::new();
-    let mut block: Vec<String> = Vec::new();
+    let mut block: Vec<&str> = Vec::new();
     for line in section.iter().map(String::as_str).chain([""]) {
         if line.starts_with('|') {
-            block.push(line.trim().to_string());
-            continue;
+            block.push(line.trim());
+        } else if let Some((header, rest)) = block.split_first() {
+            found.push(table(&place, header, rest)?);
+            block.clear();
         }
-        if block.len() >= 2 && block[1].chars().all(|c| "|-: ".contains(c)) {
-            let columns = cells(&block[0]);
-            let rows = block[2..]
-                .iter()
-                .map(|row| columns.iter().cloned().zip(cells(row)).collect())
-                .collect();
-            found.push((columns, rows));
-        }
-        block.clear();
     }
-    found
+    Ok(found)
 }
 
 /// The targets of the Markdown links in the text, with code spans and fences removed first.
@@ -206,7 +235,7 @@ pub fn links(text: &str) -> Vec<String> {
     let unfenced = FENCE.replace_all(text, "");
     let uncoded = CODE.replace_all(&unfenced, "code");
     LINK.captures_iter(&uncoded)
-        .map(|c| c[1].to_string())
+        .map(|c| c[2].to_string())
         .collect()
 }
 
