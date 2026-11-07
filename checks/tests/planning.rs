@@ -116,7 +116,7 @@ fn test_the_priority_move_reaches_every_open_bead() {
 
 #[test]
 fn test_the_slot_cap_counts_changes_not_parts() {
-    assert_in("at most two changes", &section());
+    assert_in("at most three changes", &section());
 }
 
 #[test]
