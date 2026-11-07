@@ -37,12 +37,12 @@ One part, `weforge-commons: the record (workers-hands)`, of two tasks in order.
 
 ## Implementation Convoy
 
-The part's convoy holds BEAD_1_1 then BEAD_1_2.
+The part's convoy holds wc-qwon.1 then wc-qwon.2.
 
 ## Work Items
 
 | ID | Status | Bead | Work |
 | --- | --- | --- | --- |
-| R1 | covered | BEAD_1_1 | Write ADR 0015. |
-| R2 | covered | BEAD_1_1 | Add its row to the README's Decisions table. |
-| R3 | covered | BEAD_1_2 | Rewrite `AGENTS.md`'s Sessions section. |
+| R1 | covered | wc-qwon.1 | Write ADR 0015. |
+| R2 | covered | wc-qwon.1 | Add its row to the README's Decisions table. |
+| R3 | covered | wc-qwon.2 | Rewrite `AGENTS.md`'s Sessions section. |
