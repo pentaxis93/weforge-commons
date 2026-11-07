@@ -37,12 +37,12 @@ One part, `weforge-commons: the record (mayor-channel)`, of 2 tasks in order.
 
 ## Implementation Convoy
 
-The part's convoy holds (Task 5.1), (Task 5.2), in that order.
+The part's convoy holds wc-288r.1, wc-288r.2, in that order.
 
 ## Work Items
 
 | ID | Status | Bead | Work |
 | --- | --- | --- | --- |
-| R1 | covered | (Task 5.1) | ADR 0016. |
-| R2 | covered | (Task 5.1) | The Decisions row. |
-| R3 | covered | (Task 5.2) | The sentence in CONTRIBUTING. |
+| R1 | covered | wc-288r.1 | ADR 0016. |
+| R2 | covered | wc-288r.1 | The Decisions row. |
+| R3 | covered | wc-288r.2 | The sentence in CONTRIBUTING. |
