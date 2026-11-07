@@ -67,9 +67,9 @@ with a reason, and never lengthens it. Within the window the operator may:
 - −1 with a reason: a veto says why and, where it can, what instead.
 - Ask for more time, which moves the deadline.
 
-The Mayor sends a reminder at two thirds of the window. Silence at the
-deadline is consent: the Mayor proceeds and records that the proposal passed.
-Work the proposal does not block never waits on it.
+The Mayor's channel sends a reminder at two thirds of the window. Silence at
+the deadline is consent: the Mayor proceeds and records that the proposal
+passed. Work the proposal does not block never waits on it.
 
 The exception is a proposal that waits on an act only a hand can do. Silence
 never passes it; its reminder repeats every 72 hours until the hand acts.
