@@ -81,6 +81,7 @@ title states the decision, and the status says whether the record still binds.
 
 | ADR | Title | Status |
 | --- | --- | --- |
+| [0016](docs/adr/0016-a-decision-that-needs-the-operator-is-a-proposal-that-passes-by-lazy-consensus.md) | A decision that needs the operator is a proposal that passes by lazy consensus | Accepted |
 | [0015](docs/adr/0015-weforge-s-sessions-are-autonomous-and-the-mayor-is-their-executive.md) | WeForge's sessions are autonomous, and the Mayor is their executive | Accepted |
 | [0014](docs/adr/0014-weforge-writes-its-programs-in-rust.md) | WeForge writes its programs in Rust | Accepted |
 | [0013](docs/adr/0013-weforge-s-work-runs-on-its-beads.md) | WeForge's work runs on its beads | Accepted |
