@@ -123,13 +123,13 @@ proposal, which passes by lazy consensus, as
 [ADR 0016](docs/adr/0016-a-decision-that-needs-the-operator-is-a-proposal-that-passes-by-lazy-consensus.md)
 decides.
 
-**Priority is capacity.** The operator works two changes at a time, one in
-each of two focus slots, and the store writes that capacity as priority:
+**Priority is capacity.** The operator works three changes at a time, one in
+each of three focus slots, and the store writes that capacity as priority:
 
 | Priority | Meaning | Who sets it |
 | --- | --- | --- |
 | P0 | Broken and preempting the slots | The operator, or a session at once, saying so |
-| P1 | In a focus slot; at most two changes | The session that fills the slot, at the operator's word |
+| P1 | In a focus slot; at most three changes | The session that fills the slot, at the operator's word |
 | P2 | Planned and next when a slot opens | The brainstorm, when the operator names no priority and no slot is open; or the operator |
 | P3 | Filed and waiting | The default for a new epic or standalone bead |
 | P4 | Parked | The operator |
