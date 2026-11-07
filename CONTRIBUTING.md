@@ -117,6 +117,12 @@ each happens owns it:
 7. **Sync**: every session runs `bd sync` before it ends, and also before and
    after a claim and after a close, in each scope it wrote to.
 
+A session that meets a decision it cannot settle from the spec takes it to the
+Mayor, and a decision that needs the operator reaches them as the Mayor's
+proposal, which passes by lazy consensus, as
+[ADR 0016](docs/adr/0016-a-decision-that-needs-the-operator-is-a-proposal-that-passes-by-lazy-consensus.md)
+decides.
+
 **Priority is capacity.** The operator works two changes at a time, one in
 each of two focus slots, and the store writes that capacity as priority:
 
