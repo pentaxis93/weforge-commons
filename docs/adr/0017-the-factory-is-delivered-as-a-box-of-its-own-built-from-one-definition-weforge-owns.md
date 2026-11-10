@@ -1,0 +1,73 @@
+# 17. The factory is delivered as a box of its own, built from one definition WeForge owns
+
+Date: 2026-11-09
+
+## Status
+
+Accepted
+
+## Context
+
+WeForge's factory is the city, its agents and the tools they run with. It has
+been built for Babbie alone, by pentaxis93-nix-config, the Nix configuration of
+the operator's machines, which is the operator's own repository and not
+WeForge's, as the [README](../../README.md#not-members) records. The city on
+Babbie is recreated by steps written for that host. Nothing has said how the
+factory reaches someone who adopts WeForge.
+
+The operator decided it on 2026-11-09, in the strategy session `on-ramp`, on
+how WeForge is delivered to someone who adopts it. It is recorded here because
+it binds every member the factory is built from and the repository that builds
+it.
+
+The factory's workers run unattended with their permission prompts off, as
+[ADR 0015](0015-weforge-s-sessions-are-autonomous-and-the-mayor-is-their-executive.md)
+makes them autonomous, and a worker holds whatever its account holds. On a
+person's own account that is the person's keys, tokens and files.
+
+One definition consumed by WeForge's machines and by adopters cannot drift. Two
+would: an adopter would run a factory that none of WeForge's machines runs.
+
+The session declined installing into the adopter's own account, by pinned
+downloads into `~/.local`, as the first build. It is the lightest and the
+quickest, but the agents would hold everything the person has, and it would be
+a second packaging path beside the definition. It stays possible later for an
+adopter who knowingly accepts that risk.
+
+## Decision
+
+WeForge's factory is installed as a self-contained environment with its own
+keys: a guest on the adopter's machine, or the same environment on a server. It
+is never installed into the adopter's own account by default.
+
+The environment is built from one definition that WeForge maintains, and
+WeForge's own machines consume the same definition.
+
+The adopter's project is cloned into the box, so the box is private by
+construction. Use is private until the adopter publishes. Removing WeForge is
+deleting the box.
+
+For an agent as adopter, the machine it runs on is already a box of its own,
+and the same definition is applied to it in place.
+
+## Consequences
+
+What builds Babbie's factory moves from pentaxis93-nix-config to a home
+WeForge owns, chosen by the change that moves it. Babbie becomes that
+definition plus the operator's own additions.
+
+The city's recreation steps become interim. They stand until the definition
+builds the city.
+
+`weforge init`'s registration becomes a step that follows a private start. An
+adopter starts in the box with nothing published, and registers a repository
+when they publish it; registration remains the act that makes a repository
+WeForge's, as
+[ADR 0009](0009-a-repository-turns-a-weforge-service-on-in-its-weforge-directory.md)
+decides.
+
+A release of WeForge is a release of the definition's whole pinned set.
+
+The costs taken are more to build, a slower first run, a virtual machine layer
+on macOS and Windows, and an adopter who attaches to the box rather than having
+the factory beside their editor.
