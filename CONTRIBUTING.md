@@ -121,6 +121,10 @@ A session that meets a decision it cannot settle from the spec takes it to the
 Mayor, and a decision that needs the operator reaches them as the Mayor's
 proposal, which passes by lazy consensus, as
 [ADR 0016](docs/adr/0016-a-decision-that-needs-the-operator-is-a-proposal-that-passes-by-lazy-consensus.md)
+decides. The operator is the active pole, whoever holds the key, a human or an
+agent, and the proposal, like all that crosses to them, is a record in the
+store before it is carried in the form they take in, as
+[ADR 0018](docs/adr/0018-the-adopter-is-the-active-pole-and-what-crosses-to-it-is-a-record-first.md)
 decides.
 
 **Priority is capacity.** The operator works three changes at a time, one in
