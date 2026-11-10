@@ -59,10 +59,8 @@ definition plus the operator's own additions.
 The city's recreation steps become interim. They stand until the definition
 builds the city.
 
-`weforge init`'s registration becomes a step that follows a private start. An
-adopter starts in the box with nothing published, and registers a repository
-when they publish it; registration remains the act that makes a repository
-WeForge's, as
+`weforge init`'s registration becomes a step that follows a private start.
+Registration remains the act that makes a repository WeForge's, as
 [ADR 0009](0009-a-repository-turns-a-weforge-service-on-in-its-weforge-directory.md)
 decides.
 

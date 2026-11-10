@@ -8,7 +8,8 @@ Accepted
 
 Amended 2026-11-09 by
 [ADR 0018](0018-the-adopter-is-the-active-pole-and-what-crosses-to-it-is-a-record-first.md):
-the human is the active pole, whoever holds the key, a human or an agent.
+the human it names is the active pole, whoever holds the key, a human or an
+agent.
 
 ## Context
 

@@ -9,8 +9,8 @@ Accepted
 Amended 2026-11-09 by
 [ADR 0018](0018-the-adopter-is-the-active-pole-and-what-crosses-to-it-is-a-record-first.md):
 the operator is the active pole, a human or an agent; the proposal is a record
-in the store, carried in the form the active pole takes in; and its deadline is
-a setting of `city.toml`, whose default is the window this record sets.
+in the store, carried in the form the active pole takes in; and its deadline
+becomes a setting of `city.toml`.
 
 ## Context
 

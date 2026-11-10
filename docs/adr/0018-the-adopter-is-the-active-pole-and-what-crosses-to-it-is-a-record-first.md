@@ -8,10 +8,10 @@ Accepted
 
 ## Context
 
-The records name the one who runs WeForge the operator, and the rules that
-reach them assume a person.
+The records call the one who runs WeForge the operator, and
 [ADR 0015](0015-weforge-s-sessions-are-autonomous-and-the-mayor-is-their-executive.md)
-has the human take part at the brainstorm and attach to the Mayor's session.
+calls them the human, who takes part at the brainstorm and may attach to the
+Mayor's session.
 [ADR 0016](0016-a-decision-that-needs-the-operator-is-a-proposal-that-passes-by-lazy-consensus.md)
 has the Mayor send the operator a proposal, which the Mayor's channel carries
 to the operator's phone.
@@ -19,9 +19,9 @@ to the operator's phone.
 delivers the factory to adopters, and an adopter may be a person or an agent.
 
 Some of what passes between the factory and the one it serves exists only as a
-pane: attaching to the Mayor's session, or brainstorming in a hand. No record
-of it is kept in the store, so it reaches only whoever watches the pane, and no
-other form can carry it.
+pane: attaching to the Mayor's session, or brainstorming in a hand. An exchange
+that exists only in the pane reaches only whoever watches it, and the store
+holds no record of it that another form can carry.
 
 The operator decided it on 2026-11-09, in the strategy session `on-ramp`,
 beside ADR 0017. It is recorded here because it binds the Mayor's instructions
@@ -50,8 +50,7 @@ adopter's one customization point.
 ## Consequences
 
 ADR 0016's proposal gains carriers beside the phone without changing its
-record. Its deadline is a setting of `city.toml`, and the window ADR 0016 sets
-is the setting's default. Where ADRs 0015 and 0016 name the human or the
+record. Its deadline becomes a setting of `city.toml`. Where ADRs 0015 and 0016 name the human or the
 operator, they mean the active pole.
 
 The Mayor's instructions name no kind of operator. The WeForge pack's Mayor
