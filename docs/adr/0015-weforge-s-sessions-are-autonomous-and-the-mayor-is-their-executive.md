@@ -6,6 +6,10 @@ Date: 2026-11-07
 
 Accepted
 
+Amended 2026-11-09 by
+[ADR 0018](0018-the-adopter-is-the-active-pole-and-what-crosses-to-it-is-a-record-first.md):
+the human is the active pole, whoever holds the key, a human or an agent.
+
 ## Context
 
 weforge-infra's documents held that the controller's keys act only inside an
