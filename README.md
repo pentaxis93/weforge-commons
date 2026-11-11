@@ -81,6 +81,7 @@ title states the decision, and the status says whether the record still binds.
 
 | ADR | Title | Status |
 | --- | --- | --- |
+| [0019](docs/adr/0019-the-factory-s-front-door-is-a-light-install-in-the-adopter-s-own-account-and-the-box-is-its-always-on-form.md) | The factory's front door is a light install in the adopter's own account, and the box is its always-on form | Accepted |
 | [0018](docs/adr/0018-the-adopter-is-the-active-pole-and-what-crosses-to-it-is-a-record-first.md) | The adopter is the active pole, and what crosses to it is a record first | Accepted |
 | [0017](docs/adr/0017-the-factory-is-delivered-as-a-box-of-its-own-built-from-one-definition-weforge-owns.md) | The factory is delivered as a box of its own, built from one definition WeForge owns | Accepted |
 | [0016](docs/adr/0016-a-decision-that-needs-the-operator-is-a-proposal-that-passes-by-lazy-consensus.md) | A decision that needs the operator is a proposal that passes by lazy consensus | Accepted |

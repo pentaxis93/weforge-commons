@@ -6,6 +6,12 @@ Date: 2026-11-09
 
 Accepted
 
+Amended 2026-11-11 by
+[ADR 0019](0019-the-factory-s-front-door-is-a-light-install-in-the-adopter-s-own-account-and-the-box-is-its-always-on-form.md):
+a person first installs the factory into their own account, with an uninstall
+that leaves the machine as it was, and the box is the form of a factory that
+runs day and night.
+
 ## Context
 
 WeForge's factory is the city, its agents and the tools they run with. It has
