@@ -11,6 +11,12 @@ Amended 2026-11-11 by
 the project's committed `.weforge/config.toml` names its forge, and a rig's
 configuration does not.
 
+Amended 2026-11-11 by
+[ADR 0023](0023-a-review-is-recorded-through-the-forge-contract-and-names-itself-as-the-factory-s-own.md):
+the contract has eight verbs, `review` and `reviews` joining the six, and a
+review's record names itself as the factory's own, not a second person's
+approval.
+
 ## Context
 
 Every WeForge repository is a Radicle repository, and the factory delivers its

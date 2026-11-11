@@ -81,6 +81,7 @@ title states the decision, and the status says whether the record still binds.
 
 | ADR | Title | Status |
 | --- | --- | --- |
+| [0023](docs/adr/0023-a-review-is-recorded-through-the-forge-contract-and-names-itself-as-the-factory-s-own.md) | A review is recorded through the forge contract, and names itself as the factory's own | Accepted |
 | [0022](docs/adr/0022-on-github-the-factory-works-as-the-person-s-account-and-writes-only-to-what-that-account-owns.md) | On GitHub, the factory works as the person's account, and writes only to what that account owns | Accepted |
 | [0021](docs/adr/0021-a-project-s-config-toml-names-its-forge-in-forge-and-its-hub-in-hub.md) | A project's `config.toml` names its forge in `[forge]` and its Hub in `[hub]` | Accepted |
 | [0020](docs/adr/0020-a-project-names-its-forge-and-the-factory-reaches-it-through-the-forge-contract.md) | A project names its forge, and the factory reaches it through the forge contract | Accepted |
