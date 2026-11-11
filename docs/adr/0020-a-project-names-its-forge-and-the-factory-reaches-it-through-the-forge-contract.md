@@ -6,6 +6,11 @@ Date: 2026-11-11
 
 Accepted
 
+Amended 2026-11-11 by
+[ADR 0021](0021-a-project-s-config-toml-names-its-forge-in-forge-and-its-hub-in-hub.md):
+the project's committed `.weforge/config.toml` names its forge, and a rig's
+configuration does not.
+
 ## Context
 
 Every WeForge repository is a Radicle repository, and the factory delivers its

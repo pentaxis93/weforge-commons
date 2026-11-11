@@ -13,6 +13,13 @@ Amended 2026-11-03 by [ADR 0014](0014-weforge-writes-its-programs-in-rust.md):
 WeForge Method is no longer a `.weforge/` service, so `method.toml` is
 withdrawn from the service files.
 
+Amended 2026-11-11 by
+[ADR 0021](0021-a-project-s-config-toml-names-its-forge-in-forge-and-its-hub-in-hub.md):
+`config.toml` has a table for the factory, `[forge]`, whose `name` is the
+project's forge, and one for the Hub, `[hub]`, whose `seed` is the seed it has
+joined; `[forge] seed` is the old spelling of `[hub] seed`, and the factory
+reads the file from the working tree it is handed.
+
 ## Context
 
 WeForge Method keeps a project's methodology selection in

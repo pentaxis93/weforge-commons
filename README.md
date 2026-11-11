@@ -81,6 +81,7 @@ title states the decision, and the status says whether the record still binds.
 
 | ADR | Title | Status |
 | --- | --- | --- |
+| [0021](docs/adr/0021-a-project-s-config-toml-names-its-forge-in-forge-and-its-hub-in-hub.md) | A project's `config.toml` names its forge in `[forge]` and its Hub in `[hub]` | Accepted |
 | [0020](docs/adr/0020-a-project-names-its-forge-and-the-factory-reaches-it-through-the-forge-contract.md) | A project names its forge, and the factory reaches it through the forge contract | Accepted |
 | [0019](docs/adr/0019-the-factory-s-front-door-is-a-light-install-in-the-adopter-s-own-account-and-the-box-is-its-always-on-form.md) | The factory's front door is a light install in the adopter's own account, and the box is its always-on form | Accepted |
 | [0018](docs/adr/0018-the-adopter-is-the-active-pole-and-what-crosses-to-it-is-a-record-first.md) | The adopter is the active pole, and what crosses to it is a record first | Accepted |
