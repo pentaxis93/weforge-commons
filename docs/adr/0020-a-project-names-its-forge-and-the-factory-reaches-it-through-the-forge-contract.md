@@ -1,0 +1,65 @@
+# 20. A project names its forge, and the factory reaches it through the forge contract
+
+Date: 2026-11-11
+
+## Status
+
+Accepted
+
+## Context
+
+Every WeForge repository is a Radicle repository, and the factory delivers its
+work as Radicle patches. The WeForge pack already holds the loop's forge
+operations behind one contract, the program `weforge-forge`, with six verbs:
+`default-branch`, `state`, `propose`, `merge`, `delete` and `push-ref`. Radicle
+is its only adapter.
+
+The operator decided it on 2026-11-11, in the strategy session
+`release-milestones`, beside
+[ADR 0019](0019-the-factory-s-front-door-is-a-light-install-in-the-adopter-s-own-account-and-the-box-is-its-always-on-form.md).
+That session set the first release of the new WeForge: the factory, released
+for a person to install and try. It is recorded here because it binds the
+pack, every rig's configuration and every member's account of how its work is
+delivered.
+
+The release is for people whose work lives on GitHub. A factory that delivers
+only to Radicle does not reach them. The operator said: "for the first
+version of this, I think it's either GitHub or Radicle, and it should be
+configurable."
+
+The release is proven by the operator installing the factory from the site,
+on a machine that is not Babbie, against one of their own GitHub
+repositories; delivering a change there as a merged pull request; and
+uninstalling.
+
+Whether a project uses two forges at once is not decided here. It is the
+Hub's first design question and stays open.
+
+## Decision
+
+The factory delivers a project's work to the forge the project names, GitHub
+or Radicle, one per project.
+
+Every forge operation of the loop goes through the pack's forge contract, the
+program `weforge-forge` and its six verbs. Each forge is an adapter behind
+it.
+
+Checks that a forge runs are reported through the contract's `ci` state.
+
+## Consequences
+
+The pack gains a GitHub adapter beside the Radicle one.
+
+A rig's configuration names its forge.
+
+The documents that say delivery is by Radicle patches say it only of the
+repositories that name Radicle. Each changes with the GitHub adapter's change,
+not before; this repository's `CONTRIBUTING.md` is one of them.
+
+The skills and orders that speak to Radicle directly either go through the
+contract or are named as Radicle-only.
+
+No WeForge repository moves forge because of this record.
+
+The cost taken is a second adapter to keep beside the first, each held to the
+one contract.
