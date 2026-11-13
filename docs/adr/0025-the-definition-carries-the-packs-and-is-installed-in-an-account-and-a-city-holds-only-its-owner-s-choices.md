@@ -72,9 +72,11 @@ installed definition and moves with an upgrade. The template names no path,
 no secret, no forge and no provider, and a fresh city runs on either
 subscription alone, with every optional integration off.
 
-An upgrade is one switch of the installed definition, checked first in a
-scratch copy of the city. It changes no file in the city, and the previous
-installation stays, so that it is undone by switching back.
+The definition is installed in an account as a Nix profile of its own. An
+upgrade is one switch of that profile, for every city the account holds,
+checked first in a scratch copy of each and made only when no build is in
+flight in any. It changes no file in a city, and the previous generation
+stays in the profile, so that it is undone by switching back.
 
 WeForge's own machine takes the definition in the account's form. Babbie
 follows the head of the factory's `main`, by an order of the WeForge pack.
@@ -101,8 +103,9 @@ A pack's text can no longer reach a city without an install. A change to
 one sentence of a prompt is a new revision of the whole factory.
 
 Gas City's import cache no longer keeps a pinned pack for a build that
-started under it, so the switch is built never to change the pack under a
-build in flight.
+started under it, so a switch waits for a moment when no build is in
+flight, and a city that is never idle is given one by its Mayor holding
+the next sling.
 
 The pack's optional integrations are configured in a file of the city's
 own, since the city's `[orders]` table belongs to the definition.

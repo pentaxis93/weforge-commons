@@ -2,7 +2,8 @@
 
 Date: 2026-11-13. Status: written on 2026-11-13 from the brainstorm with the
 operator, who decided each question and approved each section of the design
-there; awaiting the outside review. Home: weforge-method, which this change
+there, and revised the same day from an outside review, in one round;
+awaiting the operator's approval. Home: weforge-method, which this change
 makes the factory's repository. Slug: `factory-definition`. The first work
 beneath the capability `one-command-install`, on the route to the factory
 release. This spec is committed in weforge-commons, on the branch
@@ -183,6 +184,12 @@ reference and moves with an upgrade.
 - **The GitHub adapter makes the forge a project's own word.** A project
   names its forge in its committed `.weforge/config.toml` (weforge-commons
   ADR 0021), and every forge operation goes through `weforge-forge`.
+- **Releases have a form already.** The change `radicle-releases` set it in
+  the repository called `weforge` today: one version for the repository, in
+  its root `Cargo.toml`, and one release as one signed, annotated tag,
+  `releases/<version>`, whose released forms are `X.Y.Z` and `X.Y.Z-rc.N`.
+- **Babbie collects its Nix store** weekly, deleting what is older than
+  seven days, and again whenever the store passes half its volume.
 - **The identity.** The factory works as the person, with the person's keys
   (ADRs 0015, 0019 and 0022). Logging a harness or a forge in is the
   person's act.
@@ -324,20 +331,36 @@ hands the supervisor's lifecycle to the definition's unit, with the user
 scope named, and turns Gas City's usage metrics off. `bd`'s metrics are off
 by the same means or by its own configuration, whichever needs no write to
 the account. The README states both defaults, and an adopter may turn them
-on. One directory holds every tool, because a step's check runs with only
-the directories where the supervisor finds `gc`, `bd`, Dolt and jq.
+on.
 
-**The supervisor's unit** is the definition's, and is not named
-`gascity-supervisor` or by that prefix, which `gc` treats as its own. It
+**What is on a session's `PATH`.** One directory, the factory's `bin`,
+holds what a person, an agent or a step's check calls by name: `gc`, `bd`,
+Dolt, the two harnesses, `gh`, Radicle's tools, jq, tmux, git and the pack's
+programs. A step's check runs with only the directories where the supervisor
+finds `gc`, `bd`, Dolt and jq, which is why they share one. That directory
+comes first on a session's `PATH`, so nothing in it may stand in for a
+project's own toolchain: the factory puts no language runtime there. Python
+with PyYAML serves the gascity pack's gates alone, whose scripts name their
+interpreter on their first line, and the build binds that line to the
+definition's Python in the copy it ships; upstream's source stays as it is.
+`flock`, `pgrep` and `lsof` are `gc`'s own requirements and are given to
+`gc` by its wrapper, after the account's own. The plan's spike reads every
+way the packs reach Python, and settles the means for any that calls it by
+name.
+
+**The supervisor's unit** is the definition's, `weforge-factory.service`.
+It cannot be named `gascity-supervisor` or by that prefix, which `gc` treats
+as its own. It
 keeps what Babbie's unit has today: it signals only the supervisor's own
 process, preserves the sessions on a signal, survives a session killed for
 memory, and does not restart a duplicate that lost the API port. Its
 sessions get the factory's tools first and the account's own `PATH` after
 them, since a project's checks run with the project's own toolchain.
 
-**One version.** The definition has one version, kept in one place, and
-every program and the wrapped `gc` report it with the revision they were
-built from. Clean close's change already has the programs print their build
+**One version.** The definition has one version, in the root `Cargo.toml`
+of the factory's repository, which the flake reads and no longer repeats.
+Every program and the wrapped `gc` report it with the revision they were
+built from; clean close's change already has the programs print their build
 commit.
 
 **Systems.** The flake builds and tests x86-64 Linux. Its pins are written
@@ -353,8 +376,17 @@ contract between the definition and whatever installs it. The machine module
 applies it; the light install will apply it, and its uninstall will remove
 exactly that list.
 
-The manifest holds, as far as the brainstorm read them: the installed
-generation itself; the link to the supervisor's unit; whether the account
+**The factory is installed as a Nix profile of its own,**
+`~/.local/state/nix/profiles/weforge-factory`, apart from any profile the
+person keeps. A profile's generations are roots of the store's collection,
+so the installed generation and the one before it cannot be collected from
+under a city, and its switch and rollback are Nix's own, atomic acts. A
+link in a city or a state directory is no such root. The plan checks that
+both of Babbie's collections leave the current and the previous generation.
+
+The manifest holds, as far as the brainstorm read them: the profile; how
+the person's own shell finds the factory's commands; the link to the
+supervisor's unit; whether the account
 lingers, which a machine wants and a trial may not; Gas City's home; the
 directory in which the bridge keeps its hubs, which the bridge already makes
 for itself; the directory in which the pack's programs keep their state (The
@@ -377,9 +409,10 @@ name; their provider's models; their rigs, which `gc rig add` writes;
 anything they chose to override; and a short section of their own facts for
 the Mayor.
 
-**Everything WeForge decides arrives by reference,** through one link in the
-city that points at the installed factory. The link is machine-local and
-ignored by git, as Gas City's own `.gc` is. Through it the city imports the
+**Everything WeForge decides arrives by reference,** through one link at
+the city's root, `factory`, that points at the installed factory's stable
+path, which for an account is the profile and never one generation of it.
+The link is machine-local and ignored by git, as Gas City's own `.gc` is. Through it the city imports the
 packs, by a path relative to the city, and includes WeForge's defaults: the
 Mayor's session and prompt, the roles and their routes' starting values, the
 orders that escalate to the Mayor, and the intervals WeForge has tuned. An
@@ -390,7 +423,11 @@ pack's skills by its import's binding and orders a rig's formula layers by
 those bindings, so the four explicit imports each rig has today may have to
 stay; the plan's spike settles it. Whatever Gas City cannot layer stays in
 the copied files, and a doctor check of the pack compares that remainder
-with the installed template and names what differs. It rewrites nothing.
+with the installed template and names what differs. It compares with the
+copy for the city's own workspace provider, and reads only the lines that
+are WeForge's: a second provider's rows in the capacity table, a rig, an
+override and anything else an owner added are their choices and are never
+reported. It rewrites nothing.
 
 **The Mayor's prompt** arrives from the definition. Its section on the city
 takes the city's path, its scope and its rigs from Gas City, not from text.
@@ -402,7 +439,7 @@ today as overrides in `city.toml`'s `[orders]` table: the files that hold
 the two ping URLs, the file that holds the Healthchecks key, the scopes the
 bridge publishes and the wake's quiet limit. That table cannot be layered,
 so while a city sets it the definition cannot. The pack's programs therefore
-read those settings from a small file at the city's root, as
+read those settings from a small file at the city's root, `weforge.toml`, as
 `weforge-capacity` already reads `capacity.toml`, and the `[orders]` table
 belongs wholly to the definition. The file holds paths to secrets and never
 a secret. An environment variable still overrides it, for tests.
@@ -440,10 +477,18 @@ its settings file, and the Mayor's section on Babbie and the workstations.
 
 ### The upgrade, the pin and a release
 
-**An upgrade.** The installed factory is one generation in the account. An
-upgrade builds or fetches the target revision, checks it, and switches the
-account to it. No file in the city changes and nothing is committed to the
-city's repository.
+**An upgrade.** The installed factory is the current generation of its
+profile. An upgrade builds or fetches the target revision, checks it, and
+switches the profile to it. No file in a city changes and nothing is
+committed to a city's repository.
+
+**The switch is the account's, not a city's.** The profile and the
+supervisor are one for the account, and a city's `factory` link names the
+profile, so one switch moves every city the account has registered with Gas
+City, and no link is rewritten. The program therefore takes one lock for
+the account, checks every registered city, and switches once, whichever
+city's order ran it. Babbie has one city today; the rule is stated so that a
+second city is never switched under by the first's order.
 
 **One program does it, for Babbie and for an adopter.** It is clean close's
 `weforge-pin`, re-aimed, and the pin becomes the installed revision of the
@@ -452,31 +497,38 @@ factory. The convention keeps its sentence: the pin follows the pack.
 | Step | What happens |
 | --- | --- |
 | Target | On Babbie, the head of the factory's `main`, by the `pin` order on its cooldown. For an adopter, a release, by a command the light install wraps |
-| Check | A scratch copy of the city is pointed at the new revision and must lint and pass the doctor's checks, as clean close has it |
-| Route audit | When the revision changes a formula, a step's prompt, a check or a worker role, the `route-audit` task opens before the switch (weforge-method's ADR 0024) |
-| Switch | The account moves to the new generation; the supervisor's unit is reloaded and restarted, keeping its sessions; the city reloads softly, so that a running session keeps what it started with |
-| A failed check | Nothing of the running city was touched. One task in the city's scope, one mail to the Mayor, and that revision is not tried again while the task is open |
+| Check | A scratch copy of each registered city is pointed at the new revision and must lint and pass the doctor's checks, as clean close has it |
+| Route audit | When the revision changes a formula, a step's prompt, a check or a worker role, the `route-audit` task opens in each city's scope before the switch (weforge-method's ADR 0024) |
+| Seam | The switch is made only when no dispatched build is in flight in any registered city. Otherwise the run waits, records the wait as clean close's waiting task does, and the next run tries again |
+| Switch | The profile moves to the new generation; the supervisor's unit is reloaded and restarted, keeping its sessions; each city reloads softly |
+| A failed check | Nothing of a running city was touched. One task in the scope of the city that failed, one mail to its Mayor, and that revision is not tried again while the task is open |
 
 What retires from clean close's version: the comparison of the pin, the head
 and the installed build; the fast-forward of the checkout the city imported
 from; the rewrite of versions in `pack.toml` and `city.toml`; and the commit
 to the city's `main`, which was the one place the city wrote to its own
-`main` without review. A run that waits now waits for one thing, a revision
-that will not build, and records it as clean close's waiting task does. The
+`main` without review. A run now waits for one of two things, a revision
+that will not build or a build in flight, and records either as clean
+close's waiting task does. The
 `pin-level` check reads the installed revision against its target.
 
 **A build in flight.** Gas City's cache kept a pinned pack's old commit for
-a build that started under it. A path import has no such copy, so the switch
-must never change the pack under a running build. The plan's spike chooses
-the means between two: the city names the generation's own immutable
-directory, so that a build keeps reading the one it started under until the
-generation is collected, or the switch waits for a moment when no build is
-in flight and records its wait. It states which it chose and what a build
-started before a switch read after it.
+a build that started under it. A path import has no such copy: Gas City
+resolves it at every load, through the city's link, so the moment the
+profile moves, every later step of a running build reads the new pack,
+however immutable each generation's own directory is. The switch is
+therefore made only at a seam, when no dispatched build is in flight in any
+registered city. A build is a convoy's workflow that is open in a rig's
+scope; a hand's session and the Mayor's are not builds and do not hold the
+switch. While a wait stands, the Mayor makes the seam by holding the next
+sling, and the fragment says so. The brainstorm first left the plan a
+second means, a city that names one generation's directory; the outside
+review showed it cannot work through a link that every load follows.
 
-**Rollback.** The previous generation stays installed, and an upgrade that
-breaks the city is undone by switching back, with one command. The sweep
-collects a generation no city and no build still reads.
+**Rollback.** The previous generation stays in the profile, and an upgrade
+that breaks a city is undone by the profile's own rollback, with one
+command, under the same seam. The program keeps the current generation and
+the one before it and deletes the older ones.
 
 **The programs' state.** Gas City names a pack's state directory after the
 pack's cached copy, so what a program kept there was lost when the pin
@@ -486,7 +538,11 @@ therefore keep their state in one directory for each city, outside the city
 and the store, listed in the account contract.
 
 **A release** is a tag on a revision of the factory's repository that Babbie
-has run. Its version is the definition's one version. The newest release is
+has run. Its version is the definition's one version, and its tag has the
+form `radicle-releases` set: `releases/X.Y.Z`, or `releases/X.Y.Z-rc.N` for
+a candidate, signed and annotated. The number the first release carries,
+and how the two repositories' version lines meet when the `weforge` command
+moves in, are the release's change. The newest release is
 the supported one, and any older one upgrades to it. Babbie never walks the
 path from one release to the next, so that path is tested by machine when a
 release is cut: a clean virtual machine installs the previous release, makes
@@ -499,6 +555,20 @@ WeForge's seed, with no Radicle on the fetching machine. The address an
 adopter is given, and a published cache of built packages, without which a
 first install compiles Gas City and the programs for some minutes, are the
 installer's and the release's.
+
+### The names other changes rely on
+
+The light install and the first run are built against these, so they are
+fixed here and not left to the build.
+
+| Thing | Name |
+| --- | --- |
+| The factory's profile | `~/.local/state/nix/profiles/weforge-factory` |
+| The supervisor's unit | `weforge-factory.service`, a user unit |
+| The city's link to the installed factory | `factory`, at the city's root |
+| The city's settings file | `weforge.toml`, at the city's root |
+| The version | The root `Cargo.toml` of the factory's repository |
+| A release's tag | `releases/X.Y.Z`, and `releases/X.Y.Z-rc.N` for a candidate |
 
 ### The checks
 
@@ -525,13 +595,21 @@ in minutes.
 1. **Build.** The definition is built in the factory's repository. Nothing
    on Babbie changes.
 2. **Install beside.** The factory is installed in the operator's account,
-   beside the system's tools. Nothing uses it yet. The steps that install it
+   as its own profile, beside the system's tools. It is on no `PATH`, so
+   nothing uses it yet. The steps that install it
    are written in the factory's README, by hand until the light install
    automates them, and they are that change's starting point.
 3. **Prove in scratch.** A scratch city on Claude alone and one on Codex
-   alone are made from the template with the installed factory. Each one's
-   Mayor starts and answers, the doctor passes, and the city is removed. The
-   account then holds what the manifest lists.
+   alone are made from the template with the installed factory. One
+   supervisor serves an account's Gas City home and holds one API port, and
+   until the cutover that is the live city's, under the old unit. The
+   scratch cities therefore run under a Gas City home of their own, with a
+   supervisor and a port of their own, started from the installed factory
+   in the foreground or as a transient unit, so that they neither join the
+   live supervisor, which would run them on the old tools, nor contend with
+   it. Each one's Mayor starts and answers, the doctor passes, and the city
+   and its home are removed. The account then holds what the manifest
+   lists.
 4. **Rewrite the city's files.** WeForge's city becomes the template plus
    its choices, on a branch. In a scratch copy, Gas City's resolved
    configuration before and after must be equal but for the differences the
@@ -657,16 +735,19 @@ spec states as read and not run:
   or a pack can carry;
 - that each pack reaches a city with no network fetch and no lock entry,
   by path from the definition or from the binary's own bundle;
-- the means by which a switch never changes the pack under a build in
-  flight, and what a soft reload does to a session when the pack's path
-  changes;
+- what a session that is open across a switch reads afterwards, and what
+  a soft reload does when the pack's content changes;
+- every way the packs reach Python, and whether the gascity pack's gates
+  can have their interpreter bound when the pack comes from the binary's
+  bundle;
+- that a scratch city runs under a Gas City home, a supervisor and a port
+  of its own beside the live one;
 - that the supervisor's sessions find the account's own toolchain;
 - how an MCP server declared in the pack is projected for each harness.
 
-The builder also decides: the names of the settings file and its example,
-of the link, of the supervisor's unit and of the defaults' files; the
-manifest's form; the place of the programs' state directory; how the
-version is kept; the patterns of the test of what the template is free of;
+The builder also decides: the names of the example settings file and of the
+defaults' files; the manifest's form; the place of the programs' state
+directory; the patterns of the test of what the template is free of;
 and the names and numbers of the records in weforge-method's series.
 
 ## Inputs
@@ -698,4 +779,10 @@ and the names and numbers of the records in weforge-method's series.
 - Gas City's source at v1.5.1: the resolution of imports and includes, the
   site binding, `gc init`, the supervisor's install and delegation, the
   hooks and the materialisation of a session's files, and the builtin packs.
+- The release procedure of the repository called `weforge` today,
+  `docs/release.md`, for the form of a version and a release's tag.
 - The Mayor's mail of 2026-11-13 on clean close's `weforge-pin`.
+- The outside review of 2026-11-13 and its seven findings, each taken: the
+  seam, the scratch cities' own Gas City home, the account-wide switch, the
+  profile as the store's root, no runtime ahead of a project's own, the
+  provider's own copy in the doctor check, and the fixed names.
