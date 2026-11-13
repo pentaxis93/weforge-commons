@@ -1,10 +1,8 @@
 # The definition: WeForge's factory as one flake, and a city made from its template
 
-Date: 2026-11-13. Status: written on 2026-11-13 from the brainstorm with the
-operator, who decided each question and approved each section of the design
-there, and revised the same day from an outside review, in one round;
-awaiting the operator's approval. Home: weforge-method, which this change
-makes the factory's repository. Slug: `factory-definition`. The first work
+Date: 2026-11-13. Status: approved by the operator on 2026-11-13, after an
+outside review and one round of changes. Home: weforge-method, which this
+change makes the factory's repository. Slug: `factory-definition`. The first work
 beneath the capability `one-command-install`, on the route to the factory
 release. This spec is committed in weforge-commons, on the branch
 `factory-definition`, beside the two records it proposes, as its handover
