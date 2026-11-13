@@ -444,9 +444,14 @@ read those settings from a small file at the city's root, `weforge.toml`, as
 belongs wholly to the definition. The file holds paths to secrets and never
 a secret. An environment variable still overrides it, for tests.
 
-The template ships an example of the file, with every integration shown,
-commented, with placeholder values, under a name the programs never read.
-An adopter copies it to the real name and edits it. With no settings file
+The definition ships an example of the file, with every integration shown,
+commented, with placeholder values, as an `.env.example` is shipped. It
+sits in the installed factory and is reached from the city through the
+link, as `factory/weforge.example.toml`, a name the programs never read. An
+adopter copies it to `weforge.toml` at the city's root and edits it. The
+example is not copied into the city, where it would stay as it was on the
+day the city was made: through the link it always describes the installed
+version's integrations. With no settings file
 every integration is off: a proposal that needs the active pole is still a
 record in the store and stands in the Mayor's briefing, as ADR 0018 requires
 of every crossing, and nothing pings. The watchdog and the wake skip what is
@@ -461,7 +466,7 @@ hand-written `.mcp.json` at the city's root, which only Claude reads, goes.
 | Free of | How |
 | --- | --- |
 | A person's paths | Rig paths are Gas City's machine-local binding; imports and includes are relative to the city; the prompt takes the city's facts from Gas City; worktrees and hubs go where Gas City and the pack's programs put them by default |
-| Secrets | The template holds no secret and no secret's path; the settings file is the adopter's and starts as an example |
+| Secrets | The template holds no secret and no secret's path; the settings file is the adopter's, and its example stays in the installed factory |
 | Any one forge | The template names no forge and publishes nothing; a project names its own in `.weforge/config.toml`; both forges' tools are installed |
 | Any one provider | The provider is chosen at the copy; no prompt, order or check of the pack names one; the channel is projected by Gas City |
 
@@ -520,8 +525,22 @@ however immutable each generation's own directory is. The switch is
 therefore made only at a seam, when no dispatched build is in flight in any
 registered city. A build is a convoy's workflow that is open in a rig's
 scope; a hand's session and the Mayor's are not builds and do not hold the
-switch. While a wait stands, the Mayor makes the seam by holding the next
-sling, and the fragment says so. The brainstorm first left the plan a
+switch.
+
+In a busy city no such moment may come by itself, so making the seam is the
+Mayor's, and the Mayor's fragment gives it the technique. The waiting task
+says that a switch is waiting, for which revision and since when. The Mayor
+judges how soon it matters: a routine merge can wait for a natural seam or
+ride with the next, and a fix the city needs is worth making one. To make
+it, the Mayor pauses lifting: it slings no next part and starts no new
+line's build, in any rig, recording the hold on each line it holds with the
+pin as its reason, as city capacity's hold is recorded. A running build is
+never stopped for it; the builds in flight run to their parts' close. The
+order's next run then finds the seam and switches, or the Mayor runs `gc
+weforge-method pin` at once, and the Mayor lifts the holds. The card shows
+the held lines by their reason, so the operator sees why the city paused.
+
+The brainstorm first left the plan a
 second means, a city that names one generation's directory; the outside
 review showed it cannot work through a link that every load follows.
 
@@ -567,6 +586,7 @@ fixed here and not left to the build.
 | The supervisor's unit | `weforge-factory.service`, a user unit |
 | The city's link to the installed factory | `factory`, at the city's root |
 | The city's settings file | `weforge.toml`, at the city's root |
+| Its example | `factory/weforge.example.toml`, reached through the link |
 | The version | The root `Cargo.toml` of the factory's repository |
 | A release's tag | `releases/X.Y.Z`, and `releases/X.Y.Z-rc.N` for a candidate |
 
@@ -646,11 +666,12 @@ Superpowers plugin comes before part 1.
 1. *weforge-method, the factory.* The flake's four outputs with their pins;
    the packs as an output and the gascity packs as an input; the wrapped
    `gc`; the supervisor's unit; the account contract and the machine module;
-   the template, its two copies and the example settings file; WeForge's
+   the template and its two copies; the example settings file; WeForge's
    defaults and the doctor check of the copied remainder; the programs'
    reading of the settings file and their one state directory; the channel
    declared in the pack; the test of what the template is free of; `pin`
-   re-aimed with its order and check; the checks; the README, with the
+   re-aimed with its order and check, and the fragment's passage on making
+   a seam for it; the checks; the README, with the
    account's install steps, `docs/delivery.md` rewritten, and the records in
    that repository's series. Dispatched. The pack's changes keep serving
    today's city until the cutover: an override in `[orders]` still works.
@@ -745,8 +766,7 @@ spec states as read and not run:
 - that the supervisor's sessions find the account's own toolchain;
 - how an MCP server declared in the pack is projected for each harness.
 
-The builder also decides: the names of the example settings file and of the
-defaults' files; the manifest's form; the place of the programs' state
+The builder also decides: the names of the defaults' files; the manifest's form; the place of the programs' state
 directory; the patterns of the test of what the template is free of;
 and the names and numbers of the records in weforge-method's series.
 
@@ -785,4 +805,5 @@ and the names and numbers of the records in weforge-method's series.
 - The outside review of 2026-11-13 and its seven findings, each taken: the
   seam, the scratch cities' own Gas City home, the account-wide switch, the
   profile as the store's root, no runtime ahead of a project's own, the
-  provider's own copy in the doctor check, and the fixed names.
+  provider's own copy in the doctor check, the fixed names, and the
+  example settings file kept in the installed factory.
