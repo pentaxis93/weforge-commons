@@ -297,10 +297,11 @@ checks, the compute client, and the secrets.
 **Always the adopter's, never in the definition:** the harness logins and
 subscriptions, the forge login, and the secrets of any integration.
 
-Two things the survey found in pentaxis93-nix-config are in neither list,
-because they are obsolete: the Method's workspace file, which nothing in the
-pack reads, and the machine-wide Beads session hooks, which are removed
-before this change's build (Findings).
+Three things the survey found in pentaxis93-nix-config are in none of
+these lists, because they date from before the city: the Method's workspace
+file, which nothing in the pack reads, and the machine-wide Beads session
+hooks and Superpowers plugin, which are removed before this change's build
+(Findings).
 
 ### The flake
 
@@ -557,11 +558,12 @@ in minutes.
 | The pack's state directory moves at every pin move (weforge-method's scope) | Taken whole, by the programs' one state directory for each city |
 | The city's README gives recreation steps that Gas City 1.5.1's source refuses | Taken whole: the README's steps are replaced by the making of a city from the template |
 | `bd` and Dolt are pinned twice | Taken whole |
-| The machine-wide Claude settings in pentaxis93-nix-config enable an auto-updating Superpowers plugin for every Claude session on Babbie, the city's among them, beside the pinned Superpowers pack | Filed under the slug for the Mayor. Whether the operator keeps the plugin for sessions run by hand is the operator's; a city's sessions should take Superpowers from the pinned pack alone |
+| The machine-wide Claude settings in pentaxis93-nix-config enable an auto-updating Superpowers plugin for every Claude session on Babbie, the city's among them, beside the pinned Superpowers pack | Filed under the slug in the city's scope and decided by the operator: removed with the session hooks, before part 1 is built. A city's sessions take Superpowers from the pinned pack alone |
 
 ## Parts, in order
 
-The removal of the legacy session hooks comes before part 1.
+The removal of the legacy session hooks and of the machine-wide
+Superpowers plugin comes before part 1.
 
 1. *weforge-method, the factory.* The flake's four outputs with their pins;
    the packs as an output and the gascity packs as an input; the wrapped
@@ -613,8 +615,9 @@ three repositories, two patches and a restart on 2026-11-13.
 
 ## Left to the Mayor
 
-- **The legacy session hooks** are worked ahead of part 1, and the
-  machine-wide Superpowers plugin is put to the operator.
+- **The legacy session hooks and the machine-wide Superpowers plugin** are
+  removed ahead of part 1, by the operator's decision of 2026-11-13, and the
+  city is verified without them.
 - **The structure's other moves,** each with the change that carries it:
   the three names, `weforge`, `weforge-hub` and `weforge-city`, at the
   first-run change, when the `weforge` command moves into the factory's
