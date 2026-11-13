@@ -1,0 +1,114 @@
+# 24. WeForge's repositories are arranged by offer, and the factory is one repository
+
+Date: 2026-11-13
+
+## Status
+
+Proposed
+
+## Context
+
+WeForge has three offers since 10 November 2026: the factory, which a person
+installs; Cloud, a factory WeForge runs for someone; and the Hub, a shared
+home for projects. Its repositories were made before that, one decision at a
+time, and no longer follow it.
+
+The operator asked on 2026-11-13, in the brainstorm of the change
+`factory-definition`, that the whole set be surveyed and its structure
+redesigned: "we have attic repositories, we have the functionality split in
+several different ways, and I have the feeling that there's a way to
+rationalize this and make it simpler and saner." It is recorded here because
+it binds every member and the list in this repository's
+[README](../../README.md).
+
+The survey read every member, every retired repository and every other
+checkout beside them on Babbie. What it found:
+
+- The factory's parts are in four repositories. weforge-method holds the
+  WeForge pack and its programs. pentaxis93-nix-config, the operator's own,
+  holds Gas City, `bd`, Dolt, the harnesses and the supervisor. weforge-infra
+  pins that configuration into Babbie. The city's repository holds the
+  configuration a city runs on, mixed with WeForge's own paths and choices.
+- Two repositories carry the name `weforge`. One is a member and holds the
+  `weforge` command, the registry, the observatory and the seed's crates,
+  which are the Hub's. The other is the city, which the members list does
+  not name. Neither is the factory.
+- gazette-craft, which Gazette's newsroom writes every day, is in no list.
+  weforge-attic, which holds the only copy of the strategy text of July
+  2026, and weforge-original-database-archive are in no list either.
+- weforge-pages-proof, label-proof-1 and label-proof-2 are proofs whose own
+  READMEs say they are removed afterwards. They were not.
+
+Three homes for the factory were weighed:
+
+- *The repository called weforge-method today:* chosen. It holds most of the
+  factory already, and the city's work in flight is in it.
+- *The repository called `weforge` today,* with weforge-method merged into
+  it. The product's name and public ID would be kept, but the city's busiest
+  repository would have to move first, ahead of the factory's release.
+  Declined.
+- *A new repository for the factory's definition alone.* One more
+  repository, and every change to the pack would take two moves. Declined.
+
+A Radicle repository's name is a label on an ID that does not change, as
+this repository's own renaming from weforge-ecosystem showed, so the name
+`weforge` can follow the factory.
+
+## Decision
+
+WeForge's repositories are arranged by offer, with one family for each, and
+each thing has one home.
+
+**The factory is one repository:** the one called weforge-method today. It
+holds the packs, their programs, the definition from which the factory is
+installed, as
+[ADR 0017](0017-the-factory-is-delivered-as-a-box-of-its-own-built-from-one-definition-weforge-owns.md)
+decides, and the template a city is made from. The `weforge` command joins
+it when the command becomes the factory's first run, and the repository
+then takes the name `weforge`.
+
+**The Hub's code** is the repository called `weforge` today, with the
+registry, the observatory, the seed's crates and the interface contracts,
+and weforge-explorer. The first takes the name `weforge-hub` at the moment
+the factory's repository takes `weforge`.
+
+**Operations** are weforge-infra, which declares WeForge's hosts;
+weforge-internal; this repository; and WeForge's own city, whose repository
+takes the name `weforge-city` and is a member.
+
+**Clients** are gazette-works, gazette-craft and docket. gazette-craft is a
+member.
+
+pentaxis93-nix-config stays the operator's own and holds no part of the
+factory. vane joins the members when it becomes a Radicle repository, as
+now.
+
+weforge-attic and weforge-original-database-archive are retired
+repositories. weforge-pages-proof, label-proof-1 and label-proof-2 are
+deleted.
+
+## Consequences
+
+The change `factory-definition` carries out the factory's part: the
+definition and the template are built in the factory's repository,
+pentaxis93-nix-config loses the modules that built Babbie's factory, and
+weforge-infra stops pinning the factory through it.
+
+The names change in one later change, the one that moves the `weforge`
+command. Until then the README's tables keep today's names.
+
+The README's members, retired and deleted lists change with the changes
+that carry each move out: the city and gazette-craft join the members,
+weforge-attic and weforge-original-database-archive join the retired list,
+and the three proofs join the deleted list when they are deleted.
+
+A repository's Radicle ID does not change with its name, so a pin, a clone
+address or a record that names an ID stays true. A document that names a
+repository by its old name is brought level in the change that renames it.
+
+Whether the Hub's services ever join the factory's repository is not
+decided here.
+
+The cost taken is that the name `weforge` moves to another repository ID
+for the fourth time, and that until the rename the factory's repository
+carries a name that describes one of its parts.

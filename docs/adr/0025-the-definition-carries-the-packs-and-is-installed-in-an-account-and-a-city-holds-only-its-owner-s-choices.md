@@ -1,0 +1,122 @@
+# 25. The definition carries the packs and is installed in an account, and a city holds only its owner's choices
+
+Date: 2026-11-13
+
+## Status
+
+Proposed
+
+## Context
+
+[ADR 0017](0017-the-factory-is-delivered-as-a-box-of-its-own-built-from-one-definition-weforge-owns.md)
+has the factory built from one definition that WeForge maintains and its own
+machines consume, and has a release of WeForge be a release of the
+definition's whole pinned set.
+[ADR 0019](0019-the-factory-s-front-door-is-a-light-install-in-the-adopter-s-own-account-and-the-box-is-its-always-on-form.md)
+gives the definition two forms from its first design, an account and a
+machine. Neither says what the pinned set contains, how a city relates to
+it, or which form WeForge's own machine takes.
+
+The operator decided each on 2026-11-13, in the brainstorm of the change
+`factory-definition`. The spec is this repository's
+`docs/superpowers/specs/2026-11-13-factory-definition-design.md`. It is
+recorded here because it binds the factory's repository, the city, the
+repository that declares WeForge's hosts and every city an adopter makes.
+
+Until now a merge to the WeForge pack reached Babbie by two roads. Its
+programs came through the operator's Nix configuration and a deploy that
+restarts Babbie, from a workstation, on a proposal with a deadline. Its text
+came through a pin in the city's `packs.lock`. The two could disagree, and
+an order was being built to keep them level. The operator, of the restarts:
+"that has been a major pain point since we've moved over to Metal 1, and
+it's getting worse."
+
+Gas City reads a pack imported from a plain path at every load, with no
+lock entry and no copy, and resolves a relative path against the city. A
+city may include files that carry agents, sessions, rigs, agent patches and
+providers, which are added to its own; an included `[orders]` table
+replaces the city's whole, and imports cannot be included. This was read in
+Gas City's source at v1.5.1.
+
+For each decision the other course was weighed and declined:
+
+- *The pack stays a pinned import beside the definition.* Its text would
+  move without an install, but two things could disagree and an adopter's
+  install would be two fetches.
+- *The template is copied once and is the adopter's from then on.* Every
+  city, WeForge's among them, would keep the defaults of the day it was
+  made.
+- *Everyone follows releases,* or *everyone follows the head.* The first
+  makes a release of every merge or has WeForge's city wait for its own
+  fixes; the second gives adopters every experiment the day it is made.
+- *A fresh city needs Claude,* or *needs both subscriptions.* The operator
+  chose either alone.
+
+## Decision
+
+The definition is one Nix flake in the factory's repository. Its pinned set
+is the whole factory: Gas City, `bd`, Dolt, the harnesses, the tools they
+call, both forges' tools, the packs and the packs' programs. A city imports
+the packs from the installed definition by path. There is one lock, the
+flake's.
+
+The definition holds what a city needs to run and nothing a person would
+have chosen for themselves. A person's account, keys, shell and logins are
+never in it, and it writes nothing into a person's own harness
+configuration. Everything an install places outside the Nix store is listed
+in the definition, and an uninstall removes that list.
+
+A city is made from the definition's template and holds only its owner's
+choices. What WeForge decides for every city arrives by reference from the
+installed definition and moves with an upgrade. The template names no path,
+no secret, no forge and no provider, and a fresh city runs on either
+subscription alone, with every optional integration off.
+
+An upgrade is one switch of the installed definition, checked first in a
+scratch copy of the city. It changes no file in the city, and the previous
+installation stays, so that it is undone by switching back.
+
+WeForge's own machine takes the definition in the account's form. Babbie
+follows the head of the factory's `main`, by an order of the WeForge pack.
+An adopter follows releases. A release is a tag on a revision that Babbie
+has run; the newest release is the supported one, and any older one
+upgrades to it.
+
+## Consequences
+
+[ADR 0017](0017-the-factory-is-delivered-as-a-box-of-its-own-built-from-one-definition-weforge-owns.md)'s
+consequences are carried out: what builds Babbie's factory leaves
+pentaxis93-nix-config for the factory's repository, and the city's
+recreation steps are replaced by the making of a city from the template.
+Neither record's decision changes.
+
+A merge to the factory's `main` reaches Babbie with no restart of Babbie.
+Babbie restarts for changes to the machine, and no longer for the factory.
+
+The city's `packs.lock` goes, and with it the order's rewriting of the
+city's pin and its commit to the city's `main`. The order's check in a
+scratch copy, its route audit and its waiting task remain.
+
+A pack's text can no longer reach a city without an install. A change to
+one sentence of a prompt is a new revision of the whole factory.
+
+Gas City's import cache no longer keeps a pinned pack for a build that
+started under it, so the switch is built never to change the pack under a
+build in flight.
+
+The pack's optional integrations are configured in a file of the city's
+own, since the city's `[orders]` table belongs to the definition.
+
+The pack's README and its delivery document say how the factory reaches a
+machine, and the city's README says how a city is made. Each changes with
+the change that builds the definition.
+
+The path from one release to the next is one WeForge never walks itself, so
+it is tested by machine when a release is cut.
+
+The claim that a fresh city runs on Codex alone is made in public only once
+a change has been delivered that way.
+
+The cost taken is a reliance on Gas City's import by path, which its own
+guides use for local development, for every city; it is proven in a scratch
+city before anything depends on it.

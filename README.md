@@ -81,6 +81,8 @@ title states the decision, and the status says whether the record still binds.
 
 | ADR | Title | Status |
 | --- | --- | --- |
+| [0025](docs/adr/0025-the-definition-carries-the-packs-and-is-installed-in-an-account-and-a-city-holds-only-its-owner-s-choices.md) | The definition carries the packs and is installed in an account, and a city holds only its owner's choices | Proposed |
+| [0024](docs/adr/0024-weforge-s-repositories-are-arranged-by-offer-and-the-factory-is-one-repository.md) | WeForge's repositories are arranged by offer, and the factory is one repository | Proposed |
 | [0023](docs/adr/0023-a-review-is-recorded-through-the-forge-contract-and-names-itself-as-the-factory-s-own.md) | A review is recorded through the forge contract, and names itself as the factory's own | Accepted |
 | [0022](docs/adr/0022-on-github-the-factory-works-as-the-person-s-account-and-writes-only-to-what-that-account-owns.md) | On GitHub, the factory works as the person's account, and writes only to what that account owns | Accepted |
 | [0021](docs/adr/0021-a-project-s-config-toml-names-its-forge-in-forge-and-its-hub-in-hub.md) | A project's `config.toml` names its forge in `[forge]` and its Hub in `[hub]` | Accepted |
