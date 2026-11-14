@@ -84,7 +84,8 @@ fn test_a_session_outside_a_rig_names_the_city() {
     assert_in("gc bd --city ~/cities/weforge", &section());
 }
 
-/// bd defaults a new bead to P2, which here means planned and next.
+/// bd defaults a new bead to P2, which here means beside the route, so a bead
+/// created without its priority lands off the route unnoticed.
 #[test]
 fn test_every_create_command_gives_its_priority() {
     let creates = Regex::new(r#"`([^`]*\bcreate "[^`]*)`"#).unwrap();
@@ -114,9 +115,13 @@ fn test_the_priority_move_reaches_every_open_bead() {
     assert!(!text.contains("-s open,in_progress"));
 }
 
+/// ADR 0027: priority orders the queue and counts nothing, so P1 has no limit and no slot is left.
 #[test]
-fn test_the_slot_cap_counts_changes_not_parts() {
-    assert_in("at most three changes", &section());
+fn test_priority_orders_the_queue_and_counts_nothing() {
+    let text = section();
+    assert_in("Priority orders the queue", &text);
+    assert_in("P1 has no limit", &text);
+    assert!(!text.to_lowercase().contains("slot"));
 }
 
 #[test]

@@ -64,9 +64,9 @@ affair. Git holds each change's record: its spec, plan, patches and evidence.
 each happens owns it:
 
 1. **Intent** arrives as a slug from the operator's own record, through an
-   issue, or as work a session notices and files at once. Whoever opens the
-   change, the Mayor or the brainstorm's session, makes its epic and phase
-   beads then. The epic is created in the city's scope,
+   issue, or as work a session notices and files at once. The Mayor makes its
+   epic and phase beads when the change's handover brief is written, as the
+   next moment says. The epic is created in the city's scope,
    `gc bd --city ~/cities/weforge create "<title>" -t epic -l <slug> -p <N> -d "<brief>"`.
    Beneath it, the phase beads are tasks for brainstorm, plan and build, and
    for deploy where the plan names one. Each carries the slug and
@@ -79,8 +79,11 @@ each happens owns it:
    change is linked to it with `bd dep add <this epic> <other epic>`, and a
    change started from an issue carries the issue as the epic's external
    reference, as [Filing an issue here](#filing-an-issue-here) describes.
-2. **The brainstorm**, in a session started in weforge-commons, ends at the
-   approved spec on the slug's branch in the home. The operator approves the
+2. **The brainstorm**, in a session started in weforge-commons, starts from
+   the handover brief, which the Mayor writes when it makes the change's epic
+   and phase beads, so a change that waits for its brainstorm is already a
+   record. It ends at the approved spec on the slug's branch in the home and
+   the brief rewritten on the epic to match it. The operator approves the
    spec after an outside review and one round; the brainstorm's session
    closes its phase bead with the spec's commit in the reason. In a public
    home the spec becomes public with the change's patch; until then the brief
@@ -133,7 +136,7 @@ each happens owns it:
    is met, the Mayor closes the issues the epic itself answers that are
    still open, such as the one its brainstorm started from, closes the epic
    naming that committed evidence's path in the reason, and recommends the
-   change that should take the slot next.
+   change that should be lifted next.
 7. **Sync**: every session runs `bd sync` before it ends, and also before and
    after a claim and after a close, in each scope it wrote to.
 
@@ -152,27 +155,29 @@ store before it is carried in the form they take in, as
 [ADR 0018](docs/adr/0018-the-adopter-is-the-active-pole-and-what-crosses-to-it-is-a-record-first.md)
 decides.
 
-**Priority is capacity.** The operator works three changes at a time, one in
-each of three focus slots, and the store writes that capacity as priority:
+**Priority orders the queue.** The store no longer writes capacity as a
+count. A city's capacity is each subscription's allowance over its window and
+what its host can build at once, which the city's Mayor reads and steers, as
+[ADR 0027](docs/adr/0027-a-city-s-capacity-is-its-subscriptions-burn-and-priority-orders-the-queue.md)
+decides. Priority orders the queue and nothing else:
 
 | Priority | Meaning | Who sets it |
 | --- | --- | --- |
-| P0 | Broken and preempting the slots | The operator, or a session at once, saying so |
-| P1 | In a focus slot; at most three changes | The session that fills the slot, at the operator's word |
-| P2 | Planned and next when a slot opens | The brainstorm, when the operator names no priority and no slot is open; or the operator |
+| P0 | Broken and preempting everything | The operator, or a session at once, saying so |
+| P1 | On the route to the next milestone | The Mayor, by the route the operator set |
+| P2 | Beside the route | The Mayor, or the operator |
 | P3 | Filed and waiting | The default for a new epic or standalone bead |
 | P4 | Parked | The operator |
 
-Every bead under an epic carries the epic's priority, so the store's ready
-list reads in slot order. `bd` gives a new bead P2 unless told otherwise,
-so every bead is created with its priority named. When a change enters a
-slot, its epic and its open beads move together: `bd update <epic> -p 1` in
-the city's scope, then
+The Mayor takes the lowest number first among the changes that wait. P1 has
+no limit. Every bead under an epic carries the epic's priority, so the store's
+ready list reads in priority order. `bd` gives a new bead P2 unless told
+otherwise, so every bead is created with its priority named. When a change
+changes priority, its epic and its open beads move together, with the new
+number in place of the 1 below: `bd update <epic> -p 1` in the city's scope,
+then
 `bd list --label <slug> -n 0 --json | jq -r '.[].id' | xargs -n1 bd update -p 1`
-in the city's scope and in each rig's scope that holds one of its parts. A
-slot may be held by work
-outside this store, so whether a slot is open is the operator's word rather
-than a count of P1 changes.
+in the city's scope and in each rig's scope that holds one of its parts.
 
 ## Reading the planning store
 
@@ -239,8 +244,8 @@ A member's checks prove its part, not the change. After the parts close, the
 Mayor closes the applicable phase beads, then checks the epic's completion
 condition against the build's final report, committed by publish by slug.
 When that condition is met, the Mayor closes the epic with the committed
-evidence's path in the reason and recommends the change that should take the
-slot next, as
+evidence's path in the reason and recommends the change that should be
+lifted next, as
 [ADR 0026](docs/adr/0026-a-change-runs-as-phase-beads-under-its-epic-and-the-store-is-built-in-layers.md)
 decides. A change that spans repositories is finished when its epic is closed.
 
