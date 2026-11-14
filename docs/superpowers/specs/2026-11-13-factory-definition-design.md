@@ -476,7 +476,9 @@ provider copies.
 
 **WeForge's own city** becomes the template plus WeForge's choices: its four
 rigs, the Codex rows of its capacity table, Remote Control for the Mayor,
-its settings file, and the Mayor's section on Babbie and the workstations.
+its settings file, the import of its owner's own pack, which carries the
+Mayor's charter (`personal-pack`), and the Mayor's section on Babbie and the
+workstations.
 
 ### The upgrade, the pin and a release
 
