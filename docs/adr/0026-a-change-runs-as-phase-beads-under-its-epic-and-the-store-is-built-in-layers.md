@@ -69,10 +69,14 @@ Four conventions govern how the layers are used:
 - **The loop writes the evidence.** A change's evidence is its build's final
   report, committed by publish by slug and named in the epic's close.
 
-These phase closure responsibilities amend ADR 0013's account of who closes
-what. The Mayor closes the build phase after checking parts in every scope;
-the change's epic closes against its completion condition and names the
-build's committed evidence.
+These closure responsibilities amend ADR 0013's account of who closes what
+and replace its rule that whoever closes the last part closes the change's
+epic. After the parts close, the Mayor closes the applicable phase beads,
+then checks the change's completion condition against the build's final
+report, committed by publish by slug. When that condition is met, the Mayor
+closes the epic with the committed evidence's path in the reason and
+recommends the change that takes the slot next. Part-close ownership and the
+responsibilities for closing issues remain as CONTRIBUTING states them.
 
 ## Consequences
 

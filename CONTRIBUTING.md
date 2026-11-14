@@ -127,12 +127,13 @@ each happens owns it:
    when every part carrying the slug is closed in every scope, and the
    deploy's phase bead, where the plan names one, when the parts' deploy
    tasks are closed.
-6. **The epic's close**: whoever closes the last part checks the epic's
-   completion condition against the build's final report, committed by
-   publish by slug, closes the issues the epic itself answers that are still open,
-   such as the one its brainstorm started from, closes the epic naming that
-   committed evidence's path in the reason, and recommends the change that
-   should take the slot next.
+6. **The epic's close**: after the parts and the applicable phase beads are
+   closed, the Mayor checks the epic's completion condition against the
+   build's final report, committed by publish by slug. When that condition
+   is met, the Mayor closes the issues the epic itself answers that are
+   still open, such as the one its brainstorm started from, closes the epic
+   naming that committed evidence's path in the reason, and recommends the
+   change that should take the slot next.
 7. **Sync**: every session runs `bd sync` before it ends, and also before and
    after a claim and after a close, in each scope it wrote to.
 
@@ -234,10 +235,14 @@ Whether one session works every part from the home, or each repository's own
 session takes its part, is decided per change in the brief. The structure is
 the same either way.
 
-A member's checks prove its part, not the change. Whoever closes the last part
-checks that the epic's completion condition is met with its evidence recorded,
-closes the epic, and recommends the change that should take the slot next. A
-change that spans repositories is finished when its epic is closed.
+A member's checks prove its part, not the change. After the parts close, the
+Mayor closes the applicable phase beads, then checks the epic's completion
+condition against the build's final report, committed by publish by slug.
+When that condition is met, the Mayor closes the epic with the committed
+evidence's path in the reason and recommends the change that should take the
+slot next, as
+[ADR 0026](docs/adr/0026-a-change-runs-as-phase-beads-under-its-epic-and-the-store-is-built-in-layers.md)
+decides. A change that spans repositories is finished when its epic is closed.
 
 ## A change's parts
 
