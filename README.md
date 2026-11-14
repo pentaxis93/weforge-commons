@@ -81,6 +81,7 @@ title states the decision, and the status says whether the record still binds.
 
 | ADR | Title | Status |
 | --- | --- | --- |
+| [0026](docs/adr/0026-a-change-runs-as-phase-beads-under-its-epic-and-the-store-is-built-in-layers.md) | A change runs as phase beads under its epic, and the store is built in layers | Accepted |
 | [0025](docs/adr/0025-the-definition-carries-the-packs-and-is-installed-in-an-account-and-a-city-holds-only-its-owner-s-choices.md) | The definition carries the packs and is installed in an account, and a city holds only its owner's choices | Proposed |
 | [0024](docs/adr/0024-weforge-s-repositories-are-arranged-by-offer-and-the-factory-is-one-repository.md) | WeForge's repositories are arranged by offer, and the factory is one repository | Proposed |
 | [0023](docs/adr/0023-a-review-is-recorded-through-the-forge-contract-and-names-itself-as-the-factory-s-own.md) | A review is recorded through the forge contract, and names itself as the factory's own | Accepted |
