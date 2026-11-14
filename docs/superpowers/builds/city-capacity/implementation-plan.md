@@ -14,7 +14,7 @@ status: approved
 trace:
   upstream:
     - path: requirements.md
-      hash: sha256:03d3049d8fff1aff3cbe17a2bf44ddf5f285fb1a1ca3cc29b6f078a1c2a69105
+      hash: sha256:97566650e4b08fb17d0b9bf24daf32f075cdf13e89015db395e9ed753cb830ef
       ids: [R1, R2]
   coverage:
     - id: R1
