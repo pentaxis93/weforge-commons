@@ -10,6 +10,9 @@ Supersedes [ADR 0004](0004-a-sub-issue-is-worked-from-its-home.md). Amends [ADR 
 
 Corrected 2026-11-01, while its change was still open: a part closes at the merge that leaves no task open beneath it, or with its last task.
 
+Amended 2026-11-12 by [ADR 0027](0027-a-city-s-capacity-is-its-subscriptions-burn-and-priority-orders-the-queue.md):
+priority orders the queue and no longer counts slots.
+
 Amended 2026-11-14 by [ADR 0026](0026-a-change-runs-as-phase-beads-under-its-epic-and-the-store-is-built-in-layers.md):
 the arc layer, the phase beads with their checkpoints, who closes what, and
 the arc's conventions.
