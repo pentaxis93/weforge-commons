@@ -64,22 +64,33 @@ affair. Git holds each change's record: its spec, plan, patches and evidence.
 each happens owns it:
 
 1. **Intent** arrives as a slug from the operator's own record, through an
-   issue, or as work a session notices and files at once.
-2. **The brainstorm**, in a session started in weforge-commons, ends at the
-   approved spec on the slug's branch in the home and at the change's epic,
-   created in the city's scope,
-   `gc bd --city ~/cities/weforge create "<title>" -t epic -l <slug> -p <N> -d "<brief>"`. A change's
-   brief is on its epic: the request, the home, the parts in each repository
+   issue, or as work a session notices and files at once. Whoever opens the
+   change, the Mayor or the brainstorm's session, makes its epic and phase
+   beads then. The epic is created in the city's scope,
+   `gc bd --city ~/cities/weforge create "<title>" -t epic -l <slug> -p <N> -d "<brief>"`.
+   Beneath it, the phase beads are tasks for brainstorm, plan and build, and
+   for deploy where the plan names one. Each carries the slug and
+   `phase:<name>` as labels, and each is blocked by the phase before it, as
+   [ADR 0026](docs/adr/0026-a-change-runs-as-phase-beads-under-its-epic-and-the-store-is-built-in-layers.md)
+   decides. The epic carries the slug too. A change's brief is on its epic:
+   the request, the home, the parts in each repository
    and their order, the completion condition, and the spec's path on its
-   branch. In a public home the spec becomes public with the change's patch;
-   until then the brief stands on its own. A change that waits on another
+   branch, filled in as the design settles them. A change that waits on another
    change is linked to it with `bd dep add <this epic> <other epic>`, and a
    change started from an issue carries the issue as the epic's external
    reference, as [Filing an issue here](#filing-an-issue-here) describes.
-3. **Planning**, in a fresh session in the home, decomposes the approved plan
-   into one part per repository and one task per plan task beneath it, each
-   at the epic's priority, as [A change's parts](#a-changes-parts) describes.
-   A part in a rig is created in the rig's scope, carrying the slug, since
+2. **The brainstorm**, in a session started in weforge-commons, ends at the
+   approved spec on the slug's branch in the home. The operator approves the
+   spec after an outside review and one round; the brainstorm's session
+   closes its phase bead with the spec's commit in the reason. In a public
+   home the spec becomes public with the change's patch; until then the brief
+   stands on its own.
+3. **Planning**, in a fresh session in the home, writes the plan and its
+   parts, one per repository, with the tasks each part needs. The command
+   `gc weforge-method derive` makes each part's task beads from the plan,
+   each at the epic's priority, as [A change's parts](#a-changes-parts)
+   describes. The resulting records have these forms. A part in a rig is
+   created in the rig's scope, carrying the slug, since
    it has no parent to take it from,
    `bd create "<title>" -t epic -l <slug> -l member:<repository> -p <N> -d "<the part's change and what completes it>"`;
    a part in a repository that is not a rig is created beneath the epic in
@@ -87,7 +98,11 @@ each happens owns it:
    `bd create "<title>" -t epic --parent <epic> -l member:<repository> -p <N> -d "<the part's change and what completes it>"`.
    A task is
    `bd create "<title>" --parent <part> --no-inherit-labels -l <slug> -p <N>`,
-   in its part's scope, and where order matters, `bd dep add <later> <earlier>`.
+   in its part's scope, with blocking edges `bd dep add <later> <earlier>`
+   forming one chain. The Mayor approves the plan when its review passes and
+   closes the plan's phase bead when the approved plan is merged and every
+   part's beads have been made from it. Nothing of the change is slung while
+   its plan bead is open.
    A plan's Tech Stack follows
    [ADR 0014](docs/adr/0014-weforge-writes-its-programs-in-rust.md): Rust for
    the programs WeForge writes, and a plan that chooses otherwise names the
@@ -108,15 +123,24 @@ each happens owns it:
    task beneath it is left open, `bd close <part> --reason "Merged as <commit>"`.
    Otherwise the part closes once its patch has merged and the last task
    beneath it is closed, by whoever closes that task, since `bd` refuses to
-   close a bead with open children.
+   close a bead with open children. The Mayor closes the build's phase bead
+   when every part carrying the slug is closed in every scope, and the
+   deploy's phase bead, where the plan names one, when the parts' deploy
+   tasks are closed.
 6. **The epic's close**: whoever closes the last part checks the epic's
-   completion condition against the recorded evidence, closes the issues the
-   epic itself answers that are still open, such as the one its brainstorm
-   started from, closes the epic with the path of that evidence in the reason,
-   and recommends the change that should take the slot next.
+   completion condition against the build's final report, committed by
+   publish by slug, closes the issues the epic itself answers that are still open,
+   such as the one its brainstorm started from, closes the epic naming that
+   committed evidence's path in the reason, and recommends the change that
+   should take the slot next.
 7. **Sync**: every session runs `bd sync` before it ends, and also before and
    after a claim and after a close, in each scope it wrote to.
 
+The approved spec is the decision. Everything from the plan to the deploy is a
+consequence of that approval, and no later step holds finished work for a
+formal approval. There is no operator gate, as
+[ADR 0015](docs/adr/0015-weforge-s-sessions-are-autonomous-and-the-mayor-is-their-executive.md)
+decides. A checkpoint is a deliverable saved and approved where it was made.
 A session that meets a decision it cannot settle from the spec takes it to the
 Mayor, and a decision that needs the operator reaches them as the Mayor's
 proposal, which passes by lazy consensus, as
@@ -224,11 +248,14 @@ change's slug, beneath the change's epic in the city's scope, or, during the
 Gas City pilot, in its rig's scope and joined to the epic by the slug when its
 repository is a rig. Its description states in full what the part changes in
 that repository and what completes it, so that someone who cannot read the
-home can work the part and judge it done. A part is an epic itself, because
-it holds that repository's tasks rather than being work to claim: planning
-puts one task bead beneath it for each task of the plan that lands there, and
-execution claims and closes the tasks. The ship closes the part at the merge
-that leaves no task open beneath it, with the merge commit in the reason; when
+home can work the part and judge it done. Planning writes the parts in the
+plan. A part is an epic itself, because it holds that repository's tasks
+rather than being work to claim. The command `gc weforge-method derive`
+makes a part's task beads from the plan, one beneath it for each task that
+lands there, as
+[ADR 0026](docs/adr/0026-a-change-runs-as-phase-beads-under-its-epic-and-the-store-is-built-in-layers.md)
+decides, and execution claims and closes them. The ship closes the part at
+the merge that leaves no task open beneath it, with the merge commit in the reason; when
 the last task is work that no patch delivers, such as a step on a machine,
 whoever closes that task closes the part.
 
