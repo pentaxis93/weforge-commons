@@ -66,8 +66,14 @@ The other work on a change happens as follows:
   [ADR 0013](docs/adr/0013-weforge-s-work-runs-on-its-beads.md), a part as a
   bead beneath the change's epic, or, during the Gas City pilot, in its rig's
   scope joined to the epic by the slug.
-- Whoever closes a change's last part closes the change's epic, as
-  [ADR 0013](docs/adr/0013-weforge-s-work-runs-on-its-beads.md) requires.
+- After the parts close, the Mayor closes the applicable phase beads when
+  their completion conditions are met, then checks the change's completion
+  condition against the build's final report, committed by publish by slug.
+  When that condition is met, the Mayor closes the epic with the committed
+  evidence's path in the reason and recommends the change that takes the slot
+  next, as
+  [ADR 0026](docs/adr/0026-a-change-runs-as-phase-beads-under-its-epic-and-the-store-is-built-in-layers.md)
+  requires.
 
 During the Gas City pilot, a session Gas City starts (`GC_SESSION_ID` is set)
 follows its slung step's scope and artifact paths, and reads the rest of these
