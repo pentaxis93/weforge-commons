@@ -81,6 +81,7 @@ title states the decision, and the status says whether the record still binds.
 
 | ADR | Title | Status |
 | --- | --- | --- |
+| [0028](docs/adr/0028-the-operator-s-conversation-with-the-factory-is-the-liaison-s-and-the-mayor-s-word-reaches-the-operator-through-it.md) | The operator's conversation with the factory is the liaison's, and the Mayor's word reaches the operator through it | Proposed |
 | [0027](docs/adr/0027-a-city-s-capacity-is-its-subscriptions-burn-and-priority-orders-the-queue.md) | A city's capacity is its subscriptions' burn, and priority orders the queue | Accepted |
 | [0026](docs/adr/0026-a-change-runs-as-phase-beads-under-its-epic-and-the-store-is-built-in-layers.md) | A change runs as phase beads under its epic, and the store is built in layers | Accepted |
 | [0025](docs/adr/0025-the-definition-carries-the-packs-and-is-installed-in-an-account-and-a-city-holds-only-its-owner-s-choices.md) | The definition carries the packs and is installed in an account, and a city holds only its owner's choices | Proposed |
