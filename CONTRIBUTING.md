@@ -82,7 +82,7 @@ each happens owns it:
    reference, as [Filing an issue here](#filing-an-issue-here) describes.
 2. **The brainstorm**, in a session started in weforge-commons, starts from
    the handover brief. The brief is written by the session that had the
-   conversation, the liaison, or the Mayor for a change that begins in the
+   conversation: the liaison, or the Mayor for a change that begins in the
    Mayor's own session. The liaison's mail to the Mayor carries the brief the
    epic will hold, in public terms, and the Mayor opens the change from that
    mail alone, making the epic and phase beads and starting the brainstorm's
