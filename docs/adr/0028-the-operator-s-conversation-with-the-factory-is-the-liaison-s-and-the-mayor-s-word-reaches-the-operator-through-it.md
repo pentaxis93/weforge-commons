@@ -62,8 +62,10 @@ is sent, as ADR 0018 requires of every crossing.
 
 A change's handover is written by the session that had the conversation: the
 liaison, or the Mayor for a change that begins in the Mayor's own session.
-The Mayor opens every change, making its epic and phase beads and starting
-its brainstorm, as
+The liaison's mail to the Mayor carries the brief the change's epic will
+hold, so the Mayor opens a change from that mail alone. The Mayor opens
+every change, making its epic and phase beads and starting its brainstorm,
+as
 [ADR 0026](0026-a-change-runs-as-phase-beads-under-its-epic-and-the-store-is-built-in-layers.md)
 decides.
 
