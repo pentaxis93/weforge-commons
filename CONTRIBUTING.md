@@ -63,8 +63,9 @@ affair. Git holds each change's record: its spec, plan, patches and evidence.
 **The loop.** A change passes through seven moments, and the stage in which
 each happens owns it:
 
-1. **Intent** arrives as a slug from the operator's own record, through an
-   issue, or as work a session notices and files at once. The Mayor makes its
+1. **Intent** arrives as a slug from the operator's conversation with the
+   city's liaison, from the operator's own record, through an issue, or as
+   work a session notices and files at once. The Mayor makes its
    epic and phase beads when the change's handover brief is written, as the
    next moment says. The epic is created in the city's scope,
    `gc bd --city ~/cities/weforge create "<title>" -t epic -l <slug> -p <N> -d "<brief>"`.
@@ -80,9 +81,13 @@ each happens owns it:
    change started from an issue carries the issue as the epic's external
    reference, as [Filing an issue here](#filing-an-issue-here) describes.
 2. **The brainstorm**, in a session started in weforge-commons, starts from
-   the handover brief, which the Mayor writes when it makes the change's epic
-   and phase beads, so a change that waits for its brainstorm is already a
-   record. It ends at the approved spec on the slug's branch in the home and
+   the handover brief. The brief is written by the session that had the
+   conversation, the liaison, or the Mayor for a change that begins in the
+   Mayor's own session. The liaison's mail to the Mayor carries the brief the
+   epic will hold, in public terms, and the Mayor opens the change from that
+   mail alone, making the epic and phase beads and starting the brainstorm's
+   session, so a change that waits for its brainstorm is already a record. It
+   ends at the approved spec on the slug's branch in the home and
    the brief rewritten on the epic to match it. The operator approves the
    spec after an outside review and one round; the brainstorm's session
    closes its phase bead with the spec's commit in the reason. In a public
@@ -146,12 +151,15 @@ formal approval. There is no operator gate, as
 [ADR 0015](docs/adr/0015-weforge-s-sessions-are-autonomous-and-the-mayor-is-their-executive.md)
 decides. A checkpoint is a deliverable saved and approved where it was made.
 A session that meets a decision it cannot settle from the spec takes it to the
-Mayor, and a decision that needs the operator reaches them as the Mayor's
-proposal, which passes by lazy consensus, as
+Mayor, and a decision that needs the operator reaches them through the
+liaison where one runs, and still as the Mayor's proposal, which passes by
+lazy consensus, as
 [ADR 0016](docs/adr/0016-a-decision-that-needs-the-operator-is-a-proposal-that-passes-by-lazy-consensus.md)
-decides. The operator is the active pole, whoever holds the key, a human or an
-agent, and the proposal, like all that crosses to them, is a record in the
-store before it is carried in the form they take in, as
+decides and
+[ADR 0028](docs/adr/0028-the-operator-s-conversation-with-the-factory-is-the-liaison-s-and-the-mayor-s-word-reaches-the-operator-through-it.md)
+records for the liaison. The operator is the active pole, whoever holds the
+key, a human or an agent, and the proposal, like all that crosses to them, is
+a record in the store before it is carried in the form they take in, as
 [ADR 0018](docs/adr/0018-the-adopter-is-the-active-pole-and-what-crosses-to-it-is-a-record-first.md)
 decides.
 
