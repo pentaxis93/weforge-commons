@@ -143,6 +143,25 @@ fn test_a_part_closes_with_its_last_task_after_its_patch_merges() {
     assert_in("whoever closes that task", &text);
 }
 
+/// The step that confirms a merge removes what the work left, as ADR 0032 decides.
+#[test]
+fn test_the_ship_removes_what_the_work_left() {
+    let text = section();
+    assert_in("`weforge-close`", &text);
+    assert_in(
+        "](docs/adr/0032-nothing-is-left-behind-when-work-merges.md)",
+        &text,
+    );
+}
+
+/// A part left open at its merge for a task no patch delivers closes with that task.
+#[test]
+fn test_a_part_left_open_for_a_deploy_closes_with_the_merge_in_the_reason() {
+    let text = section();
+    assert_in("such as a deploy", &text);
+    assert_in("with the merge in the reason", &text);
+}
+
 /// A migrated epic carries retired issues that are closed already.
 #[test]
 fn test_the_epic_s_close_resolves_only_the_open_issues_the_epic_answers() {

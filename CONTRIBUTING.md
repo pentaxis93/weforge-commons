@@ -134,7 +134,14 @@ each happens owns it:
    close a bead with open children. The Mayor closes the build's phase bead
    when every part carrying the slug is closed in every scope, and the
    deploy's phase bead, where the plan names one, when the parts' deploy
-   tasks are closed.
+   tasks are closed. The step that confirms a merge removes what the work
+   left, its worktrees, branches and working files, by the pack's
+   `weforge-close`, which publish runs for a dispatched part and whoever
+   merges runs for a hand, as
+   [ADR 0032](docs/adr/0032-nothing-is-left-behind-when-work-merges.md)
+   decides. A part left open at its merge for a task no patch delivers, such
+   as a deploy, records the merge, and whoever closes that last task closes
+   the part, with the merge in the reason.
 6. **The epic's close**: after the parts and the applicable phase beads are
    closed, the Mayor checks the epic's completion condition against the
    build's final report, committed by publish by slug. When that condition
