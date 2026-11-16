@@ -17,6 +17,12 @@ the contract has eight verbs, `review` and `reviews` joining the six, and a
 review's record names itself as the factory's own, not a second person's
 approval.
 
+Amended 2026-11-16 by
+[ADR 0032](0032-nothing-is-left-behind-when-work-merges.md):
+the contract has ten verbs, `delete-ref` and `branches` joining the eight;
+`delete-ref` removes one ref under a lease, and `branches` lists the branches
+a caller could remove.
+
 ## Context
 
 Every WeForge repository is a Radicle repository, and the factory delivers its

@@ -17,6 +17,9 @@ Amended 2026-11-14 by [ADR 0026](0026-a-change-runs-as-phase-beads-under-its-epi
 the arc layer, the phase beads with their checkpoints, who closes what, and
 the arc's conventions.
 
+Amended 2026-11-16 by [ADR 0032](0032-nothing-is-left-behind-when-work-merges.md):
+the ship ends with the close, which removes what the work left.
+
 ## Context
 
 [ADR 0012](0012-weforge-s-work-is-planned-in-its-beads.md) built WeForge's
@@ -114,7 +117,9 @@ every container out while keeping their tasks. The ship resolves the issues a
 part's beads answer when its patch merges, and closes the part at the merge
 that leaves no task open beneath it, since Beads refuses to close a bead with
 open children; when the last task is work no patch delivers, whoever closes
-that task closes the part.
+that task closes the part. The ship ends with the close: the step that
+confirms the merge removes what the work left, as [ADR 0032](0032-nothing-is-left-behind-when-work-merges.md)
+decides.
 Whoever closes the last part closes the change's epic, after checking its
 completion condition against the recorded evidence, and recommends the next
 change for the slot by the dependencies between epics. The route from one

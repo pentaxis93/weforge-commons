@@ -81,6 +81,7 @@ title states the decision, and the status says whether the record still binds.
 
 | ADR | Title | Status |
 | --- | --- | --- |
+| [0032](docs/adr/0032-nothing-is-left-behind-when-work-merges.md) | Nothing is left behind when work merges | Proposed |
 | [0031](docs/adr/0031-a-released-factory-s-defaults-are-cautious-and-its-owner-sets-its-autonomy-in-the-city-s-settings-file.md) | A released factory's defaults are cautious, and its owner sets its autonomy in the city's settings file | Proposed |
 | [0030](docs/adr/0030-a-feature-has-three-phases-and-ends-at-the-merge-and-a-deploy-is-its-own-work.md) | A feature has three phases and ends at the merge, and a deploy is its own work | Proposed |
 | [0029](docs/adr/0029-the-unit-of-work-is-a-feature.md) | The unit of work is a feature | Proposed |
