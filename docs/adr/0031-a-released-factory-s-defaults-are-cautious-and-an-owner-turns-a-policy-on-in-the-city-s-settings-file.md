@@ -26,16 +26,24 @@ carries both to an adopter's city and makes the deadline a setting in
 `city.toml`. The definition of 2026-11-13 added an order by which a factory
 would upgrade itself wherever a file named a branch.
 
-Gas City, which the factory is built on, stops earlier. Its build ends at
-`publish`, which pushes a branch and opens a pull request, each only when a
-launch authorises it. Nothing in Gas City merges.
+The build the factory's is made from stops earlier. Gas City's `gascity`
+pack ends its build at `publish`, which pushes a branch and opens a pull
+request, each only when a launch authorises it, and merges nothing. Gas
+City's `gastown` pack makes the merge a setting of the work: its refinery
+merges a branch or publishes a pull request by a merge strategy, and work in
+the pull request's mode stays blocked until the merge is seen. Neither
+merges unasked.
+
+The WeForge pack can also publish a city's stores to its forge, where a
+variable or an argument names the scope.
 
 The operator, on 2026-11-16: "we should really make it clear ... what is
 part of Gas City, what is part of WeForge, the product, and what is part of
 my personal setup ... otherwise it will never be a clean release. It'll be a
 release that has my personal preferences in it, including things like
-automatic deployment that could really hurt naive users." Of the merge, the
-operator chose to "match that decision that Gas City has already taken". Of
+automatic deployment that could really hurt naive users." The operator
+chose that a released factory stops at its reviewed proposal, as the build
+it is made from does and as people expect of an agent that writes code. Of
 the deadline: "The 72-hour approval by silence rule is my personal rule."
 
 Where an owner turns such a behaviour on was weighed three ways:
@@ -64,11 +72,13 @@ city's settings file, `weforge.toml`.
 | --- | --- | --- |
 | The merge | A build stops at its reviewed proposal, and its owner merges | The factory merges its own proposal after its checks and review |
 | A proposal's deadline | A proposal waits for its owner's answer | A proposal passes at silence when the deadline its owner set has run |
+| The publishing of the stores | The city's stores are published to no forge | The stores of the scopes its owner names are published to their forge |
 
 Three rules hold for every policy:
 
-- The program that performs the act enforces the default. An instruction to
-  the Mayor describes a policy and is never what holds it.
+- The program that performs the act holds the default, and every path of
+  the product to the act goes through that program. An instruction to the
+  Mayor describes a policy and is never what holds it.
 - Only the settings file turns a policy on. No environment variable, order's
   override or argument does.
 - An upgrade never makes a factory bolder. A policy that a later release
@@ -80,8 +90,17 @@ at no other time, as
 [ADR 0025](0025-the-definition-carries-the-packs-and-is-installed-in-an-account-and-a-city-holds-only-its-owner-s-choices.md)
 decides.
 
-WeForge's own city turns both policies on, with a deadline of 72 hours, and
-follows the head of the factory's `main` by a timer in the operator's own
+The factory works with its owner's keys, so a policy holds the product's
+own paths and is no wall against a session that runs the forge's tools
+itself. What makes a branch unwritable is the forge, and the product's
+documents say so.
+
+What a released factory does write unasked is its own work in its owner's
+own repository: the branch it built, the proposal for it, and its notes on
+the issues that work answers.
+
+WeForge's own city turns all three policies on, with a deadline of 72 hours,
+and follows the head of the factory's `main` by a timer in the operator's own
 account. Those are the operator's choices, and they are written where the
 operator keeps choices: the city's files and the operator's own machine's
 configuration.
@@ -104,8 +123,9 @@ A later feature that would have the factory act outside its workspace is
 tested against the rule, and what does not pass arrives as a policy, off.
 
 Until the feature `owner-merge` lands, a build that stops at its proposal is
-resumed by hand after its owner has merged. That feature is a gate of the
-factory's first release.
+resumed by hand after its owner has merged it as tested, and finished by
+hand after a rebase or a squash. That feature is a gate of the factory's
+first release.
 
 Three rules that began as the operator's stay the product's defaults,
 because each is already the cautious behaviour: the factory prepares a

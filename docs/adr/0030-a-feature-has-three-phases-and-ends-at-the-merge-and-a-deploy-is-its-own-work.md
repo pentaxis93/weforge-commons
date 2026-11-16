@@ -18,10 +18,11 @@ parts' deploy tasks are closed. The WeForge pack carried that phase to every
 city: its Mayor was told of four phases, and its capacity card had a row for
 the fourth.
 
-Gas City, which the factory is built on, has no deployment. Its build ends
-at `publish`, a pushed branch and an opened pull request. The deploy phase
-is WeForge's addition, and what it describes is true of one city: a merge
-that must then be made to run on Babbie, by a restart from a workstation.
+The build of Gas City's `gascity` pack, which the factory's build is made
+from, has no deployment. It ends at `publish`, a pushed branch and an opened
+pull request. The deploy phase is WeForge's addition, and what it describes
+is true of one city: a merge that must then be made to run on Babbie, by a
+restart from a workstation.
 
 The operator asked on 2026-11-16 that what is theirs alone be kept out of
 the release, and named automatic deployment as what "could really hurt

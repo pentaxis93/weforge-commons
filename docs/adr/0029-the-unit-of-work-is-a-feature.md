@@ -70,8 +70,12 @@ Each of the four records named under Status gains a line that points here,
 so that a reader who meets the old word in a title finds what it means.
 
 A feature's record in the store stays an epic, with its slug as a label.
-The store's own bead type `feature` is not used for it, since a feature has
-parts and tasks beneath it and that type is one bead's.
+The store has a bead type of its own named `feature`, and every standard
+word for a unit of work is one of its types. That type is not used for a
+feature's record: the store treats an epic as what holds other beads, and a
+bead typed `feature` as a piece of work that its ready list hands out. The
+WeForge pack creates no bead of that type, and a doctor check warns when a
+scope holds one.
 
 The cost taken is that a removal, a decision record or a rename is called a
 feature too. That is the industry's own habit with the word, and the reason
