@@ -17,10 +17,10 @@ gives the definition two forms from its first design, an account and a
 machine. Neither says what the pinned set contains, how a city relates to
 it, or which form WeForge's own machine takes.
 
-The operator decided each on 2026-11-13, in the brainstorm of the change
-`factory-definition`. The spec is this repository's
-`docs/superpowers/specs/2026-11-13-factory-definition-design.md`. It is
-recorded here because it binds the factory's repository, the city, the
+The operator decided each on 2026-11-13 and 2026-11-16, in the two
+brainstorms of the feature `factory-definition`. The spec is this
+repository's `docs/superpowers/specs/2026-11-13-factory-definition-design.md`.
+It is recorded here because it binds the factory's repository, the city, the
 repository that declares WeForge's hosts and every city an adopter makes.
 
 Until now a merge to the WeForge pack reached Babbie by two roads. Its
@@ -49,6 +49,13 @@ For each decision the other course was weighed and declined:
 - *Everyone follows releases,* or *everyone follows the head.* The first
   makes a release of every merge or has WeForge's city wait for its own
   fixes; the second gives adopters every experiment the day it is made.
+- *An order of the WeForge pack upgrades the factory wherever a file names a
+  branch to follow,* or *the factory looks for a release and tells its
+  owner.* The first puts automatic upgrade in every adopter's factory, one
+  line away from following an unreleased branch; the second has every
+  adopter's machine call out on a schedule.
+- *Babbie follows the head at the seed's HTTPS address.* That address proves
+  which server answered and not who signed the commit.
 - *A fresh city needs Claude,* or *needs both subscriptions.* The operator
   chose either alone.
 
@@ -78,11 +85,18 @@ checked first in a scratch copy of each and made only when no build is in
 flight in any. It changes no file in a city, and the previous generation
 stays in the profile, so that it is undone by switching back.
 
+A released factory upgrades at its owner's command and at no other time.
+The definition ships the command, and no order, timer or check that runs it
+or looks for a newer version. An upgrade to a release verifies the
+signature of the release's tag before it switches.
+
 WeForge's own machine takes the definition in the account's form. Babbie
-follows the head of the factory's `main`, by an order of the WeForge pack.
-An adopter follows releases. A release is a tag on a revision that Babbie
-has run; the newest release is the supported one, and any older one
-upgrades to it.
+follows the head of the factory's `main` by a timer in the operator's own
+account, which is the operator's and no part of the definition. The timer
+reads `main` from Babbie's own Radicle node, where the delegates' signatures
+are checked. An adopter takes a release when they choose. A release is a tag
+on a revision that Babbie has run; the newest release is the supported one,
+and any older one upgrades to it.
 
 ## Consequences
 
@@ -95,9 +109,10 @@ Neither record's decision changes.
 A merge to the factory's `main` reaches Babbie with no restart of Babbie.
 Babbie restarts for changes to the machine, and no longer for the factory.
 
-The city's `packs.lock` goes, and with it the order's rewriting of the
-city's pin and its commit to the city's `main`. The order's check in a
-scratch copy, its route audit and its waiting task remain.
+The city's `packs.lock` goes, and with it the order that kept the city's
+pin level, its rewriting of the pin and its commit to the city's `main`.
+Its check in a scratch copy, its route audit and its waiting task remain, in
+the command that upgrades the factory.
 
 A pack's text can no longer reach a city without an install. A change to
 one sentence of a prompt is a new revision of the whole factory.
@@ -108,17 +123,22 @@ flight, and a city that is never idle is given one by its Mayor holding
 the next sling.
 
 The pack's optional integrations are configured in a file of the city's
-own, since the city's `[orders]` table belongs to the definition.
+own, since the city's `[orders]` table belongs to the definition. The same
+file holds the policies a city's owner turns on
+([ADR 0031](0031-a-released-factory-s-defaults-are-cautious-and-an-owner-turns-a-policy-on-in-the-city-s-settings-file.md)).
 
 The pack's README and its delivery document say how the factory reaches a
 machine, and the city's README says how a city is made. Each changes with
-the change that builds the definition.
+the feature that builds the definition.
 
 The path from one release to the next is one WeForge never walks itself, so
 it is tested by machine when a release is cut.
 
 The claim that a fresh city runs on Codex alone is made in public only once
-a change has been delivered that way.
+a feature has been delivered that way.
+
+The signature check of a release needs the release's key, so it is built
+with the first release, and no release is cut without it.
 
 The cost taken is a reliance on Gas City's import by path, which its own
 guides use for local development, for every city; it is proven in a scratch

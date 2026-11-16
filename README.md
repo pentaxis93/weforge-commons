@@ -81,6 +81,9 @@ title states the decision, and the status says whether the record still binds.
 
 | ADR | Title | Status |
 | --- | --- | --- |
+| [0031](docs/adr/0031-a-released-factory-s-defaults-are-cautious-and-an-owner-turns-a-policy-on-in-the-city-s-settings-file.md) | A released factory's defaults are cautious, and an owner turns a policy on in the city's settings file | Proposed |
+| [0030](docs/adr/0030-a-feature-has-three-phases-and-ends-at-the-merge-and-a-deploy-is-its-own-work.md) | A feature has three phases and ends at the merge, and a deploy is its own work | Proposed |
+| [0029](docs/adr/0029-the-unit-of-work-is-a-feature.md) | The unit of work is a feature | Proposed |
 | [0028](docs/adr/0028-the-operator-s-conversation-with-the-factory-is-the-liaison-s-and-the-mayor-s-proposals-reach-the-operator-through-it.md) | The operator's conversation with the factory is the liaison's, and the Mayor's proposals reach the operator through it | Accepted |
 | [0027](docs/adr/0027-a-city-s-capacity-is-its-subscriptions-burn-and-priority-orders-the-queue.md) | A city's capacity is its subscriptions' burn, and priority orders the queue | Accepted |
 | [0026](docs/adr/0026-a-change-runs-as-phase-beads-under-its-epic-and-the-store-is-built-in-layers.md) | A change runs as phase beads under its epic, and the store is built in layers | Accepted |

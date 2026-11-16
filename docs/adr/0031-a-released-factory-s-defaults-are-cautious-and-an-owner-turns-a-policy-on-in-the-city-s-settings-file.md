@@ -1,0 +1,114 @@
+# 31. A released factory's defaults are cautious, and an owner turns a policy on in the city's settings file
+
+Date: 2026-11-16
+
+## Status
+
+Proposed
+
+Amends
+[ADR 0015](0015-weforge-s-sessions-are-autonomous-and-the-mayor-is-their-executive.md),
+[ADR 0016](0016-a-decision-that-needs-the-operator-is-a-proposal-that-passes-by-lazy-consensus.md)
+and
+[ADR 0018](0018-the-adopter-is-the-active-pole-and-what-crosses-to-it-is-a-record-first.md):
+what each states for every city is a policy that a city's owner turns on.
+
+## Context
+
+WeForge's factory was built in one city, for one operator, and it does what
+that operator chose.
+[ADR 0015](0015-weforge-s-sessions-are-autonomous-and-the-mayor-is-their-executive.md)
+has no step hold finished work, and the WeForge pack merges what it builds.
+[ADR 0016](0016-a-decision-that-needs-the-operator-is-a-proposal-that-passes-by-lazy-consensus.md)
+has silence at a proposal's deadline be consent.
+[ADR 0018](0018-the-adopter-is-the-active-pole-and-what-crosses-to-it-is-a-record-first.md)
+carries both to an adopter's city and makes the deadline a setting in
+`city.toml`. The definition of 2026-11-13 added an order by which a factory
+would upgrade itself wherever a file named a branch.
+
+Gas City, which the factory is built on, stops earlier. Its build ends at
+`publish`, which pushes a branch and opens a pull request, each only when a
+launch authorises it. Nothing in Gas City merges.
+
+The operator, on 2026-11-16: "we should really make it clear ... what is
+part of Gas City, what is part of WeForge, the product, and what is part of
+my personal setup ... otherwise it will never be a clean release. It'll be a
+release that has my personal preferences in it, including things like
+automatic deployment that could really hurt naive users." Of the merge, the
+operator chose to "match that decision that Gas City has already taken". Of
+the deadline: "The 72-hour approval by silence rule is my personal rule."
+
+Where an owner turns such a behaviour on was weighed three ways:
+
+- *In the city's settings file, read by the program that performs the act.*
+  Chosen.
+- *In the owner's own pack, as a named template over a default.* It is Gas
+  City's own idiom, and a template reaches a prompt and nothing else. It
+  would instruct the Mayor and enforce nothing, and the program that passes
+  a proposal could not read it.
+- *In the owner's own pack, as a formula of their own.* Which pack's formula
+  wins rests on a layering order that Gas City does not document, and the
+  owner's copy would drift from the product's at every upgrade.
+
+## Decision
+
+By default a released factory changes nothing outside its own workspace
+without its owner's act: not a main branch, not a machine, not itself, not
+another project's repository. It takes no decision from its owner's silence.
+
+A behaviour that goes further is a **policy**. The product ships it off, and
+a city's owner turns it on with one line in the `[policy]` table of the
+city's settings file, `weforge.toml`.
+
+| Policy | Off, the default | On |
+| --- | --- | --- |
+| The merge | A build stops at its reviewed proposal, and its owner merges | The factory merges its own proposal after its checks and review |
+| A proposal's deadline | A proposal waits for its owner's answer | A proposal passes at silence when the deadline its owner set has run |
+
+Three rules hold for every policy:
+
+- The program that performs the act enforces the default. An instruction to
+  the Mayor describes a policy and is never what holds it.
+- Only the settings file turns a policy on. No environment variable, order's
+  override or argument does.
+- An upgrade never makes a factory bolder. A policy that a later release
+  adds arrives off, and a line's name, once released, keeps its meaning.
+
+Upgrading itself is no policy, and the product ships no schedule that
+changes the factory: a released factory upgrades at its owner's command and
+at no other time, as
+[ADR 0025](0025-the-definition-carries-the-packs-and-is-installed-in-an-account-and-a-city-holds-only-its-owner-s-choices.md)
+decides.
+
+WeForge's own city turns both policies on, with a deadline of 72 hours, and
+follows the head of the factory's `main` by a timer in the operator's own
+account. Those are the operator's choices, and they are written where the
+operator keeps choices: the city's files and the operator's own machine's
+configuration.
+
+## Consequences
+
+In WeForge's city nothing changes in how the work runs: ADRs 0015 and 0016
+describe it as before. What changes is that they describe one city's
+policies and no longer every city's defaults, and each gains a line that
+says so. ADR 0018's handful of settings is in `weforge.toml`, where
+[ADR 0025](0025-the-definition-carries-the-packs-and-is-installed-in-an-account-and-a-city-holds-only-its-owner-s-choices.md)
+puts a city's settings, and the deadline among them has no default.
+
+An adopter's main branch never changes without them, and an adopter away
+for a week returns to proposals that are still open. The cost is theirs to
+remove: a feature of several parts pauses at each part's merge, and the
+feature a proposal blocks stalls until it is answered.
+
+A later feature that would have the factory act outside its workspace is
+tested against the rule, and what does not pass arrives as a policy, off.
+
+Until the feature `owner-merge` lands, a build that stops at its proposal is
+resumed by hand after its owner has merged. That feature is a gate of the
+factory's first release.
+
+Three rules that began as the operator's stay the product's defaults,
+because each is already the cautious behaviour: the factory prepares a
+contribution to another project and never files it; a build's roles never
+run on a premium model; and usage metrics and every optional integration
+are off until an owner turns them on.

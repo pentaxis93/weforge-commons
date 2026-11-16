@@ -13,7 +13,7 @@ installs; Cloud, a factory WeForge runs for someone; and the Hub, a shared
 home for projects. Its repositories were made before that, one decision at a
 time, and no longer follow it.
 
-The operator asked on 2026-11-13, in the brainstorm of the change
+The operator asked on 2026-11-13, in the brainstorm of the feature
 `factory-definition`, that the whole set be surveyed and its structure
 redesigned: "we have attic repositories, we have the functionality split in
 several different ways, and I have the feeling that there's a way to
@@ -89,22 +89,22 @@ deleted.
 
 ## Consequences
 
-The change `factory-definition` carries out the factory's part: the
+The feature `factory-definition` carries out the factory's part: the
 definition and the template are built in the factory's repository,
 pentaxis93-nix-config loses the modules that built Babbie's factory, and
 weforge-infra stops pinning the factory through it.
 
-The names change in one later change, the one that moves the `weforge`
+The names change in one later feature, the one that moves the `weforge`
 command. Until then the README's tables keep today's names.
 
-The README's members, retired and deleted lists change with the changes
+The README's members, retired and deleted lists change with the features
 that carry each move out: the city and gazette-craft join the members,
 weforge-attic and weforge-original-database-archive join the retired list,
 and the three proofs join the deleted list when they are deleted.
 
 A repository's Radicle ID does not change with its name, so a pin, a clone
 address or a record that names an ID stays true. A document that names a
-repository by its old name is brought level in the change that renames it.
+repository by its old name is brought level in the feature that renames it.
 
 Whether the Hub's services ever join the factory's repository is not
 decided here.
