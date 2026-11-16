@@ -3,11 +3,12 @@
 Date: 2026-11-13, amended 2026-11-16. Status: amended in a second brainstorm
 with the operator on 2026-11-16, before its build, through an outside review
 and one round of changes, and awaiting the operator's approval. Home:
-weforge-method, which this feature makes the factory's repository. Slug: `factory-definition`. The first work
-beneath the capability `one-command-install`, on the route to the factory
-release. This spec is kept in weforge-commons, on the branch
-`factory-definition`, beside the records it proposes; the planning session
-carries it into the home, where it replaces the copy of 2026-11-13.
+weforge-method, which this feature makes the factory's repository. Slug:
+`factory-definition`. The first work beneath the capability
+`one-command-install`, on the route to the factory release. This spec is kept
+in weforge-commons, on the branch `factory-definition`, beside the records it
+proposes; the planning session carries it into the home, where it replaces
+the copy of 2026-11-13.
 
 ## Intent
 
@@ -410,12 +411,12 @@ The operator chose each of the following on 2026-11-16.
 
 **Whether a released factory knows what a deploy is.** *It does not, and the
 product's build stops where the build it is made from stops:* chosen. No
-adopter's factory ever takes a deploy on itself. *An empty, optional deploy phase, as the pack has it:*
-nothing would change for WeForge's city, and the release would name deploys
-while carrying no rule for them, so an adopter's plan could write deploy
-tasks that run with no caution. *The phase with a cautious deploy policy:*
-deployment would become something the release designs, tests, documents and
-supports.
+adopter's factory ever takes a deploy on itself. *An empty, optional deploy
+phase, as the pack has it:* nothing would change for WeForge's city, and the
+release would name deploys while carrying no rule for them, so an adopter's
+plan could write deploy tasks that run with no caution. *The phase with a
+cautious deploy policy:* deployment would become something the release
+designs, tests, documents and supports.
 
 **What a deploy is on Babbie.** *Its own piece of work, apart from any
 feature:* chosen. The product is only cut. One restart of Babbie already
@@ -477,10 +478,10 @@ what runs in the operator's account.
 **Who merges.** *The factory stops at its reviewed proposal and its owner
 merges:* chosen. The pack the factory is built on stops at the creation of
 the pull request, Gas City elsewhere makes the merge a setting of the work,
-and a proposal that waits for a person is what people expect of an agent
-that writes code. An adopter's main branch never changes without them. It
-costs that a feature of several parts pauses at each until its owner acts.
-*The factory merges its own work after its checks and review,* as the pack does: a
+and a proposal that waits for a person is what people expect of an agent that
+writes code. An adopter's main branch never changes without them. It costs
+that a feature of several parts pauses at each until its owner acts. *The
+factory merges its own work after its checks and review,* as the pack does: a
 factory that delivers with nobody watching, and that changes an adopter's
 main branch from its first run.
 
@@ -749,19 +750,18 @@ under a city, and its switch and rollback are Nix's own, atomic acts. A
 link in a city or a state directory is no such root. The plan checks that
 both of Babbie's collections leave the current and the previous generation.
 
-The manifest holds, as far as the brainstorm read them: the profile; how
-the person's own shell finds the factory's commands; the link to the
-supervisor's unit; whether the account
-lingers, which a machine wants and a trial may not; Gas City's home; the
-directory in which the bridge keeps its hubs, which the bridge already makes
-for itself; the directory in which the pack's programs keep their state (The
-upgrade and a release); the liaison's notebook, where the feature
-`liaison-notebook` places it; and any setting `bd` or git needs that cannot
-be given through the wrapper. The spike found one: `gc init` needs a global
-Dolt identity, which Dolt keeps in `~/.dolt` beside its own caches, as `bd` keeps its own under
-`~/.cache/beads`; the identity is the person's, like git's. What a harness
-writes for itself, under `~/.claude` and `~/.codex`, is the harness's and is
-listed as such, not removed.
+The manifest holds, as far as the brainstorm read them: the profile; how the
+person's own shell finds the factory's commands; the link to the supervisor's
+unit; whether the account lingers, which a machine wants and a trial may not;
+Gas City's home; the directory in which the bridge keeps its hubs, which the
+bridge already makes for itself; the directory in which the pack's programs
+keep their state (The upgrade and a release); the liaison's notebook, where
+the feature `liaison-notebook` places it; and any setting `bd` or git needs
+that cannot be given through the wrapper. The spike found one: `gc init`
+needs a global Dolt identity, which Dolt keeps in `~/.dolt` beside its own
+caches, as `bd` keeps its own under `~/.cache/beads`; the identity is the
+person's, like git's. What a harness writes for itself, under `~/.claude` and
+`~/.codex`, is the harness's and is listed as such, not removed.
 
 The definition writes nothing into a person's own harness configuration.
 
@@ -873,16 +873,17 @@ place there.
 
 The city upgrade's test that there is one path to the forge is the model: a
 test in the pack reads the template, the defaults, the pack's text and the
-strings its programs print. It fails on an absolute path under a home; on a host or tailnet name; on
-`/run/secrets` and on a machine's own layout, such as the directories Babbie
-keeps under `/var/mnt`; on a provider's or a model's name outside the
-capacity table and the two provider copies; on a Radicle ID and on the name
-of another WeForge repository; on a person's own address; and on the retired
-word used as the term. The ordinary word "change" stays in the text, so the
-last is a closed list of the phrases in which the word was the term, which
-the test names, and the three public names of `personal-pack` that held it
-are among them. What a line names for a reason the test states, such as the
-provenance record of the pack's skills, is allowed by name.
+strings its programs print. It fails on an absolute path under a home; on a
+host or tailnet name; on `/run/secrets` and on a machine's own layout, such
+as the directories Babbie keeps under `/var/mnt`; on a provider's or a
+model's name outside the capacity table and the two provider copies; on a
+Radicle ID and on the name of another WeForge repository; on a person's own
+address; and on the retired word used as the term. The ordinary word "change"
+stays in the text, so the last is a closed list of the phrases in which the
+word was the term, which the test names, and the three public names of
+`personal-pack` that held it are among them. What a line names for a reason
+the test states, such as the provenance record of the pack's skills, is
+allowed by name.
 
 **WeForge's own city** becomes the template plus WeForge's choices: its four
 rigs, the Codex rows of its capacity table, Remote Control for the Mayor,
@@ -904,15 +905,16 @@ the revision or the release to move to. No file names a target, no order
 runs the command, and nothing in the product looks for a newer version. The
 light install wraps the command for an adopter.
 
-**The switch is the account's, not a city's.** The profile and the
-supervisor are one for the account, and a city's `factory` link names the
-profile, so one switch moves every city of the factory's in the account: each
-city registered with the account's Gas City whose `factory` link names the
+**The switch is the account's, not a city's.** The profile and the supervisor
+are one for the account, and a city's `factory` link names the profile, so
+one switch moves every city of the factory's in the account: each city
+registered with the account's Gas City whose `factory` link names the
 profile. A city registered there with no such link is not the factory's and
 is neither checked nor counted. No link is rewritten. The program therefore
 takes one lock for the account, checks each of those cities, and switches
-once, from whichever city it was run. Babbie has one city today; the rule is stated so that a
-second city is never switched under by a command run in the first.
+once, from whichever city it was run. Babbie has one city today; the rule is
+stated so that a second city is never switched under by a command run in the
+first.
 
 **One program does it, for Babbie and for an adopter.** It is clean close's
 `weforge-pin`, re-aimed at the installed revision of the factory and named
@@ -1247,49 +1249,50 @@ proven on Babbie, in the scratch cities of Babbie's move.
 Each step leaves the city working, and every step before the last is undone
 in minutes.
 
-1. **Build.** The definition is built in the factory's repository. Nothing
-   on Babbie changes.
-2. **Install beside.** The factory is installed in the operator's account,
-   as its own profile, beside the system's tools. It is on no `PATH`, so
-   nothing uses it yet. The steps that install it
-   are written in the factory's README, by hand until the light install
-   automates them, and they are that feature's starting point.
+1. **Build.** The definition is built in the factory's repository. Nothing on
+   Babbie changes.
+2. **Install beside.** The factory is installed in the operator's account, as
+   its own profile, beside the system's tools. It is on no `PATH`, so nothing
+   uses it yet. The steps that install it are written in the factory's
+   README, by hand until the light install automates them, and they are that
+   feature's starting point.
 3. **Prove in scratch.** A scratch city on Claude alone and one on Codex
    alone are made from the template with the installed factory. One
    supervisor serves an account's Gas City home and holds one API port, and
-   until the cutover that is the live city's, under the old unit. The
-   scratch cities therefore run under a Gas City home of their own, with a
-   supervisor and a port of their own, started from the installed factory
-   in the foreground, with a runtime directory, a tmux directory and a
-   `TMPDIR` of their own, so that they neither join the live supervisor,
-   which would run them on the old tools, nor contend with it. Each one's
-   Mayor starts and answers, the doctor passes, and the city and its home
-   are removed. The account then holds what the manifest lists.
-4. **Rewrite the city's files.** WeForge's city becomes the template plus
-   its choices, on a branch. Its three policy lines are in the city's
-   `weforge.toml` before any program that reads them runs on Babbie,
-   whether that program arrives at the cutover or by a delivery before it. In a scratch copy, Gas City's resolved
-   configuration before and after must be equal but for the differences the
-   plan names in advance: the packs' sources, the settings that moved to the
-   settings file, the Mayor's agent, which arrives from the definition with
-   a working directory of its own, and the channel's declaration.
+   until the cutover that is the live city's, under the old unit. The scratch
+   cities therefore run under a Gas City home of their own, with a supervisor
+   and a port of their own, started from the installed factory in the
+   foreground, with a runtime directory, a tmux directory and a `TMPDIR` of
+   their own, so that they neither join the live supervisor, which would run
+   them on the old tools, nor contend with it. Each one's Mayor starts and
+   answers, the doctor passes, and the city and its home are removed. The
+   account then holds what the manifest lists.
+4. **Rewrite the city's files.** WeForge's city becomes the template plus its
+   choices, on a branch. Its three policy lines are in the city's
+   `weforge.toml` before any program that reads them runs on Babbie, whether
+   that program arrives at the cutover or by a delivery before it. In a
+   scratch copy, Gas City's resolved configuration before and after must be
+   equal but for the differences the plan names in advance: the packs'
+   sources, the settings that moved to the settings file, the Mayor's agent,
+   which arrives from the definition with a working directory of its own, and
+   the channel's declaration.
 5. **Cut over, at a seam with no build in flight.** The city's files merge,
-   the old supervisor unit stops and the definition's starts. Gas City
-   adopts the running sessions again, as at any restart of the supervisor.
-   The city's tmux server outlives the old unit and would give every
-   session started after the cutover the old unit's environment, so its
-   global environment is set to the new unit's at the cutover. The old unit
-   is masked in the account, so that a restart of Babbie before the
-   clean-up starts the definition's unit alone. The old unit and the old
-   files remain, so the way back is one command and one revert.
+   the old supervisor unit stops and the definition's starts. Gas City adopts
+   the running sessions again, as at any restart of the supervisor. The
+   city's tmux server outlives the old unit and would give every session
+   started after the cutover the old unit's environment, so its global
+   environment is set to the new unit's at the cutover. The old unit is
+   masked in the account, so that a restart of Babbie before the clean-up
+   starts the definition's unit alone. The old unit and the old files remain,
+   so the way back is one command and one revert.
 6. **Clean up.** pentaxis93-nix-config drops `beads.nix`, `gascity.nix`,
    `weforge-method.nix`, the harness pins and the two pin checks, and its
-   README and `AGENTS.md` say what the repository now is. It gains the
-   timer by which Babbie follows the factory's `main`. weforge-infra takes
-   `bd` and Dolt for the compute pool from the definition, and its guest
-   check reads the new arrangement. Delivering both restarts Babbie, the
-   last restart the factory causes: it is a deploy the Mayor files and runs
-   as any other, and it may carry other features' work.
+   README and `AGENTS.md` say what the repository now is. It gains the timer
+   by which Babbie follows the factory's `main`. weforge-infra takes `bd` and
+   Dolt for the compute pool from the definition, and its guest check reads
+   the new arrangement. Delivering both restarts Babbie, the last restart the
+   factory causes: it is a deploy the Mayor files and runs as any other, and
+   it may carry other features' work.
 
 ## Findings this feature takes
 
@@ -1319,43 +1322,43 @@ Superpowers plugin comes before part 1.
    the template and its two copies; the example settings file; WeForge's
    defaults and the doctor check of the copied remainder; the programs'
    reading of the settings file and their one state directory; the channel
-   declared in the pack; a proposal recorded and nothing reported as a
-   fault where no channel is configured; the `[policy]` table, held by
+   declared in the pack; a proposal recorded and nothing reported as a fault
+   where no channel is configured; the `[policy]` table, held by
    `weforge-forge merge`, by `escalate` and the watchdog and by the bridge,
-   the skills' merge through the forge program, and the `policy` command; the `upgrade` command in place of `pin`, with no order,
-   its check, and the fragment's passage on making a seam for it; the deploy
-   phase out of the fragment and the card; the skill `weforge-method.loop`
-   and the prompts that cite it; the word in the pack's text and the
-   programs' output, and the doctor check of the store's `feature` type; the
-   cuts, in the pack's text and the programs' strings; the test of what the
-   product is free of; the checks; the README, with the account's install steps and the policies,
-   `docs/delivery.md` rewritten, and the records in that repository's
-   series. Dispatched. The pack keeps serving today's city until the
-   cutover: an override in `[orders]` still sets an integration. A policy is
-   read from the settings file alone, which is why the city holds its lines
-   first (part 3).
+   the skills' merge through the forge program, and the `policy` command; the
+   `upgrade` command in place of `pin`, with no order, its check, and the
+   fragment's passage on making a seam for it; the deploy phase out of the
+   fragment and the card; the skill `weforge-method.loop` and the prompts
+   that cite it; the word in the pack's text and the programs' output, and
+   the doctor check of the store's `feature` type; the cuts, in the pack's
+   text and the programs' strings; the test of what the product is free of;
+   the checks; the README, with the account's install steps and the policies,
+   `docs/delivery.md` rewritten, and the records in that repository's series.
+   Dispatched. The pack keeps serving today's city until the cutover: an
+   override in `[orders]` still sets an integration. A policy is read from
+   the settings file alone, which is why the city holds its lines first (part
+   3).
 2. *Babbie, the install beside and the scratch cities.* The Mayor, with a
    hand.
-3. *The city.* Its files as the template plus WeForge's choices, checked in
-   a scratch copy; its three policy lines, set before the programs that
-   read them reach Babbie; the cutover; `packs.lock` and `.mcp.json`
-   removed; a deploy as an item of the city's store, the rule for it among
-   the city's facts, and the open deploy phase beads closed; the word in
-   its files; its README, which describes how Babbie is delivered to, and
-   `AGENTS.md`. The Mayor.
+3. *The city.* Its files as the template plus WeForge's choices, checked in a
+   scratch copy; its three policy lines, set before the programs that read
+   them reach Babbie; the cutover; `packs.lock` and `.mcp.json` removed; a
+   deploy as an item of the city's store, the rule for it among the city's
+   facts, and the open deploy phase beads closed; the word in its files; its
+   README, which describes how Babbie is delivered to, and `AGENTS.md`. The
+   Mayor.
 4. *pentaxis93-nix-config.* The removals; the timer by which Babbie follows
    the factory's `main` through its Radicle node; the word in its
    instructions. A hand.
 5. *weforge-infra.* The pool's input and the guest's check; the word in its
-   instructions. A hand. The restart of Babbie that delivers parts 4 and 5
-   is a deploy the Mayor files and runs.
+   instructions. A hand. The restart of Babbie that delivers parts 4 and 5 is
+   a deploy the Mayor files and runs.
 6. *weforge-commons.* The five records accepted, each "Amended by" line on
    the records they amend, and a line on ADRs 0017 and 0019 that names the
    record which carried out their consequences; CONTRIBUTING kept for
-   WeForge's own arrangements and pointed at the skill for the loop, with
-   the deploy phase gone; the word in CONTRIBUTING, `AGENTS.md` and the
-   README; the README's index. A hand. It follows part 1, whose skill it
-   points to.
+   WeForge's own arrangements and pointed at the skill for the loop, with the
+   deploy phase gone; the word in CONTRIBUTING, `AGENTS.md` and the README;
+   the README's index. A hand. It follows part 1, whose skill it points to.
 7. *The other members.* The word in the instructions of the repositories
    called weforge, weforge-explorer, weforge-internal, gazette-works and
    weforge-docket today, one small patch to each. A hand.
