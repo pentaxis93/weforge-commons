@@ -1,4 +1,4 @@
-# 31. A released factory's defaults are cautious, and an owner turns a policy on in the city's settings file
+# 31. A released factory's defaults are cautious, and its owner sets its autonomy in the city's settings file
 
 Date: 2026-11-16
 
@@ -11,7 +11,7 @@ Amends
 [ADR 0016](0016-a-decision-that-needs-the-operator-is-a-proposal-that-passes-by-lazy-consensus.md)
 and
 [ADR 0018](0018-the-adopter-is-the-active-pole-and-what-crosses-to-it-is-a-record-first.md):
-what each states for every city is a policy that a city's owner turns on.
+what each states for every city is a setting that a city's owner turns on.
 
 ## Context
 
@@ -64,33 +64,37 @@ By default a released factory changes nothing outside its own workspace
 without its owner's act: not a main branch, not a machine, not itself, not
 another project's repository. It takes no decision from its owner's silence.
 
-A behaviour that goes further is a **policy**. The product ships it off, and
-a city's owner turns it on with one line in the `[policy]` table of the
-city's settings file, `weforge.toml`.
+How far a factory goes beyond that is its **autonomy**. A behaviour that goes
+further is an autonomy setting: a program carries it out, the product ships
+it off, and a city's owner turns it on with one line in the `[autonomy]`
+table of the city's settings file, `weforge.toml`. It is a switch, and it is
+not a policy: a policy is a rule that an agent reads and judges by, which is
+text, and which an owner replaces from a pack by the named slot that holds
+it.
 
-| Policy | Off, the default | On |
+| Setting | Off, the default | On |
 | --- | --- | --- |
 | The merge | A build stops at its reviewed proposal, and its owner merges | The factory merges its own proposal after its checks and review |
 | A proposal's deadline | A proposal waits for its owner's answer | A proposal passes at silence when the deadline its owner set has run |
 | The publishing of the stores | The city's stores are published to no forge | The stores of the scopes its owner names are published to their forge |
 
-Three rules hold for every policy:
+Three rules hold for every autonomy setting:
 
 - The program that performs the act holds the default, and every path of
   the product to the act goes through that program. An instruction to the
-  Mayor describes a policy and is never what holds it.
-- Only the settings file turns a policy on. No environment variable, order's
+  Mayor describes a setting and is never what holds it.
+- Only the settings file turns a setting on. No environment variable, order's
   override or argument does.
-- An upgrade never makes a factory bolder. A policy that a later release
+- An upgrade never makes a factory bolder. A setting that a later release
   adds arrives off, and a line's name, once released, keeps its meaning.
 
-Upgrading itself is no policy, and the product ships no schedule that
+Upgrading itself is no setting, and the product ships no schedule that
 changes the factory: a released factory upgrades at its owner's command and
 at no other time, as
 [ADR 0025](0025-the-definition-carries-the-packs-and-is-installed-in-an-account-and-a-city-holds-only-its-owner-s-choices.md)
 decides.
 
-The factory works with its owner's keys, so a policy holds the product's
+The factory works with its owner's keys, so a setting holds the product's
 own paths and is no wall against a session that runs the forge's tools
 itself. What makes a branch unwritable is the forge, and the product's
 documents say so.
@@ -99,7 +103,7 @@ What a released factory does write unasked is its own work in its owner's
 own repository: the branch it built, the proposal for it, and its notes on
 the issues that work answers.
 
-WeForge's own city turns all three policies on, with a deadline of 72 hours,
+WeForge's own city turns all three settings on, with a deadline of 72 hours,
 and follows the head of the factory's `main` by a timer in the operator's own
 account. Those are the operator's choices, and they are written where the
 operator keeps choices: the city's files and the operator's own machine's
@@ -109,7 +113,7 @@ configuration.
 
 In WeForge's city nothing changes in how the work runs: ADRs 0015 and 0016
 describe it as before. What changes is that they describe one city's
-policies and no longer every city's defaults, and each gains a line that
+settings and no longer every city's defaults, and each gains a line that
 says so. ADR 0018's handful of settings is in `weforge.toml`, where
 [ADR 0025](0025-the-definition-carries-the-packs-and-is-installed-in-an-account-and-a-city-holds-only-its-owner-s-choices.md)
 puts a city's settings, and the deadline among them has no default.
@@ -120,7 +124,7 @@ remove: a feature of several parts pauses at each part's merge, and the
 feature a proposal blocks stalls until it is answered.
 
 A later feature that would have the factory act outside its workspace is
-tested against the rule, and what does not pass arrives as a policy, off.
+tested against the rule, and what does not pass arrives as a setting, off.
 
 Until the feature `owner-merge` lands, a build that stops at its proposal is
 resumed by hand after its owner has merged it as tested, and finished by

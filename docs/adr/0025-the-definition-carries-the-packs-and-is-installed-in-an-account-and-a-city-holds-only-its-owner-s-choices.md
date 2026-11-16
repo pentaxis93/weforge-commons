@@ -124,8 +124,8 @@ the next sling.
 
 The pack's optional integrations are configured in a file of the city's
 own, since the city's `[orders]` table belongs to the definition. The same
-file holds the policies a city's owner turns on
-([ADR 0031](0031-a-released-factory-s-defaults-are-cautious-and-an-owner-turns-a-policy-on-in-the-city-s-settings-file.md)).
+file holds the autonomy settings a city's owner turns on
+([ADR 0031](0031-a-released-factory-s-defaults-are-cautious-and-its-owner-sets-its-autonomy-in-the-city-s-settings-file.md)).
 
 The pack's README and its delivery document say how the factory reaches a
 machine, and the city's README says how a city is made. Each changes with
