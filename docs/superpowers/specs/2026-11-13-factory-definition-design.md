@@ -1,9 +1,10 @@
 # The definition: WeForge's factory as one flake, a city made from its template, and the line between Gas City, the product and its owner
 
-Date: 2026-11-13, amended 2026-11-16. Status: amended in a second brainstorm
-with the operator on 2026-11-16, before its build, through an outside review
-and one round of changes, and awaiting the operator's approval. Home:
-weforge-method, which this feature makes the factory's repository. Slug:
+Date: 2026-11-13, amended 2026-11-16. Status: approved by the operator on
+2026-11-16 as amended in a second brainstorm, before its build, after two
+outside reviews and a round of changes for each. It was first approved on
+2026-11-13 and revised that day from the plan's spike. Home: weforge-method,
+which this feature makes the factory's repository. Slug:
 `factory-definition`. The first work beneath the capability
 `one-command-install`, on the route to the factory release. This spec is kept
 in weforge-commons, on the branch `factory-definition`, beside the records it
