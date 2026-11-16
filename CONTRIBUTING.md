@@ -156,7 +156,7 @@ liaison where one runs, and still as the Mayor's proposal, which passes by
 lazy consensus, as
 [ADR 0016](docs/adr/0016-a-decision-that-needs-the-operator-is-a-proposal-that-passes-by-lazy-consensus.md)
 decides and
-[ADR 0028](docs/adr/0028-the-operator-s-conversation-with-the-factory-is-the-liaison-s-and-the-mayor-s-word-reaches-the-operator-through-it.md)
+[ADR 0028](docs/adr/0028-the-operator-s-conversation-with-the-factory-is-the-liaison-s-and-the-mayor-s-proposals-reach-the-operator-through-it.md)
 records for the liaison. The operator is the active pole, whoever holds the
 key, a human or an agent, and the proposal, like all that crosses to them, is
 a record in the store before it is carried in the form they take in, as

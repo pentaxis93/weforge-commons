@@ -1,10 +1,12 @@
-# 28. The operator's conversation with the factory is the liaison's, and the Mayor's word reaches the operator through it
+# 28. The operator's conversation with the factory is the liaison's, and the Mayor's proposals reach the operator through it
 
 Date: 2026-11-15
 
 ## Status
 
 Accepted
+
+Amended 2026-11-16 by the change `operator-intent`: the operator's decisions are recorded with their reasons, and the liaison carries the operator's intent.
 
 ## Context
 
@@ -35,7 +37,7 @@ repository's own record decides the factory's mechanism. What is recorded
 here binds every member's account of whom a session answers to, the loop in
 CONTRIBUTING, and the Mayor's instructions.
 
-The courses declined: a liaison that carries the operator's word one way
+The courses declined: a liaison that carries the operator's intent one way
 only, which leaves the operator two conversations; a liaison that is the
 only route to the operator, which a city that turns it off, or whose liaison
 has crashed, would lose its alert by; and a liaison that decides for the
@@ -46,8 +48,9 @@ operator what ADR 0016 keeps for them.
 A city has a standing session beside the Mayor, the liaison, and the
 operator's conversation with the factory is the liaison's. The operator
 talks plans, questions and priorities through with it at their own pace, and
-it carries their word to the Mayor by mail. The operator may still talk
-with the Mayor, and no rule forbids it.
+it carries their intent to the Mayor by mail: what the operator wants
+achieved, the goal, the constraints and the reason, in the liaison's own
+words. The operator may still talk with the Mayor, and no rule forbids it.
 
 ADR 0018's division holds at each crossing. The operator brings the liaison
 the what, and the liaison brings it to the Mayor: what must be true, what
@@ -56,9 +59,11 @@ judgment, and stays the executive of ADR 0015. The liaison commits none of
 the city's resources: it dispatches nothing, files no work and opens no
 change.
 
-The Mayor acts on the liaison's mail as on the operator's word. What the
-operator said is on the bead it concerns, in their words, before that mail
-is sent, as ADR 0018 requires of every crossing.
+The Mayor acts on the liaison's mail as on the operator's intent. A decision
+of the operator's, a choice that binds the city, is on the bead it concerns,
+with its reason, before that mail is sent, as ADR 0018 requires of every
+crossing. Whichever session the operator talks with, the Mayor or a hand,
+carries their intent and records their decisions in the same way.
 
 A change's handover is written by the session that had the conversation: the
 liaison, or the Mayor for a change that begins in the Mayor's own session.
@@ -71,17 +76,17 @@ decides.
 
 A proposal under ADR 0016 is still the Mayor's, still a record first, and
 still passes by lazy consensus. Where a liaison is running it reaches the
-liaison first, which answers it under a standing word of the operator's that
-names its kind, or carries it to the operator. The operator's answer is
-written on the proposal's bead by the liaison, in the operator's words. A
-proposal the liaison has not taken within a bound the city sets is delivered
-to the operator directly, and where no liaison is running every proposal is,
-at once. No path to the operator depends on the liaison being alive.
+liaison first, which answers it under a standing decision of the operator's
+that names its kind, or carries it to the operator, and writes the
+operator's decision on the proposal's bead. A proposal the liaison has not
+taken within a bound the city sets is delivered to the operator directly,
+and where no liaison is running every proposal is, at once. No path to the
+operator depends on the liaison being alive.
 
-The liaison answers the Mayor from the operator's word, and on routine
-policy by its own judgment, recording each such answer as its own with its
-reason. A real trade-off that is costly to undo stays the operator's, as ADR
-0016 decides.
+The liaison answers the Mayor from the operator's intent and decisions, and
+on routine policy by its own judgment, recording each such answer as its own
+with its reason. A real trade-off that is costly to undo stays the
+operator's, as ADR 0016 decides.
 
 ## Consequences
 
@@ -106,4 +111,4 @@ operator is the liaison's. This record applies that reading and leaves ADR
 
 The cost taken is a second session that exercises judgment on the operator's
 behalf, bounded by what it must bring to them and visible in the record, and
-one mail's round trip between the operator's word and the Mayor's act.
+one mail's round trip between the operator's decision and the Mayor's act.
