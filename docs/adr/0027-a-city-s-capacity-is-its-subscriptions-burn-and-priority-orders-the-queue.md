@@ -26,8 +26,9 @@ projects" and "there is no fixed count of slots", and the operator paced one
 subscription by hand.
 
 The operator decided the answer on 2026-11-12, in the brainstorm of the
-change `city-capacity`, reversing the count at their own word: it "was only
-ever a poor substitute" for a plan "based on actual burn rate". The spec is
+change `city-capacity`, reversing their own decision of 7 November on the
+count, because a count had only ever stood in for a plan made from the burn
+the subscriptions actually show. The spec is
 weforge-method's (`rad:z2LuffJQq988nTwt4xePkdaD8kpYE`)
 `docs/superpowers/specs/2026-11-12-city-capacity-design.md`. It is recorded
 here because the priority table binds every repository whose work is planned
