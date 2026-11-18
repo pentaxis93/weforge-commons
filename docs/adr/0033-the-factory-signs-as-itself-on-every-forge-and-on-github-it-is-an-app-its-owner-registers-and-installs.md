@@ -145,11 +145,10 @@ GitHub grants the App access to a repository it creates. The App may create
 a public repository as well as a private one, the visibility always named
 by the caller, and cannot delete or change one that exists.
 
-On Babbie the operator's own GitHub login is removed from the one account
-the workers run as, with the fine-grained token's revocation, since the
-operator decided on 2026-11-18 that Babbie becomes the factory's machine,
-whose one account holds nothing of the operator's that the factory does not
-use.
+On Babbie the operator's own GitHub login is removed from the account the
+workers run as, with the fine-grained token's revocation, because Babbie
+becomes the factory's machine and the factory's path uses no credential of
+the owner's.
 
 A light install creates an account for the factory at install, apart from
 the owner's own, which the change that builds the install records by
