@@ -9,6 +9,11 @@ Accepted
 Amends
 [ADR 0020](0020-a-project-names-its-forge-and-the-factory-reaches-it-through-the-forge-contract.md).
 
+Amended 2026-11-18 by [ADR 0033](0033-the-factory-signs-as-itself-on-every-forge-and-on-github-it-is-an-app-its-owner-registers-and-installs.md):
+the record's fixed sentence no longer says the review is made under the
+author's identity, and reads "This is the factory's own review, made by a
+separate session of the factory, and not a second person's approval."
+
 ## Context
 
 [ADR 0020](0020-a-project-names-its-forge-and-the-factory-reaches-it-through-the-forge-contract.md)

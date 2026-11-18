@@ -4,7 +4,7 @@ Date: 2026-11-11
 
 ## Status
 
-Accepted
+Superseded by [ADR 0033](0033-the-factory-signs-as-itself-on-every-forge-and-on-github-it-is-an-app-its-owner-registers-and-installs.md) on 2026-11-18.
 
 ## Context
 

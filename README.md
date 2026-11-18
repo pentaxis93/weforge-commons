@@ -81,6 +81,7 @@ title states the decision, and the status says whether the record still binds.
 
 | ADR | Title | Status |
 | --- | --- | --- |
+| [0033](docs/adr/0033-the-factory-signs-as-itself-on-every-forge-and-on-github-it-is-an-app-its-owner-registers-and-installs.md) | The factory signs as itself on every forge, and on GitHub it is an App its owner registers and installs | Proposed |
 | [0032](docs/adr/0032-nothing-is-left-behind-when-work-merges.md) | Nothing is left behind when work merges | Proposed |
 | [0031](docs/adr/0031-a-released-factory-s-defaults-are-cautious-and-its-owner-sets-its-autonomy-in-the-city-s-settings-file.md) | A released factory's defaults are cautious, and its owner sets its autonomy in the city's settings file | Proposed |
 | [0030](docs/adr/0030-a-feature-has-three-phases-and-ends-at-the-merge-and-a-deploy-is-its-own-work.md) | A feature has three phases and ends at the merge, and a deploy is its own work | Proposed |
@@ -91,7 +92,7 @@ title states the decision, and the status says whether the record still binds.
 | [0025](docs/adr/0025-the-definition-carries-the-packs-and-is-installed-in-an-account-and-a-city-holds-only-its-owner-s-choices.md) | The definition carries the packs and is installed in an account, and a city holds only its owner's choices | Proposed |
 | [0024](docs/adr/0024-weforge-s-repositories-are-arranged-by-offer-and-the-factory-is-one-repository.md) | WeForge's repositories are arranged by offer, and the factory is one repository | Proposed |
 | [0023](docs/adr/0023-a-review-is-recorded-through-the-forge-contract-and-names-itself-as-the-factory-s-own.md) | A review is recorded through the forge contract, and names itself as the factory's own | Accepted |
-| [0022](docs/adr/0022-on-github-the-factory-works-as-the-person-s-account-and-writes-only-to-what-that-account-owns.md) | On GitHub, the factory works as the person's account, and writes only to what that account owns | Accepted |
+| [0022](docs/adr/0022-on-github-the-factory-works-as-the-person-s-account-and-writes-only-to-what-that-account-owns.md) | On GitHub, the factory works as the person's account, and writes only to what that account owns | Superseded |
 | [0021](docs/adr/0021-a-project-s-config-toml-names-its-forge-in-forge-and-its-hub-in-hub.md) | A project's `config.toml` names its forge in `[forge]` and its Hub in `[hub]` | Accepted |
 | [0020](docs/adr/0020-a-project-names-its-forge-and-the-factory-reaches-it-through-the-forge-contract.md) | A project names its forge, and the factory reaches it through the forge contract | Accepted |
 | [0019](docs/adr/0019-the-factory-s-front-door-is-a-light-install-in-the-adopter-s-own-account-and-the-box-is-its-always-on-form.md) | The factory's front door is a light install in the adopter's own account, and the box is its always-on form | Accepted |

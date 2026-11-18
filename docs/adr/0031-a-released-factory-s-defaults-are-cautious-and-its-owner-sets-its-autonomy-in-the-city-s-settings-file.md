@@ -13,6 +13,10 @@ and
 [ADR 0018](0018-the-adopter-is-the-active-pole-and-what-crosses-to-it-is-a-record-first.md):
 what each states for every city is a setting that a city's owner turns on.
 
+Amended 2026-11-18 by [ADR 0033](0033-the-factory-signs-as-itself-on-every-forge-and-on-github-it-is-an-app-its-owner-registers-and-installs.md):
+the factory works with credentials its owner granted, not with its owner's
+keys; the conclusion that what makes a branch unwritable is the forge stands.
+
 ## Context
 
 WeForge's factory was built in one city, for one operator, and it does what
