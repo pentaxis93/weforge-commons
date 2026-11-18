@@ -23,6 +23,12 @@ the contract has ten verbs, `delete-ref` and `branches` joining the eight;
 `delete-ref` removes one ref under a lease, and `branches` lists the branches
 a caller could remove.
 
+Amended 2026-11-18 by
+[ADR 0033](0033-the-factory-signs-as-itself-on-every-forge-and-on-github-it-is-an-app-its-owner-registers-and-installs.md):
+the contract has eleven verbs, `create-repository` joining the ten; it
+makes a repository in the owner's account on GitHub through the factory's
+App.
+
 ## Context
 
 Every WeForge repository is a Radicle repository, and the factory delivers its

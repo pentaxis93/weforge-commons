@@ -11,8 +11,9 @@ Supersedes
 Amends
 [ADR 0019](0019-the-factory-s-front-door-is-a-light-install-in-the-adopter-s-own-account-and-the-box-is-its-always-on-form.md),
 [ADR 0023](0023-a-review-is-recorded-through-the-forge-contract-and-names-itself-as-the-factory-s-own.md)
+[ADR 0031](0031-a-released-factory-s-defaults-are-cautious-and-its-owner-sets-its-autonomy-in-the-city-s-settings-file.md)
 and
-[ADR 0031](0031-a-released-factory-s-defaults-are-cautious-and-its-owner-sets-its-autonomy-in-the-city-s-settings-file.md).
+[ADR 0020](0020-a-project-names-its-forge-and-the-factory-reaches-it-through-the-forge-contract.md).
 
 ## Context
 
@@ -138,8 +139,17 @@ from any browser and a terminal on the factory's machine.
 On GitHub the factory's commits stop counting toward the owner's own account
 activity.
 
-The App may create a repository in its owner's account, a public one
-included, and cannot delete or change one that exists.
+ADR 0020's forge contract gains a verb, `create-repository`, through which
+the factory's agents create a repository in the owner's account on GitHub;
+GitHub grants the App access to a repository it creates. The App may create
+a public repository as well as a private one, the visibility always named
+by the caller, and cannot delete or change one that exists.
+
+On Babbie the operator's own GitHub login is removed from the one account
+the workers run as, with the fine-grained token's revocation, since the
+operator decided on 2026-11-18 that Babbie becomes the factory's machine,
+whose one account holds nothing of the operator's that the factory does not
+use.
 
 A light install creates an account for the factory at install, apart from
 the owner's own, which the change that builds the install records by
