@@ -108,7 +108,9 @@ attaches, and may be run from inside the operator's own tmux; `gc session new
 <rig>/weforge-method.hand --alias <slug>` alone starts the same session only
 where the worktree `weforge-method.<slug>` already exists under the rig's
 worktree directory, since gc otherwise makes a plain directory there, so the
-command is the way. The session reads its charge from its first message.
+command is the way. The session takes its charge from its hook, where whoever
+charges it has assigned it the bead with the charge's record, as the WeForge
+pack's hand prompt says.
 `gc session new claude` and `gc session new <rig>/claude` start the core pack's
 pool worker, which claims routed work, runs it and drains; it is not a session
 for a person. The city gives a session the WeForge pack's skills and its scope
