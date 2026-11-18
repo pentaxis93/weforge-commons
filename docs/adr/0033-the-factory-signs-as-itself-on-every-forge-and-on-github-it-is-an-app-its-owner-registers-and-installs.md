@@ -95,9 +95,13 @@ repository, or change who can see one.
 
 **The App's key is the factory's one lasting credential, and the sessions
 do not hold it.** A program apart from the sessions holds it, and makes the
-tokens the sessions use. On a machine where the factory runs day and night,
-the key is written straight into that program's own account and rests
-nowhere else, not readable by the workers' account without escalation; a
+tokens the sessions use. In every form of the factory the key is written
+straight into that program's own account, apart from the workers' account,
+and rests nowhere else; it is not readable by the workers' account. What
+makes that true is the release's gate that the factory's workers hold no
+root, no passwordless sudo included, on Babbie and in the product, which
+the operator decided on 2026-11-18; until that gate lands, a session that
+escalates can read the key. A
 lost key is replaced by a new one from the App's settings, not restored from
 a copy. A token is never put on a command line, in a log, or in any record or
 message. Nor is the one-time code GitHub's manifest flow returns, since
@@ -137,17 +141,14 @@ activity.
 The App may create a repository in its owner's account, a public one
 included, and cannot delete or change one that exists.
 
-In a light install every session shares the one account, and with it any
-GitHub login, SSH key and git configuration the owner keeps there. The
-factory's own path uses none of them: the adapter reads no stored login,
-and its git calls read none of the person's configuration. A session that
-ran tools by hand outside the forge contract could still reach them, so a
-light install keeps the owner's credentials off the factory's path, and not
-out of its account. Every session there can also read the
-App's key; the box and Babbie keep it in an account of its own. On Babbie
-every session may escalate by sudo, so the minter's account keeps the key
-out of the workers' ordinary reach and out of an accident, and not from a
-session that escalates.
+A light install creates an account for the factory at install, apart from
+the owner's own, which the change that builds the install records by
+amending ADR 0019 again; it creates the minter's account beside it, as the
+box and Babbie have one. The factory's path uses no credential of the
+owner's in any form: the adapter reads no stored login, and its git calls
+read none of a person's configuration. Until the release's gate that the
+workers hold no root lands, a session that escalates can reach what the
+other accounts on its machine hold, the key among it.
 
 Until a change of its own, Babbie's commits on Radicle still name the
 operator's git identity. That change, and the light install's own Radicle
