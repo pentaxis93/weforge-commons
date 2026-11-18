@@ -134,10 +134,16 @@ from any browser and a terminal on the factory's machine.
 On GitHub the factory's commits stop counting toward the owner's own account
 activity.
 
-An unattended session can create a repository in its owner's account, a
-public one included, and cannot delete or change one that exists.
+The App may create a repository in its owner's account, a public one
+included, and cannot delete or change one that exists.
 
-In a light install every session shares the one account, and so can read the
+In a light install every session shares the one account, and with it any
+GitHub login, SSH key and git configuration the owner keeps there. The
+factory's own path uses none of them: the adapter reads no stored login,
+and its git calls read none of the person's configuration. A session that
+ran tools by hand outside the forge contract could still reach them, so a
+light install keeps the owner's credentials off the factory's path, and not
+out of its account. Every session there can also read the
 App's key; the box and Babbie keep it in an account of its own. On Babbie
 every session may escalate by sudo, so the minter's account keeps the key
 out of the workers' ordinary reach and out of an accident, and not from a
