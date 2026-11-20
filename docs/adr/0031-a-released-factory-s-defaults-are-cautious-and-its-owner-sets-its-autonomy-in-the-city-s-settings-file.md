@@ -17,6 +17,12 @@ Amended 2026-11-18 by [ADR 0033](0033-the-factory-signs-as-itself-on-every-forge
 the factory works with credentials its owner granted, not with its owner's
 keys; the conclusion that what makes a branch unwritable is the forge stands.
 
+Amended 2026-11-20 by [ADR 0034](0034-a-build-ends-at-its-reviewed-proposal-where-its-owner-merges-and-the-forge-is-the-record-of-the-owner-s-verdict.md):
+when `owner-merge` lands, a build that stops at its proposal is no longer
+resumed or finished by hand; it waits, and its owner's merge, of any shape
+the forge records, finishes the part with no hand, a rebase or a squash on
+Radicle once it is pushed to the patch as a revision.
+
 ## Context
 
 WeForge's factory was built in one city, for one operator, and it does what

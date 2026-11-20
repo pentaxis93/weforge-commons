@@ -29,6 +29,12 @@ the contract has eleven verbs, `create-repository` joining the ten; it
 makes a repository in the owner's account on GitHub through the factory's
 App.
 
+Amended 2026-11-20 by
+[ADR 0034](0034-a-build-ends-at-its-reviewed-proposal-where-its-owner-merges-and-the-forge-is-the-record-of-the-owner-s-verdict.md):
+the contract has thirteen verbs, `comments` and `comment` joining the eleven;
+`comments` reads what has been written on a proposal, and `comment` writes
+there under the factory's own identity.
+
 ## Context
 
 Every WeForge repository is a Radicle repository, and the factory delivers its

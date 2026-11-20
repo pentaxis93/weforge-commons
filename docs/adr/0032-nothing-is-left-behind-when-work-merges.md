@@ -13,6 +13,11 @@ Amends
 [ADR 0020](0020-a-project-names-its-forge-and-the-factory-reaches-it-through-the-forge-contract.md):
 the forge contract gains the verbs `delete-ref` and `branches`.
 
+Amended 2026-11-20 by
+[ADR 0034](0034-a-build-ends-at-its-reviewed-proposal-where-its-owner-merges-and-the-forge-is-the-record-of-the-owner-s-verdict.md):
+at an owner's merge the close proves a commit merged by the merged head's
+descent from it, and keeps by a ref what the merge does not hold.
+
 ## Context
 
 When work merged in WeForge's city, what it had used to get there stayed.
