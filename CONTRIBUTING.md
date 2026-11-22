@@ -372,6 +372,22 @@ A session starts through the city, as each member's `AGENTS.md` says, and
 reaches the pack's skills by the names Gas City gives them, such as
 `weforge-method.ship`.
 
+## Naming a website's repository
+
+A repository that is a website's source is named by the site's domain, TLD
+included, with no owner prefix: the source of pentaxis93.dev is the
+repository `pentaxis93.dev`, as
+[ADR 0035](docs/adr/0035-a-website-s-repository-is-named-by-its-domain.md)
+decides. On Radicle's flat namespace a domain is the one name nobody else can
+hold, and it says what the repository is. The repository takes the name when
+it is created, `rad init --name <domain>`. One named otherwise is renamed with
+`rad id update --payload xyz.radicle.project name '"<domain>"'`, which takes
+effect once a majority of its delegates accept it with `rad id accept`. The
+rename keeps its RID, so that its clones, its copies on the seed and its
+Pages addresses are unaffected. The name is separate from the label the
+repository may claim on Pages, which cannot hold a dot, and a copy of the
+repository on another forge keeps the name it has there.
+
 ## Continuous integration
 
 WeForge CI runs a repository's Ambient plan on every push to its default
