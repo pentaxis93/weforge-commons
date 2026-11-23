@@ -4,8 +4,9 @@ Date: 2026-11-23. Status: designed in an envoy brainstorm, with the liaison
 in the operator's chair answering from the operator's decisions, and revised
 after an outside review. Approved by the liaison as envoy on 2026-11-23,
 under the operator's standing decision of 2026-11-19 on envoy-spec approval.
-The order of the city's mirror after its seeding, a fact from the Mayor, was
-written in after that approval. Home: weforge-commons, because
+The order of the city's mirror after its seeding, a fact from the Mayor, and
+the operator's decision on the repositories' names were written in after that
+approval. Home: weforge-commons, because
 the rule that Radicle is the only source and GitHub only mirrors it binds
 every WeForge repository. Slug: `github-mirrors`. This spec is kept in
 weforge-commons on the branch `github-mirrors`.
@@ -35,7 +36,7 @@ the epic's brief, with their reasons:
   charge left it to this design (the liaison's answer of 2026-11-23, from the
   handover: "How that is triggered is the Mayor's").
 - **The list.** Mirrored: the city's repository (`rad:zBHqhkM1cFioJbwsVithywp6wLVx`),
-  weforge (`rad:zyT4ocmuv2yx1aT2B9CQVwtVoFzr`), weforge-commons,
+  the services repository (`rad:zyT4ocmuv2yx1aT2B9CQVwtVoFzr`), weforge-commons,
   weforge-method, weforge-explorer, weforge-docket, weforge-internal,
   gazette-works and gazette-craft. Not mirrored: the attics, the original
   database archive, the pages proof, tesserine-gazette, weforge-weforge-ops
@@ -43,12 +44,14 @@ the epic's brief, with their reasons:
   cannot be recalled, and planning rarely needs it; the operator may add it
   later by a decision of their own.
 - **No two WeForge repositories share a name**, on Radicle and on GitHub
-  alike. Which `weforge` is renamed was the Mayor's call, made on 2026-11-23:
-  the city's repository becomes `weforge-city` and the services repository
-  keeps `weforge`. Reason: the services repository has held the name since
-  2026-10-01, ships the `weforge` command, and is named `weforge` in its
-  crate, in docket's configuration and in weforge-commons' members table.
-  The city's repository is named elsewhere only by its RID.
+  alike. The city's repository and the client and seed services repository
+  were both named `weforge`. The operator decided on 2026-11-23 that the
+  city's repository keeps `weforge` and the services repository becomes
+  `weforge-services`. Reason, the operator's: the city is WeForge, as Chicago
+  is called Chicago, and a services department of it carries the qualified
+  name. The `weforge` command, its crates and its binaries keep their names.
+  The rename lands with this change, and the city's mirror waits for
+  its seeding.
 - **WeForge on GitHub under the operator's own account** is a public step the
   operator accepts.
 - **Only WeForge's repositories.** The operator's personal repositories are
@@ -95,10 +98,10 @@ the epic's brief, with their reasons:
 
 - **The source.** Babbie's Radicle node keeps each repository's canonical
   `refs/heads/main` at the top of its storage, and canonical `refs/tags/*`
-  where the identity has a canonical-refs rule for tags (only weforge has
-  one, and only weforge has tags). weforge-infra's `follow` builds from the
-  same canonical `main`. Babbie is a delegate of all nine repositories, so a
-  merge on Mani or Oreb reaches its storage within seconds.
+  where the identity has a canonical-refs rule for tags (only the services
+  repository has one, and only it has tags). weforge-infra's `follow` builds
+  from the same canonical `main`. Babbie is a delegate of all nine
+  repositories, so a merge on Mani or Oreb reaches its storage within seconds.
 - **Visibility** is in each identity's `refs/rad/id:embeds/radicle.json`:
   `{"type":"private"}` for weforge-internal, and absent (public) for the
   other eight. `follow` reads the same document.
@@ -120,13 +123,15 @@ the epic's brief, with their reasons:
   Actions must be off on that mirror before its first push. No other listed
   repository has workflows.
 - **READMEs.** Eight of the nine have a `README.md`. gazette-craft has none.
-- **The rename.** The city's repository has two delegates and a threshold
-  of 1, so Babbie alone signs the identity update.
-- **The namespace.** None of the nine names exists on the operator's GitHub
-  account (the liaison, 12:15Z). The near names are weforge-adapter-trial,
-  which is live, and weforge-ops, weforge-strategy,
-  original-weforge-database-archive and babbie-ops-weforge-forgejo, which are
-  archived.
+- **The rename.** The services repository has three delegates, Babbie, Mani
+  and Oreb. An identity revision is accepted by a majority of its delegates,
+  whatever the threshold its canonical refs use, so Babbie and one
+  workstation sign the rename.
+- **The namespace.** None of the nine names, `weforge` and `weforge-services`
+  among them, exists on the operator's GitHub account, private and archived
+  repositories included. The near names are weforge-adapter-trial, which is
+  live, and weforge-ops, weforge-strategy, original-weforge-database-archive
+  and babbie-ops-weforge-forgejo, which are archived.
 - **Storage modes.** Babbie's node writes most objects readable by all, but
   each pack it fetches from another node readable by itself alone, as
   weforge-infra's `open-storage.nix` says. 322 storage files are mode 0600,
@@ -202,8 +207,8 @@ project name, under the operator's account:
 
 | GitHub name | RID | Visibility |
 | --- | --- | --- |
-| weforge-city | `rad:zBHqhkM1cFioJbwsVithywp6wLVx` | public |
-| weforge | `rad:zyT4ocmuv2yx1aT2B9CQVwtVoFzr` | public |
+| weforge | `rad:zBHqhkM1cFioJbwsVithywp6wLVx` | public |
+| weforge-services | `rad:zyT4ocmuv2yx1aT2B9CQVwtVoFzr` | public |
 | weforge-commons | `rad:z4AwmzGV2fgzyck7sCvy8cwNqeJpY` | public |
 | weforge-method | `rad:z2LuffJQq988nTwt4xePkdaD8kpYE` | public |
 | weforge-explorer | `rad:zfDzx7HXQQjT1x9ue1iMyHsjydQy` | public |
@@ -437,15 +442,22 @@ In weforge-commons, the home:
   deleting the repository, replacing any secret it held, and asking GitHub's
   support to purge cached views;
 - its row in the README's ADR index;
-- weforge-commons' own README section.
+- weforge-commons' own README section;
+- the members table's row for the services repository, which names it
+  `weforge-services`, and the attics table's row that names it as a
+  successor.
 
 ### The rename
 
-The city's repository's Radicle project name becomes `weforge-city`, by an
-identity update Babbie signs alone. Its Gas City name and its checkout at
-`~/cities/weforge` stay as they are. The rename lands before that
-repository's GitHub mirror is created, so its GitHub name is `weforge-city`
-from the start.
+The services repository's Radicle project name becomes `weforge-services`,
+by an identity revision Babbie proposes and a workstation accepts, with its
+description and default branch unchanged. Where its own README and its
+install script call it the weforge repository, they name it
+`weforge-services`. Its records, its `weforge` command, its crates and its
+binaries keep their names, and every other repository names it by its RID.
+The rename lands before its GitHub mirror is created, so its GitHub name is
+`weforge-services` from the start. The city's repository keeps `weforge`,
+on Radicle and on GitHub.
 
 ## Testing
 
@@ -482,13 +494,15 @@ One home, weforge-commons, with parts in other repositories by
    Babbie's list, every entry not enabled; the scan's configuration with its
    allowed fingerprints; the Nix check; the timer among Babbie's health
    conditions. Nearly all the work is here.
-3. **The city's repository:** the rename to `weforge-city`, its README
-   section, and the `github-mirrors` order, switched off.
-4. **The README section** in weforge, weforge-method, weforge-explorer,
+3. **The city's repository:** its README section, and the
+   `github-mirrors` order, switched off.
+4. **The services repository:** the rename to `weforge-services`, and its
+   README section.
+5. **The README section** in weforge-method, weforge-explorer,
    weforge-docket, weforge-internal and gazette-works, one part each, and
    gazette-craft's new README.
 
-Parts 1, 3 and 4 merge before the deploy's first push, so that no mirror
+Parts 1, 3, 4 and 5 merge before the deploy's first push, so that no mirror
 ever shows a README without its notice. Part 2 merges before the deploy.
 
 ## The deploy
@@ -527,7 +541,7 @@ in this order:
    - stopping the timer brings the Mayor the order's mail within twenty
      minutes, and starting it again leaves the next report silent.
 8. When the adoption arc's task reports that the seed holds the city: the
-   operator runs `ops mirror setup weforge-city`, by the liaison as in step
+   operator runs `ops mirror setup weforge`, by the liaison as in step
    2; then enable it, deploy, and prove its `main` equals Babbie's. The
    deploy waits for that task, and the change completes only after it.
 
@@ -545,8 +559,9 @@ The change is complete when the deploy's proofs hold, and:
   still read it until the workers' no-root gate lands;
 - a mirror that falls behind or fails, or a stopped service, reaches the
   Mayor by the order's mail;
-- the city's repository is named `weforge-city` on Radicle and on GitHub,
-  and no two WeForge repositories share a name.
+- the city's repository is named `weforge` and the services repository
+  `weforge-services`, on Radicle and on GitHub, and no two WeForge
+  repositories share a name.
 
 ## Findings filed apart
 

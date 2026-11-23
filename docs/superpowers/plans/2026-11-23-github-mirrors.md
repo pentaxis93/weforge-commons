@@ -1,11 +1,12 @@
 # github-mirrors: implementation plan
 
 Date: 2026-11-23. Status: planned by the hand the Mayor charged on
-2026-11-23, from the approved spec, and revised from its outside review
-([The review's round](#the-reviews-round)).
+2026-11-23, from the approved spec, revised from its outside review
+([The review's round](#the-reviews-round)), and carrying the operator's
+decision on the repositories' names, as the spec does.
 Slug: `github-mirrors`.
 Home: weforge-commons, with parts in weforge-infra, the city's repository,
-weforge, weforge-method, weforge-explorer, weforge-docket, weforge-internal,
+weforge-services, weforge-method, weforge-explorer, weforge-docket, weforge-internal,
 gazette-works and gazette-craft.
 
 **Spec:** `docs/superpowers/specs/2026-11-23-github-mirrors-design.md`
@@ -49,7 +50,7 @@ NixOS modules, git and gitleaks run as child processes through
 | 1 | weforge-commons | yes | a build, derived and slung |
 | 2 | weforge-infra | yes | a build, derived and slung |
 | 3 | the city's repository (`rad:zBHqhkM1cFioJbwsVithywp6wLVx`) | the city's own (HQ) | a hand in the city's scope |
-| 4 | weforge (`rad:zyT4ocmuv2yx1aT2B9CQVwtVoFzr`) | no | a hand in the city's scope |
+| 4 | weforge-services (`rad:zyT4ocmuv2yx1aT2B9CQVwtVoFzr`) | no | a hand in the city's scope |
 | 5 | weforge-method | yes | a hand in the city's scope |
 | 6 | weforge-explorer | yes | a hand in the city's scope |
 | 7 | weforge-docket | no | a hand in the city's scope |
@@ -61,9 +62,8 @@ weforge-method and weforge-explorer are rigs, but parts 5 and 6 are a
 README section each. A build's convoy for a paragraph costs more than it
 saves, so they go to the hand that carries the other README parts. One
 hand can carry parts 3 to 10 in turn, one patch per repository, each merged
-by its own repository's rule. `derive` must not be run on parts 3 and 4.
-The city's rig is named `weforge`, which is also the services repository's
-name, so `derive --part 4` would find the city's rig.
+by its own repository's rule. `derive` is not run on parts 3 to 10, which
+are hand parts.
 
 ## The order, and what restarts Babbie
 
@@ -79,7 +79,7 @@ nothing that turns a mirror on is in Babbie's configuration (Decision 1).
 
 | After | What is live | Restarts |
 | --- | --- | --- |
-| Parts 1, 3–10 merged | the ADR; the README notices; the city repository's new name and its order, switched off. Nothing on GitHub | none: no part changes a machine |
+| Parts 1, 3–10 merged | the ADR; the README notices; the services repository's new name; the city's order, switched off. Nothing on GitHub | none: no part changes a machine |
 | Part 2 merged; D1's fingerprints, if any, merged | nothing yet: Babbie runs the old configuration | none |
 | D2, the metal-1 deploy | the account, the keys (made at boot), the unit and its timer, the status file, `github-mirrors` on Babbie's path. Every mirror is `awaiting setup`, and nothing is pushed | Babbie once, and the other guests that carry `ops` once |
 | D4, D5, D7, the operator's setups | each set-up mirror pushed within ten minutes, then kept current every minute | none |
@@ -669,38 +669,24 @@ these needs a deploy of `metal-1`.
 Verify: the full `tests/run` passes. The fixture with weforge-infra's
 storage fails `guest-policy` with a message that names the bind.
 
-### Part 3: the city's repository, its name, its notice and its order
+### Part 3: the city's repository, its notice and its order
 
 Repository `rad:zBHqhkM1cFioJbwsVithywp6wLVx`, the city's, worked by a hand
-in the city's scope. The rename is the Mayor's call of 2026-11-23. The part
-merges before D7. The part is done when its patch is on the city's `main`
-and the identity's name reads `weforge-city`.
+in the city's scope. Its name stays `weforge`, on Radicle and on GitHub. The
+part merges before D7. The part is done when its patch is on the city's
+`main`.
 
 **Requirements**
 
-1. The identity's project name is `weforge-city`, by `rad id update`,
-   which Babbie signs alone (threshold 1), with the description and
-   default branch unchanged.
-2. The README gains the spec's notice with the Explorer page. The page is
-   live once the seed holds the city, which comes before D7.
-3. `orders/github-mirrors.toml` runs the report every five minutes, and
+1. The README gains the spec's notice with the Explorer page, naming its
+   mirror `https://github.com/pentaxis93/weforge`. The page is live once
+   the seed holds the city, which comes before D7.
+2. `orders/github-mirrors.toml` runs the report every five minutes, and
    does nothing unless `WEFORGE_GITHUB_MIRRORS` is `on`.
 
-#### Task 3.1: the rename
+#### Task 3.1: the notice and the order
 
-**Covers:** 1
-
-- [ ] **Step 1: Read the payload with `rad inspect rad:zBHqhkM1cFioJbwsVithywp6wLVx --payload`.**
-- [ ] **Step 2: Run `rad id update --title "Rename the city's repository weforge-city" --payload xyz.radicle.project name '"weforge-city"' --repo rad:zBHqhkM1cFioJbwsVithywp6wLVx`.**
-- [ ] **Step 3: Read the payload again: the name is `weforge-city`, and the rest is as Step 1 read it.**
-
-Verify: `rad inspect rad:zBHqhkM1cFioJbwsVithywp6wLVx --payload` shows
-`"name": "weforge-city"`, and no other WeForge repository carries that
-name.
-
-#### Task 3.2: the notice and the order
-
-**Covers:** 2, 3
+**Covers:** 1, 2
 
 **Files:**
 - Modify: `README.md`
@@ -738,34 +724,61 @@ by the watchdog (weforge-method's ADR 0035).
 
 - [ ] **Step 1: Write the README section and the order.**
 - [ ] **Step 2: Check that `gc order list` names `github-mirrors`.**
-- [ ] **Step 3: Commit and merge by the city's rule, subject `Name the city's repository weforge-city on GitHub, and watch its mirrors`.**
+- [ ] **Step 3: Commit and merge by the city's rule, subject `Say where the city's source is, and watch its GitHub mirrors`.**
 
-Verify: `gc order list` shows `github-mirrors`, and its script run with the
-switch unset ends 0 and sends nothing.
+Verify: the README's section names `github.com/pentaxis93/weforge`;
+`gc order list` shows `github-mirrors`, and its script run with the switch
+unset ends 0 and sends nothing.
 
-### Part 4: weforge, its notice
+### Part 4: weforge-services, its name and its notice
 
-Repository weforge (`rad:zyT4ocmuv2yx1aT2B9CQVwtVoFzr`), worked by a hand.
-It merges before D5. The part is done when its patch is on `main`.
+Repository `rad:zyT4ocmuv2yx1aT2B9CQVwtVoFzr`, the client and seed services
+repository, worked by a hand. Its Radicle project name becomes
+`weforge-services`, by the operator's decision of 2026-11-23. Its delegates
+are Babbie, Mani and Oreb, and an identity revision is accepted by a
+majority of them, so Babbie proposes the rename and a workstation accepts
+it. The `weforge` command, its crates and its binaries keep their names. It
+merges before D5. The part is done when its patch is on `main`, the
+identity's name reads `weforge-services`, and weforge-commons' tables name
+it so.
 
 **Requirements**
 
-1. The README gains the spec's notice with its Explorer page.
+1. The identity's project name is `weforge-services`, with its description,
+   default branch and canonical-refs rule unchanged.
+2. The README gains the spec's notice with its Explorer page, naming its
+   mirror `https://github.com/pentaxis93/weforge-services`. Where the README
+   and `release/install.sh` call it the weforge repository, they name it
+   `weforge-services`. Its records keep their text.
+3. weforge-commons' members table names it `weforge-services`, and so does
+   the attics table where it names it as a successor.
 
-#### Task 4.1: the notice
+#### Task 4.1: the rename to weforge-services, and the notice
 
-**Covers:** 1
+**Covers:** 1, 2, 3
 
-- [ ] **Step 1: Add the `## Source` section to `README.md`.**
-- [ ] **Step 2: Run the checks its `AGENTS.md` names, under the Global Constraint on heavy work.**
-- [ ] **Step 3: Commit, and merge by its rule.**
+**Files:**
+- Modify: `README.md`, `release/install.sh`
+- Modify, in weforge-commons: `README.md`
 
-Verify: `README.md` on `main` carries the section with
-`rad:zyT4ocmuv2yx1aT2B9CQVwtVoFzr` and its Explorer page.
+- [ ] **Step 1: Read the payload with `rad inspect rad:zyT4ocmuv2yx1aT2B9CQVwtVoFzr --payload`.**
+- [ ] **Step 2: Run `rad id update --title "Rename the services repository weforge-services" --payload xyz.radicle.project name '"weforge-services"' --repo rad:zyT4ocmuv2yx1aT2B9CQVwtVoFzr`, and ask the Mayor for a workstation's acceptance of the revision it names.**
+- [ ] **Step 3: Read the payload again: the name is `weforge-services`, and the rest is as Step 1 read it.**
+- [ ] **Step 4: Add the `## Source` section to `README.md`, and name the repository `weforge-services` where the README and the install script call it the weforge repository.**
+- [ ] **Step 5: Run the checks its `AGENTS.md` names, under the Global Constraint on heavy work.**
+- [ ] **Step 6: Commit, and merge by its rule.**
+- [ ] **Step 7: In weforge-commons, name it `weforge-services` in the members and attics tables, and merge by that repository's rule.**
+
+Verify: `rad inspect rad:zyT4ocmuv2yx1aT2B9CQVwtVoFzr --payload` shows
+`"name": "weforge-services"`, and no other WeForge repository carries that
+name. `README.md` on `main` carries the section with
+`rad:zyT4ocmuv2yx1aT2B9CQVwtVoFzr`, its Explorer page and
+`github.com/pentaxis93/weforge-services`. weforge-commons' README names it
+`weforge-services`.
 
 ### Part 5: weforge-method, its notice
 
-As Part 4, for weforge-method (`rad:z2LuffJQq988nTwt4xePkdaD8kpYE`),
+As Part 4's notice, for weforge-method (`rad:z2LuffJQq988nTwt4xePkdaD8kpYE`),
 worked by a hand. It merges before D5.
 
 **Requirements**
@@ -785,7 +798,7 @@ page.
 
 ### Part 6: weforge-explorer, its notice
 
-As Part 4, for weforge-explorer (`rad:zfDzx7HXQQjT1x9ue1iMyHsjydQy`),
+As Part 4's notice, for weforge-explorer (`rad:zfDzx7HXQQjT1x9ue1iMyHsjydQy`),
 worked by a hand. It merges before D5. Its workflows stay as they are,
 since Actions is off on its mirror.
 
@@ -806,7 +819,7 @@ page.
 
 ### Part 7: weforge-docket, its notice
 
-As Part 4, for weforge-docket (`rad:z4De6Hp2tRvKbzFq85uyybQucNnii`),
+As Part 4's notice, for weforge-docket (`rad:z4De6Hp2tRvKbzFq85uyybQucNnii`),
 worked by a hand. It merges before D4, since weforge-docket is mirrored
 first.
 
@@ -827,7 +840,7 @@ page.
 
 ### Part 8: weforge-internal, its notice
 
-As Part 4, for weforge-internal (`rad:z3dAKigw9d31yebBYECBqDH7nDHEc`),
+As Part 4's notice, for weforge-internal (`rad:z3dAKigw9d31yebBYECBqDH7nDHEc`),
 worked by a hand. It merges before D5. Its section leaves out the clause
 that names the Explorer page.
 
@@ -848,7 +861,7 @@ Explorer link.
 
 ### Part 9: gazette-works, its notice
 
-As Part 4, for gazette-works (`rad:z3uwKPq1r8VKRzdvFBNmyJbBouZUW`),
+As Part 4's notice, for gazette-works (`rad:z3uwKPq1r8VKRzdvFBNmyJbBouZUW`),
 worked by a hand. It merges before D5.
 
 **Requirements**
@@ -964,7 +977,7 @@ awaiting setup, and nothing is pushed. Within ten minutes of the setup:
 
 ### D5: the other seven but the city, by the operator's hand
 
-As D4, for weforge, weforge-commons, weforge-method, weforge-explorer,
+As D4, for weforge-services, weforge-commons, weforge-method, weforge-explorer,
 weforge-internal, gazette-works and gazette-craft, in one setup and one
 check. Then prove:
 
@@ -1003,10 +1016,10 @@ tells the liaison beforehand so that the operator is not alarmed.
 ### D7: the city's mirror, last
 
 Blocked by the adoption arc's seeding task. That task runs, before the seed
-takes the city, `github-mirrors scan weforge-city --storage
+takes the city, `github-mirrors scan weforge --storage
 ~/.radicle/storage` with the binary and configuration installed at D2. Once
 the seed holds the city, the Mayor sends the liaison the setup for
-`weforge-city` as in D4; the setup itself refuses while the seed does not
+`weforge` as in D4; the setup itself refuses while the seed does not
 hold it. Its push is proved as D4's. The change is complete after this
 task, with the spec's Completion checked against the deploy's record.
 
@@ -1017,11 +1030,11 @@ task, with the spec's Completion checked against the deploy's record.
 | The service, the account, the binds, the opening, `safe.directory`, the assertion, the host keys | Tasks 2.2, 2.3, 2.7, 2.8 |
 | The credential, the keys unit, `LoadCredential`, no backup | Tasks 2.7, 2.8; Decision 3 |
 | The program's steps 1 to 6 | Tasks 2.1–2.4 |
-| The status file, the report, the order, `--notify`, the dedup key, the switch | Tasks 2.5, 3.2; D6 |
+| The status file, the report, the order, `--notify`, the dedup key, the switch | Tasks 2.5, 3.1; D6 |
 | The GitHub side, `--check`, the procedures, the residual | Task 2.6, Part 1, Task 2.8 |
 | The README notice, gazette-craft's README, the city's link | Parts 1, 3–10 |
-| The records | Part 1 |
-| The rename | Task 3.1 |
+| The records | Part 1; Task 4.1 for the members and attics tables |
+| The rename | Task 4.1 |
 | Testing | Tasks 2.1–2.8 |
 | The deploy and its proofs, the staged first push, the city last | D1–D7; Decision 1 |
 | `ops mirror scan` for the seeding task | Task 2.1; D1; D7 |
