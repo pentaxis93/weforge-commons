@@ -20,6 +20,18 @@ patch here; the repository's delegates accept it.
 [ADR 0006](docs/adr/0006-ecosystem-decisions-are-public-in-weforge-commons.md)
 records why the record is public.
 
+## Source
+
+This repository's source is on Radicle, at
+`rad:z4AwmzGV2fgzyck7sCvy8cwNqeJpY`; read it at
+<https://weforge.build/nodes/seed.weforge.build/rad:z4AwmzGV2fgzyck7sCvy8cwNqeJpY>.
+GitHub holds a read-only mirror of its main branch and tags at
+<https://github.com/pentaxis93/weforge-commons>. GitHub is not the forge this
+repository is developed with: it takes no issues or pull requests. Propose a
+change, or report a problem, with a patch or an issue on Radicle.
+[ADR 0036](docs/adr/0036-radicle-is-weforge-s-only-source-and-github-holds-read-only-mirrors-of-its-live-repositories.md)
+records the rule.
+
 ## Members
 
 A member is a Radicle repository WeForge's delegates own in which agents do
@@ -81,6 +93,7 @@ title states the decision, and the status says whether the record still binds.
 
 | ADR | Title | Status |
 | --- | --- | --- |
+| [0036](docs/adr/0036-radicle-is-weforge-s-only-source-and-github-holds-read-only-mirrors-of-its-live-repositories.md) | Radicle is WeForge's only source, and GitHub holds read-only mirrors of its live repositories | Accepted |
 | [0035](docs/adr/0035-a-website-s-repository-is-named-by-its-domain.md) | A website's repository is named by its domain | Accepted |
 | [0034](docs/adr/0034-a-build-ends-at-its-reviewed-proposal-where-its-owner-merges-and-the-forge-is-the-record-of-the-owner-s-verdict.md) | A build ends at its reviewed proposal where its owner merges, and the forge is the record of the owner's verdict | Proposed |
 | [0033](docs/adr/0033-the-factory-signs-as-itself-on-every-forge-and-on-github-it-is-an-app-its-owner-registers-and-installs.md) | The factory signs as itself on every forge, and on GitHub it is an App its owner registers and installs | Proposed |

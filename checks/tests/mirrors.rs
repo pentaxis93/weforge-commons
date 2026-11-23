@@ -1,0 +1,180 @@
+use regex::Regex;
+use weforge_commons_checks::{OrFail, first_word, read, root, sections};
+
+const RECORD: &str = "docs/adr/0036-radicle-is-weforge-s-only-source-and-github-holds-read-only-mirrors-of-its-live-repositories.md";
+
+/// The nine repositories mirrored, each with its GitHub name and its RID.
+const MIRRORS: [(&str, &str); 9] = [
+    ("weforge-city", "rad:zBHqhkM1cFioJbwsVithywp6wLVx"),
+    ("weforge-hub", "rad:zyT4ocmuv2yx1aT2B9CQVwtVoFzr"),
+    ("weforge-commons", "rad:z4AwmzGV2fgzyck7sCvy8cwNqeJpY"),
+    ("weforge-method", "rad:z2LuffJQq988nTwt4xePkdaD8kpYE"),
+    ("weforge-explorer", "rad:zfDzx7HXQQjT1x9ue1iMyHsjydQy"),
+    ("weforge-docket", "rad:z4De6Hp2tRvKbzFq85uyybQucNnii"),
+    ("weforge-internal", "rad:z3dAKigw9d31yebBYECBqDH7nDHEc"),
+    ("gazette-works", "rad:z3uwKPq1r8VKRzdvFBNmyJbBouZUW"),
+    ("gazette-craft", "rad:zHJVYL5q3WW7umfLXAab65pLEB5a"),
+];
+
+/// The record's text with each run of whitespace folded to one space, so that a phrase or a
+/// command wrapped across lines still counts.
+fn record() -> String {
+    let text = read(&root(), RECORD).or_fail();
+    text.split_whitespace().collect::<Vec<_>>().join(" ")
+}
+
+/// The record's text with the paragraph kept, for the checks that read its structure.
+fn record_lines() -> String {
+    read(&root(), RECORD).or_fail()
+}
+
+#[test]
+fn the_record_is_titled_dated_and_accepted() {
+    let text = record_lines();
+    assert_eq!(
+        text.lines().next(),
+        Some(
+            "# 36. Radicle is WeForge's only source, and GitHub holds read-only mirrors of its live repositories"
+        )
+    );
+    assert!(
+        text.lines().any(|line| line == "Date: 2026-11-23"),
+        "{RECORD}: 'Date: 2026-11-23' is missing"
+    );
+    let status = sections(&text, "## ")
+        .into_iter()
+        .find(|(heading, _)| heading == "Status")
+        .map(|(_, lines)| first_word(&lines));
+    assert_eq!(status.as_deref(), Some("Accepted"));
+}
+
+#[test]
+fn the_record_names_the_nine_mirrors_with_their_rids() {
+    let text = record();
+    for (name, rid) in MIRRORS {
+        assert!(
+            text.contains(name),
+            "{RECORD}: the mirror {name} is missing"
+        );
+        assert!(
+            text.contains(rid),
+            "{RECORD}: the RID of {name}, {rid}, is missing"
+        );
+    }
+}
+
+#[test]
+fn the_record_names_the_six_left_out() {
+    let text = record();
+    for left_out in [
+        "attics",
+        "original database archive",
+        "pages proof",
+        "tesserine-gazette",
+        "weforge-weforge-ops",
+        "weforge-infra",
+    ] {
+        assert!(
+            text.contains(left_out),
+            "{RECORD}: the repository left out, {left_out}, is missing"
+        );
+    }
+}
+
+#[test]
+fn the_record_states_both_limits_of_the_credential() {
+    let text = record();
+    assert!(
+        text.contains("sudo") && text.contains("no-root gate"),
+        "{RECORD}: the limit that a session escalating with sudo can read the keys is missing"
+    );
+    assert!(
+        text.contains("snapshots") && text.contains("retention"),
+        "{RECORD}: the limit that the host's local snapshots hold the keys is missing"
+    );
+}
+
+#[test]
+fn the_record_gives_the_four_procedures_as_commands() {
+    let text = record();
+    for command in [
+        "bin/nix build .#github-mirrors-list",
+        "bin/ops mirror setup --list result <name>",
+        "bin/ops mirror setup --check --list result <name>",
+        "sudo rm /var/lib/github-mirrors-keys/<name>",
+        "sudo systemctl start github-mirrors-keys.service",
+        "bin/ops mirror setup --replace-key <name>",
+        "sudo touch /var/lib/github-mirrors/hold/<name>",
+        "sudo rm /var/lib/github-mirrors/hold/<name>",
+        "gh repo delete pentaxis93/<name> --yes",
+        "A forced `main` recalls nothing",
+    ] {
+        assert!(
+            text.contains(command),
+            "{RECORD}: the procedure's step {command:?} is missing"
+        );
+    }
+    assert!(
+        text.contains("By hand:"),
+        "{RECORD}: a step without a command must be marked as a step by hand"
+    );
+}
+
+#[test]
+fn the_setup_enables_a_mirror_and_no_switch_follows_it() {
+    let text = record();
+    assert!(
+        text.contains("the operator's setup is what enables it"),
+        "{RECORD}: the record must say that the setup enables the mirror"
+    );
+    assert!(
+        !text.contains("enabled last") && !text.contains("entry enabled"),
+        "{RECORD}: the record must not end a procedure with a separate switch"
+    );
+}
+
+#[test]
+fn the_record_holds_no_host_address_and_no_key() {
+    let text = record_lines();
+    for (what, pattern) in [
+        ("an IPv4 address", r"\b\d{1,3}(\.\d{1,3}){3}\b"),
+        ("a private key", r"-----BEGIN"),
+        ("a public key", r"ssh-(ed25519|rsa) AAAA"),
+        ("a GitHub token", r"\b(ghp_|github_pat_)"),
+    ] {
+        assert!(
+            !Regex::new(pattern).unwrap().is_match(&text),
+            "{RECORD}: holds {what}"
+        );
+    }
+}
+
+#[test]
+fn the_readme_says_where_the_source_is_before_it_lists_the_members() {
+    let readme = read(&root(), "README.md").or_fail();
+    let headings: Vec<String> = sections(&readme, "## ")
+        .into_iter()
+        .map(|(heading, _)| heading)
+        .collect();
+    let source = headings.iter().position(|heading| heading == "Source");
+    let members = headings.iter().position(|heading| heading == "Members");
+    assert!(
+        source.is_some() && source < members,
+        "README.md: '## Source' must come before '## Members', got {headings:?}"
+    );
+    let notice = sections(&readme, "## ")
+        .into_iter()
+        .find(|(heading, _)| heading == "Source")
+        .map(|(_, lines)| lines.join(" "))
+        .unwrap_or_default();
+    for needed in [
+        "rad:z4AwmzGV2fgzyck7sCvy8cwNqeJpY",
+        "https://weforge.build/nodes/seed.weforge.build/rad:z4AwmzGV2fgzyck7sCvy8cwNqeJpY",
+        "https://github.com/pentaxis93/weforge-commons",
+    ] {
+        assert!(
+            notice.contains(needed),
+            "README.md: the '## Source' notice is missing {needed}"
+        );
+    }
+}

@@ -1,0 +1,175 @@
+# 36. Radicle is WeForge's only source, and GitHub holds read-only mirrors of its live repositories
+
+Date: 2026-11-23
+
+## Status
+
+Accepted
+
+## Context
+
+The operator plans in a project of the Claude app. The project reads GitHub
+and does not read Radicle, so it cannot read WeForge's code or documents,
+which live on Radicle. Planning is then done without what is true.
+
+Each live WeForge repository is therefore given a read-only mirror on GitHub,
+kept current from Radicle with no hand involved. The decisions below are the
+operator's of 2026-11-22, as [ADR 0035](0035-a-website-s-repository-is-named-by-its-domain.md)'s
+were, and the mechanism that carries them out is the approved design of the
+`github-mirrors` change.
+
+## Decision
+
+Radicle stays WeForge's only source. GitHub holds a mirror of each live
+repository's `main` branch and tags, and nothing is accepted there.
+
+The operator's decisions, with their reasons:
+
+- **One way only.** Each GitHub repository says in its README that it is a
+  mirror and where its source is. Nothing is accepted on GitHub: no issues,
+  no pull requests, no wiki. No path leads from GitHub back to Radicle.
+  Reason: no person or agent should ever work in the wrong place.
+- **A narrow credential of the mirror's own**, reaching only the mirror
+  repositories, and not the account-wide token that `gh` holds on Babbie.
+  Reason: proper security practice from here on.
+- **Each mirror keeps its Radicle visibility.** Reason: the Claude app reads
+  private GitHub repositories, and these hold nothing secret.
+- **A mirror updates whenever its repository's `main` moves**, by any merge
+  or tag. The operator left the mechanism to the city.
+- **No two WeForge repositories share a name**, on Radicle and on GitHub
+  alike, at any point. The names are those of
+  [ADR 0024](0024-weforge-s-repositories-are-arranged-by-offer-and-the-factory-is-one-repository.md):
+  the factory, the software WeForge distributes, takes `weforge`; the city's
+  repository takes `weforge-city`; and the services repository, the Hub's
+  code, takes `weforge-hub`. Reason, the operator's: there are three things
+  called WeForge, not two. Each mirror is created under its final name, and
+  `weforge` stays free on both forges for the factory, whose rename is not
+  this record's.
+- **WeForge on GitHub is under the operator's own account**, a public step
+  the operator accepts. Only WeForge's repositories are mirrored; the
+  operator's personal repositories are not.
+
+The nine repositories mirrored, each under the name its Radicle project
+bears, with the visibility it has on Radicle:
+
+| GitHub name | RID | Visibility |
+| --- | --- | --- |
+| weforge-city | `rad:zBHqhkM1cFioJbwsVithywp6wLVx` | public |
+| weforge-hub | `rad:zyT4ocmuv2yx1aT2B9CQVwtVoFzr` | public |
+| weforge-commons | `rad:z4AwmzGV2fgzyck7sCvy8cwNqeJpY` | public |
+| weforge-method | `rad:z2LuffJQq988nTwt4xePkdaD8kpYE` | public |
+| weforge-explorer | `rad:zfDzx7HXQQjT1x9ue1iMyHsjydQy` | public |
+| weforge-docket | `rad:z4De6Hp2tRvKbzFq85uyybQucNnii` | public |
+| weforge-internal | `rad:z3dAKigw9d31yebBYECBqDH7nDHEc` | private |
+| gazette-works | `rad:z3uwKPq1r8VKRzdvFBNmyJbBouZUW` | public |
+| gazette-craft | `rad:zHJVYL5q3WW7umfLXAab65pLEB5a` | public |
+
+The city's mirror waits for the city's repository to be seeded.
+
+Six are left out, by the operator's list: the attics, the original database
+archive, the pages proof, tesserine-gazette, weforge-weforge-ops and
+weforge-infra. The list mirrors the live repositories, and these are not on
+it. weforge-infra is left out for a reason of its own: it holds the hosts'
+encrypted secrets, a push cannot be recalled, and planning rarely needs it.
+The operator may add it later by a decision of their own.
+
+A repository is added to the list, or taken off it, only by the operator's
+decision, which amends this record and Babbie's list together. The list is
+kept here because weforge-infra, which carries it out, is private and the
+planning project cannot read it.
+
+## Consequences
+
+**The rule is one-way.** Radicle is where a change is proposed, reviewed and
+merged. Each mirror's README carries a `## Source` section that gives the
+repository's RID, its Explorer page where it has one, and its mirror's
+address, and says that GitHub is not the forge the repository is developed
+with. This repository's README carries it from this record on. GitHub cannot
+turn off comments on commits in a public repository, so the notice also
+covers that: nothing reads them.
+
+**A credential per mirror, held on Babbie apart from the workers.** Each
+mirror has its own deploy key, with write access to that one repository and
+no other. A key is made on Babbie, written straight into the place the
+mirror's service reads it from, and kept nowhere else: not in
+weforge-infra's vault, in which a session on Babbie could decrypt it, and not
+in a backup. A lost key is replaced and none is restored. No key is printed
+or put in a log, a bead, mail or a command line. The credential has two
+limits, stated plainly:
+
+- Until the release's gate that the factory's workers hold no root, the
+  no-root gate, lands, an agent session that escalates with sudo can read the
+  keys. Without escalating, none can. The credential is out of every agent
+  session's reach only once that gate lands, and this record does not claim
+  it sooner.
+- Babbie's local snapshots hold the keys for their retention, since a
+  snapshot copies the directory the keys rest in. A key that a snapshot
+  holds is not recalled by replacing the key, and stays readable until that
+  snapshot expires.
+
+**Every push is scanned first.** Before the mirror pushes any commit or tag
+that GitHub does not yet hold, it scans them for secrets. On the first push
+that is the whole history. A finding holds that repository: nothing of it is
+pushed, and the report names the commit, the file and the rule, never the
+value. A hold is released only by a reviewed change to the scan's
+configuration.
+
+**A mirror that falls behind reaches the Mayor.** A mirror that is behind or
+failing for more than fifteen minutes, or a service that has stopped, is
+mailed to the Mayor by name, so that a mirror that looks current to the
+planning project, which reads GitHub alone, is known to be behind to the
+operator and the Mayor.
+
+**The procedures** give each step as a command, or, where a step has no
+command, as a step by hand, marked so. `<name>` is the repository's name. A
+command that begins with `bin/` runs in weforge-infra's checkout on Oreb or
+Mani; one that begins with `sudo` runs on Babbie.
+
+- **A mirror added.** There is no switch to turn a mirror on: the operator's
+  setup is what enables it. The deploy puts every listed repository in
+  Babbie's configuration, a repository never pushed is awaiting setup and is
+  tried every ten minutes, and it is pushed at the first run its key is
+  allowed.
+  1. By hand: add its entry to the list in `weforge.githubMirrors` and
+     merge the change in weforge-infra by that repository's rule.
+  2. By hand: deploy `metal-1`, as weforge-infra's operations document
+     says. The deploy runs the keys unit, which makes the key.
+  3. By hand: copy `/var/lib/github-mirrors-public/<name>.pub` into
+     weforge-infra as `os/guest/babbie/github-mirrors/<name>.pub` and merge
+     it. Babbie reads none of it, so no deploy follows.
+  4. In a checkout at that merge:
+     `bin/nix build .#github-mirrors-list`, then
+     `bin/ops mirror setup --list result <name>`, which creates the
+     repository, turns off its issues, pull requests and Actions, and adds
+     the key.
+  5. `bin/ops mirror setup --check --list result <name>`, which changes
+     nothing and ends 1 when a setting or the deploy key differs.
+- **A key replaced.**
+  1. `sudo rm /var/lib/github-mirrors-keys/<name>`
+  2. `sudo systemctl start github-mirrors-keys.service`, which makes the
+     key again and never overwrites one.
+  3. By hand: copy the new
+     `/var/lib/github-mirrors-public/<name>.pub` into weforge-infra as
+     `os/guest/babbie/github-mirrors/<name>.pub` and merge it.
+  4. In a checkout at that merge: `bin/ops mirror setup --replace-key <name>`,
+     which swaps that repository's deploy key and touches nothing else.
+- **A mirror stopped.** `sudo touch /var/lib/github-mirrors/hold/<name>`. A
+  mirror with a hold file is not pushed and is reported as held.
+  `sudo rm /var/lib/github-mirrors/hold/<name>` releases it.
+- **A recall.** A push cannot be recalled, since forks, caches and objects
+  reachable by their hash outlive a forced `main`. What reached GitHub by
+  mistake is met in this order:
+  1. `sudo touch /var/lib/github-mirrors/hold/<name>`, so that nothing more
+     is pushed.
+  2. `gh repo delete pentaxis93/<name> --yes`, deleting the repository.
+  3. By hand: replace any secret the repository held, in the place that
+     holds it.
+  4. By hand: ask GitHub's support, through its contact form, to purge the
+     cached views of the repository.
+
+  A forced `main` recalls nothing.
+
+Services written for the mirror are Rust, as
+[ADR 0014](0014-weforge-writes-its-programs-in-rust.md) requires, and the
+change that builds them is a part in each repository the change touches, as
+[ADR 0003](0003-one-home-repository-per-change.md) sets out.
