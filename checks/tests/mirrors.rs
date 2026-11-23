@@ -103,7 +103,7 @@ fn the_record_gives_the_four_procedures_as_commands() {
         "bin/ops mirror setup --check --list result <name>",
         "sudo rm /var/lib/github-mirrors-keys/<name>",
         "sudo systemctl start github-mirrors-keys.service",
-        "bin/ops mirror setup --replace-key <name>",
+        "bin/ops mirror setup --replace-key --list result <name>",
         "sudo touch /var/lib/github-mirrors/hold/<name>",
         "sudo rm /var/lib/github-mirrors/hold/<name>",
         "gh repo delete pentaxis93/<name> --yes",
@@ -118,6 +118,29 @@ fn the_record_gives_the_four_procedures_as_commands() {
         text.contains("By hand:"),
         "{RECORD}: a step without a command must be marked as a step by hand"
     );
+}
+
+#[test]
+fn the_key_replacement_supplies_its_own_list() {
+    let text = record();
+    let start = text
+        .find("- **A key replaced.**")
+        .unwrap_or_else(|| panic!("{RECORD}: the key replacement procedure is missing"));
+    let end = text[start..]
+        .find("- **A mirror stopped.**")
+        .map(|offset| start + offset)
+        .unwrap_or_else(|| panic!("{RECORD}: the procedure after the key replacement is missing"));
+    let procedure = &text[start..end];
+    for command in [
+        "bin/nix build .#github-mirrors-list",
+        "bin/ops mirror setup --replace-key --list result <name>",
+    ] {
+        assert!(
+            procedure.contains(command),
+            "{RECORD}: the key replacement must give {command:?} itself, since it \
+             cannot rely on the procedure for a mirror added"
+        );
+    }
 }
 
 #[test]

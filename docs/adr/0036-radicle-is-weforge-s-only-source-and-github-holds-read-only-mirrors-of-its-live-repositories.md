@@ -151,8 +151,9 @@ Mani; one that begins with `sudo` runs on Babbie.
   3. By hand: copy the new
      `/var/lib/github-mirrors-public/<name>.pub` into weforge-infra as
      `os/guest/babbie/github-mirrors/<name>.pub` and merge it.
-  4. In a checkout at that merge: `bin/ops mirror setup --replace-key <name>`,
-     which swaps that repository's deploy key and touches nothing else.
+  4. In a checkout at that merge: `bin/nix build .#github-mirrors-list`,
+     then `bin/ops mirror setup --replace-key --list result <name>`, which
+     swaps that repository's deploy key and touches nothing else.
 - **A mirror stopped.** `sudo touch /var/lib/github-mirrors/hold/<name>`. A
   mirror with a hold file is not pushed and is reported as held.
   `sudo rm /var/lib/github-mirrors/hold/<name>` releases it.
