@@ -4,9 +4,9 @@ Date: 2026-11-23. Status: designed in an envoy brainstorm, with the liaison
 in the operator's chair answering from the operator's decisions, and revised
 after an outside review. Approved by the liaison as envoy on 2026-11-23,
 under the operator's standing decision of 2026-11-19 on envoy-spec approval.
-The order of the city's mirror after its seeding, a fact from the Mayor, and
-the operator's decision on the repositories' names were written in after that
-approval. Home: weforge-commons, because
+The order of the city's mirror after its seeding, a fact from the Mayor, the
+operator's decision on the repositories' names and the Mayor's call on when
+the services repository is renamed were written in after that approval. Home: weforge-commons, because
 the rule that Radicle is the only source and GitHub only mirrors it binds
 every WeForge repository. Slug: `github-mirrors`. This spec is kept in
 weforge-commons on the branch `github-mirrors`.
@@ -44,14 +44,21 @@ the epic's brief, with their reasons:
   cannot be recalled, and planning rarely needs it; the operator may add it
   later by a decision of their own.
 - **No two WeForge repositories share a name**, on Radicle and on GitHub
-  alike. The city's repository and the client and seed services repository
-  were both named `weforge`. The operator decided on 2026-11-23 that the
-  city's repository keeps `weforge` and the services repository becomes
-  `weforge-services`. Reason, the operator's: the city is WeForge, as Chicago
-  is called Chicago, and a services department of it carries the qualified
-  name. The `weforge` command, its crates and its binaries keep their names.
-  The rename lands with this change, and the city's mirror waits for
-  its seeding.
+  alike, at any point. The names are those of weforge-commons'
+  [ADR 0024](../../adr/0024-weforge-s-repositories-are-arranged-by-offer-and-the-factory-is-one-repository.md),
+  as the operator decided on 2026-11-23: the factory, the software WeForge
+  distributes, takes `weforge`; the city's repository takes `weforge-city`;
+  and the client and seed services repository, the Hub's code, takes
+  `weforge-hub`. Reason, the operator's: there are three things called
+  WeForge, not two. The distributable software carries the plain name, the
+  city is the directory that holds its rigs and its definition, and the
+  services are the Hub's. The `weforge` command, its crates and its binaries
+  keep their names. The city's repository is `weforge-city`, and the
+  services repository becomes `weforge-hub` with this change, ahead of the
+  factory's rename (the Mayor's call of 2026-11-23, which ADR 0024's order
+  carries). Each mirror is then created under its final name, and `weforge`
+  stands free on both forges for the factory, whose rename is not this
+  change's. The city's mirror waits for its seeding.
 - **WeForge on GitHub under the operator's own account** is a public step the
   operator accepts.
 - **Only WeForge's repositories.** The operator's personal repositories are
@@ -127,11 +134,12 @@ the epic's brief, with their reasons:
   and Oreb. An identity revision is accepted by a majority of its delegates,
   whatever the threshold its canonical refs use, so Babbie and one
   workstation sign the rename.
-- **The namespace.** None of the nine names, `weforge` and `weforge-services`
-  among them, exists on the operator's GitHub account, private and archived
-  repositories included. The near names are weforge-adapter-trial, which is
-  live, and weforge-ops, weforge-strategy, original-weforge-database-archive
-  and babbie-ops-weforge-forgejo, which are archived.
+- **The namespace.** None of the nine names, `weforge-city` and
+  `weforge-hub` among them, exists on the operator's GitHub account, private
+  and archived repositories included, and neither does `weforge`. The near
+  names are weforge-adapter-trial, which is live, and weforge-ops,
+  weforge-strategy, original-weforge-database-archive and
+  babbie-ops-weforge-forgejo, which are archived.
 - **Storage modes.** Babbie's node writes most objects readable by all, but
   each pack it fetches from another node readable by itself alone, as
   weforge-infra's `open-storage.nix` says. 322 storage files are mode 0600,
@@ -207,8 +215,8 @@ project name, under the operator's account:
 
 | GitHub name | RID | Visibility |
 | --- | --- | --- |
-| weforge | `rad:zBHqhkM1cFioJbwsVithywp6wLVx` | public |
-| weforge-services | `rad:zyT4ocmuv2yx1aT2B9CQVwtVoFzr` | public |
+| weforge-city | `rad:zBHqhkM1cFioJbwsVithywp6wLVx` | public |
+| weforge-hub | `rad:zyT4ocmuv2yx1aT2B9CQVwtVoFzr` | public |
 | weforge-commons | `rad:z4AwmzGV2fgzyck7sCvy8cwNqeJpY` | public |
 | weforge-method | `rad:z2LuffJQq988nTwt4xePkdaD8kpYE` | public |
 | weforge-explorer | `rad:zfDzx7HXQQjT1x9ue1iMyHsjydQy` | public |
@@ -444,20 +452,22 @@ In weforge-commons, the home:
 - its row in the README's ADR index;
 - weforge-commons' own README section;
 - the members table's row for the services repository, which names it
-  `weforge-services`, and the attics table's row that names it as a
-  successor.
+  `weforge-hub`, and the attics table's row that names it as a successor;
+- ADR 0024's order, which renames the Hub's code with this change, ahead of
+  the factory's rename; its status stays as it is.
 
 ### The rename
 
-The services repository's Radicle project name becomes `weforge-services`,
-by an identity revision Babbie proposes and a workstation accepts, with its
-description and default branch unchanged. Where its own README and its
-install script call it the weforge repository, they name it
-`weforge-services`. Its records, its `weforge` command, its crates and its
+The city's repository's Radicle project name is `weforge-city`, by an
+identity revision of its two delegates. The services repository's becomes
+`weforge-hub`, by an identity revision Babbie proposes and a workstation
+accepts, with its description and default branch unchanged. Where its own
+README and its install script call it the weforge repository, they name it
+`weforge-hub`. Its records, its `weforge` command, its crates and its
 binaries keep their names, and every other repository names it by its RID.
-The rename lands before its GitHub mirror is created, so its GitHub name is
-`weforge-services` from the start. The city's repository keeps `weforge`,
-on Radicle and on GitHub.
+Each rename lands before its GitHub mirror is created, so each GitHub name
+is final from the start, and no WeForge repository carries `weforge` until
+the factory takes it.
 
 ## Testing
 
@@ -496,7 +506,7 @@ One home, weforge-commons, with parts in other repositories by
    conditions. Nearly all the work is here.
 3. **The city's repository:** its README section, and the
    `github-mirrors` order, switched off.
-4. **The services repository:** the rename to `weforge-services`, and its
+4. **The services repository:** the rename to `weforge-hub`, and its
    README section.
 5. **The README section** in weforge-method, weforge-explorer,
    weforge-docket, weforge-internal and gazette-works, one part each, and
@@ -541,7 +551,7 @@ in this order:
    - stopping the timer brings the Mayor the order's mail within twenty
      minutes, and starting it again leaves the next report silent.
 8. When the adoption arc's task reports that the seed holds the city: the
-   operator runs `ops mirror setup weforge`, by the liaison as in step
+   operator runs `ops mirror setup weforge-city`, by the liaison as in step
    2; then enable it, deploy, and prove its `main` equals Babbie's. The
    deploy waits for that task, and the change completes only after it.
 
@@ -559,8 +569,8 @@ The change is complete when the deploy's proofs hold, and:
   still read it until the workers' no-root gate lands;
 - a mirror that falls behind or fails, or a stopped service, reaches the
   Mayor by the order's mail;
-- the city's repository is named `weforge` and the services repository
-  `weforge-services`, on Radicle and on GitHub, and no two WeForge
+- the city's repository is named `weforge-city` and the services
+  repository `weforge-hub`, on Radicle and on GitHub, and no two WeForge
   repositories share a name.
 
 ## Findings filed apart

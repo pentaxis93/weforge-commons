@@ -69,8 +69,8 @@ then takes the name `weforge`.
 
 **The Hub's code** is the repository called `weforge` today, with the
 registry, the observatory, the seed's crates and the interface contracts,
-and weforge-explorer. The first takes the name `weforge-hub` at the moment
-the factory's repository takes `weforge`.
+and weforge-explorer. The first takes the name `weforge-hub` ahead of the
+factory's rename, so that the name `weforge` stands free for it.
 
 **Operations** are weforge-infra, which declares WeForge's hosts;
 weforge-internal; this repository; and WeForge's own city, whose repository
@@ -94,8 +94,12 @@ definition and the template are built in the factory's repository,
 pentaxis93-nix-config loses the modules that built Babbie's factory, and
 weforge-infra stops pinning the factory through it.
 
-The names change in one later feature, the one that moves the `weforge`
-command. Until then the README's tables keep today's names.
+The city's repository and the Hub's code take their names with the feature
+`github-mirrors`, which mirrors them to GitHub, so that each mirror is made
+under its final name and no two repositories share a name on either forge.
+The factory's repository takes `weforge` in a later feature, the one that
+moves the `weforge` command. The README's tables name each repository as it
+stands.
 
 The README's members, retired and deleted lists change with the features
 that carry each move out: the city and gazette-craft join the members,
@@ -110,5 +114,7 @@ Whether the Hub's services ever join the factory's repository is not
 decided here.
 
 The cost taken is that the name `weforge` moves to another repository ID
-for the fourth time, and that until the rename the factory's repository
-carries a name that describes one of its parts.
+for the fourth time, that until its rename the factory's repository carries
+a name that describes one of its parts, and that from the Hub's rename to
+the factory's the `weforge` command lives in a repository named for the
+Hub.
