@@ -92,7 +92,8 @@ the epic's brief, with their reasons:
 
 - Nothing on GitHub is created, changed or pushed by a design or planning
   session. The repositories are created, and their settings set, by the
-  operator at their own terminal. The first push is the deploy's.
+  deploy's setup, which a session runs on Oreb with the operator's own `gh`
+  login there. The first push is the deploy's.
 - No secret reaches GitHub. A scan of a history runs on Babbie, and its
   findings are written without the secret's value.
 - The mirror's program is Rust ([ADR 0014](../../adr/0014-weforge-writes-its-programs-in-rust.md)).
@@ -296,7 +297,8 @@ each repository, independently, it:
 2. reads the visibility in the identity's `embeds/radicle.json` and refuses
    to push when it differs from the configured visibility. A Radicle
    repository made private thus stops reaching a public mirror, and the
-   operator changes the GitHub repository and the configuration by hand;
+   GitHub repository and the configuration change only by the operator's
+   decision;
 3. reads the canonical `refs/heads/main` and `refs/tags/*`;
 4. when they differ from what it last pushed, scans every commit and tag
    that GitHub does not yet hold with gitleaks (a tool WeForge runs and does
@@ -369,16 +371,23 @@ What covers what:
 - Babbie's health conditions gain one condition: the timer is active. A
   deploy that disables the timer thus shows there as well.
 
-### The GitHub side, by the operator's hand
+### The GitHub side, set up on Oreb
 
-`ops mirror setup <name>…` is a second command in weforge-infra. The
-operator runs it at their own terminal on one of their workstations, Mani or
-Oreb, from a weforge-infra checkout at the merged commit (`nix run
-.#ops -- mirror setup …`), with their own `gh` login. ADR 0033 removes that
-login from Babbie's workers' account. Nothing else on the change's path uses
-it. The setup reads each repository's name, visibility, description and
-public key from that checkout's configuration of Babbie. For each repository
-named, it:
+`ops mirror setup <name>…` is a second command in weforge-infra. A session
+on Babbie runs it on Oreb, over SSH (`ssh oreb`), from a weforge-infra
+checkout there at the merged commit (`bin/ops mirror setup …`), with the
+operator's own `gh` login, which is on Oreb. The login is used where it is.
+A session reaches it only by running the setup on Oreb, and nothing of it is
+copied to Babbie, since ADR 0033 takes the operator's login off the account
+Babbie's workers run as. Nothing else on the change's path uses it. Creating
+the mirrors is the owner's one-off act on their own account, which the
+session does for them; the factory's own GitHub work goes through its App,
+as ADR 0033 has it. The operator's hand is kept for what only they can do:
+should the login on Oreb lapse or need an unlock, logging in again or
+unlocking it is theirs, since only they receive its code, and the session
+then runs the setup. The setup reads each
+repository's name, visibility, description and public key from that
+checkout's configuration of Babbie. For each repository named, it:
 
 - refuses if the name already exists on the account, and reuses none;
 - creates the repository with its Radicle visibility, and a description of
@@ -393,11 +402,11 @@ named, it:
 
 `ops mirror setup --check` changes nothing. It reports each listed repository
 whose settings differ from these, or whose deploy key is not the committed
-one, so that the deploy can prove the settings, and the operator can rerun
-it at any time. If GitHub refuses to turn pull requests off, the setup stops
-and the deploy brings it back to the liaison rather than leave them open:
-"nothing accepted on GitHub" is the operator's decision. The setup never
-prints a key.
+one, so that the deploy can prove the settings, and a session can rerun it
+on Oreb at any time. If GitHub refuses to turn pull requests off, the setup
+stops and the deploy brings it back to the liaison rather than leave them
+open: "nothing accepted on GitHub" is the operator's decision. The setup
+never prints a key.
 
 Two procedures follow from it, and the ADR records them:
 
@@ -523,10 +532,9 @@ in this order:
 
 1. Deploy Babbie with the service, every entry not enabled. The keys unit
    makes the nine keys; commit their public halves.
-2. Send the setup run to the liaison, who puts it to the operator. The
-   operator runs `ops mirror setup` for the eight names other than the
-   city's, then `ops mirror setup --check`, which must report each of them
-   as set.
+2. On Oreb, as "The GitHub side" says, run `ops mirror setup` for the
+   eight names other than the city's, then `ops mirror setup --check`,
+   which must report each of them as set.
 3. Run `ops mirror scan` for each of the eight. A finding is judged without
    its value, and stops that repository until it is allowed by a reviewed
    change to the scan's configuration, or found to be a credential and taken
@@ -550,10 +558,10 @@ in this order:
    - a merge to a listed `main` reaches GitHub within two minutes;
    - stopping the timer brings the Mayor the order's mail within twenty
      minutes, and starting it again leaves the next report silent.
-8. When the adoption arc's task reports that the seed holds the city: the
-   operator runs `ops mirror setup weforge-city`, by the liaison as in step
-   2; then enable it, deploy, and prove its `main` equals Babbie's. The
-   deploy waits for that task, and the change completes only after it.
+8. When the adoption arc's task reports that the seed holds the city: run
+   `ops mirror setup weforge-city` on Oreb, as in step 2; then enable it,
+   deploy, and prove its `main` equals Babbie's. The deploy waits for that
+   task, and the change completes only after it.
 
 ## Completion
 

@@ -32,9 +32,10 @@ that falls behind is mailed to the Mayor.
 **Architecture:** weforge-infra's `ops` crate gains a binary,
 `github-mirrors`, with three commands: `run` for the timer, `report` for
 the order, and `scan` for the deploy and the seeding task. The `ops` binary
-gains `mirror setup`, which the operator runs at a workstation through
-`bin/ops`. A new mixin declares the account, the keys unit, the unit, its
-binds and its timer, and Babbie's configuration lists the nine.
+gains `mirror setup`, which a session runs on Oreb over SSH through
+`bin/ops`, with the operator's own `gh` login there. A new mixin declares
+the account, the keys unit, the unit, its binds and its timer, and Babbie's
+configuration lists the nine.
 weforge-commons records the decision, the city gains an order, and each
 repository's README gains its notice.
 
@@ -83,7 +84,7 @@ nothing that turns a mirror on is in Babbie's configuration (Decision 1).
 | Parts 1, 3–10 merged | the ADR; the README notices; the services repository's new name; the city's order, switched off. Nothing on GitHub | none: no part changes a machine |
 | Part 2 merged; D1's fingerprints, if any, merged | nothing yet: Babbie runs the old configuration | none |
 | D2, the metal-1 deploy | the account, the keys (made at boot), the unit and its timer, the status file, `github-mirrors` on Babbie's path. Every mirror is `awaiting setup`, and nothing is pushed | Babbie once, and the other guests that carry `ops` once |
-| D4, D5, D7, the operator's setups | each set-up mirror pushed within ten minutes, then kept current every minute | none |
+| D4, D5, D7, the setups on Oreb | each set-up mirror pushed within ten minutes, then kept current every minute | none |
 | D6, the order switched on | the Mayor's mail when a mirror is behind | none: a city configuration change |
 
 Three things would each need another `metal-1` deploy, and so another
@@ -98,7 +99,9 @@ None of these is planned. Each comes to the Mayor when it happens.
 ## Global Constraints
 
 - Nothing is created, changed or pushed on GitHub but by the deploy's
-  tasks, and the repositories only by the operator's setup.
+  tasks, and the repositories only by the setup.
+- The operator's `gh` login is used on Oreb alone, where it is. Nothing of
+  it is copied to Babbie, and no output that shows it is copied back.
 - No key, token, ping URL or secret value is printed, logged, committed or
   written into a bead, mail or record. A scan's finding is named by commit,
   file, rule and line, never by its value.
@@ -115,7 +118,7 @@ None of these is planned. Each comes to the Mayor when it happens.
 
 ## Decisions this plan makes
 
-1. **The operator's setup turns a mirror on, not a switch in Babbie's
+1. **The setup turns a mirror on, not a switch in Babbie's
    configuration.** The spec gives each entry an `enabled` switch, so that
    the deploy can turn the mirrors on one at a time. Each turn would be a
    deploy of `metal-1`, and so a restart of Babbie: three restarts where
@@ -123,8 +126,8 @@ None of these is planned. Each comes to the Mayor when it happens.
    configuration from D2. A repository never pushed is `awaiting setup`. It
    is tried every ten minutes, so that unregistered keys do not knock at
    GitHub every minute, and it becomes live at the first push its key is
-   allowed. The operator's setup, which creates the repository and adds its
-   key, is the act that enables it.
+   allowed. The setup, which creates the repository and adds its key, is
+   the act that enables it.
 
    The staged order of the spec's deploy stands, gated by the setups:
    D4 before D5 before D7. The guards the switch gave are kept by other
@@ -142,7 +145,7 @@ None of these is planned. Each comes to the Mayor when it happens.
 2. **The commands' names.** The spec names `ops mirror run`, `report` and
    `scan`. They are one binary of the `ops` crate, `github-mirrors`, with the
    commands `run`, `report` and `scan`, installed on Babbie as `follow` is.
-   `ops mirror setup` stays a command of `ops`. The operator runs it with
+   `ops mirror setup` stays a command of `ops`. It runs as
    `bin/ops mirror setup`, which, like `bin/ops backup mirror`, starts `ops`
    without the Bitwarden step. The mixin's option is `weforge.githubMirrors`,
    the spec's `weforge.mirrors` renamed so that it names what it mirrors to.
@@ -531,7 +534,7 @@ Tests, each written to fail first: `all_current_ends_0`, `awaiting_setup_is_list
 
 Verify: the seven tests pass under `tests/run --check ops`.
 
-#### Task 2.6: the operator's setup
+#### Task 2.6: the setup
 
 **Covers:** 6
 
@@ -960,11 +963,16 @@ into weforge-infra at `os/guest/babbie/github-mirrors/<name>.pub`, in a
 patch merged by its rule. Babbie reads none of them, so the patch needs no
 deploy.
 
-### D4: the first mirror, by the operator's hand
+### D4: the first mirror, its setup run by a session on Oreb
 
-The Mayor sends the liaison the setup for weforge-docket alone, and the
-liaison puts it to the operator. On Mani or Oreb, in weforge-infra at D3's
-merged commit, the operator runs:
+The session that holds this task, on Babbie, runs the setup for
+weforge-docket alone on Oreb, over SSH (`ssh oreb`). There, in Oreb's
+weforge-infra checkout at D3's merged commit, with the operator's own `gh`
+login that Oreb holds, it first runs `gh auth status`, reading its exit
+status alone, to see that the login answers. If it does not, the session
+asks the operator, through the liaison, to log in again or unlock the login
+on Oreb, the one step only they can take, since only they receive its code.
+Then it runs:
 
 ```sh
 bin/nix build .#github-mirrors-list
@@ -972,18 +980,18 @@ bin/ops mirror setup --list result weforge-docket
 bin/ops mirror setup --check --list result weforge-docket
 ```
 
-While it waits, the deploy holds open, the service keeps weforge-docket
-awaiting setup, and nothing is pushed. Within ten minutes of the setup:
+Until the setup runs, the service keeps weforge-docket awaiting setup, and
+nothing is pushed. Within ten minutes of the setup:
 - weforge-docket's `main` on GitHub equals Babbie's;
 - its README shows the notice;
 - the check ends 0;
 - `github-mirrors report` shows it live.
 
-### D5: the other seven but the city, by the operator's hand
+### D5: the other seven but the city, set up by a session on Oreb
 
-As D4, for weforge-hub, weforge-commons, weforge-method, weforge-explorer,
-weforge-internal, gazette-works and gazette-craft, in one setup and one
-check. Then prove:
+As D4, on Oreb, for weforge-hub, weforge-commons, weforge-method,
+weforge-explorer, weforge-internal, gazette-works and gazette-craft, in one
+setup and one check. Then prove:
 
 - each mirror's `main` and tags equal Babbie's canonical refs;
 - weforge-explorer's push carried its seven workflow files. If GitHub
@@ -1017,15 +1025,15 @@ Babbie's health condition for those minutes, so `babbie-healthy` goes down
 and the wake sweep mails the Mayor of it. The Mayor expects that mail, and
 tells the liaison beforehand so that the operator is not alarmed.
 
-### D7: the city's mirror, last
+### D7: the city's mirror, last, its setup run by a session on Oreb
 
 Blocked by the adoption arc's seeding task. That task runs, before the seed
 takes the city, `github-mirrors scan weforge-city --storage
 ~/.radicle/storage` with the binary and configuration installed at D2. Once
-the seed holds the city, the Mayor sends the liaison the setup for
-`weforge-city` as in D4; the setup itself refuses while the seed does not
-hold it. Its push is proved as D4's. The change is complete after this
-task, with the spec's Completion checked against the deploy's record.
+the seed holds the city, the session that holds this task runs the setup
+for `weforge-city` on Oreb as in D4; the setup itself refuses while the seed
+does not hold it. Its push is proved as D4's. The change is complete after
+this task, with the spec's Completion checked against the deploy's record.
 
 ## Self-check against the spec
 
@@ -1062,7 +1070,7 @@ draft's form also parsed under `derive --dry-run`.
 4. **Fingerprints belong in `.gitleaksignore`**, not in the configuration.
    Checked against gitleaks 8.30.1's `--gitleaks-ignore-path`. Taken, with
    a test that a DID's extracted secret matches the allow list.
-5. **The operator's commands would fail.** `nix run .#ops` finds no
+5. **The setup's commands would fail.** `nix run .#ops` finds no
    `mainProgram`, D4's check named every repository, `--list` was not
    passed, and `Cmd` clears the environment `gh`'s login may need. Checked:
    `bin/ops` already starts `backup mirror` without Bitwarden. Taken:
