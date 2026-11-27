@@ -147,7 +147,7 @@ fn the_key_replacement_supplies_its_own_list() {
 fn the_setup_enables_a_mirror_and_no_switch_follows_it() {
     let text = record();
     assert!(
-        text.contains("the setup is what enables it"),
+        text.contains("the operator's setup is what enables it"),
         "{RECORD}: the record must say that the setup enables the mirror"
     );
     assert!(

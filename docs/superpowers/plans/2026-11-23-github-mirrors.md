@@ -32,9 +32,9 @@ that falls behind is mailed to the Mayor.
 **Architecture:** weforge-infra's `ops` crate gains a binary,
 `github-mirrors`, with three commands: `run` for the timer, `report` for
 the order, and `scan` for the deploy and the seeding task. The `ops` binary
-gains `mirror setup`, which a session runs on Oreb over SSH through
-`bin/ops`, with the operator's own `gh` login there. A new mixin declares
-the account, the keys unit, the unit, its binds and its timer, and Babbie's
+gains `mirror setup`, which the operator runs by hand at a workstation
+through `bin/ops`, with their own `gh` login. A new mixin declares the
+account, the keys unit, the unit, its binds and its timer, and Babbie's
 configuration lists the nine.
 weforge-commons records the decision, the city gains an order, and each
 repository's README gains its notice.
@@ -72,9 +72,12 @@ are hand parts.
 Babbie's configuration reaches it by a deploy of `metal-1`. That deploy
 restarts Babbie, and every session with it, whenever Babbie's closure
 changes, and a change under `ops/` also restarts every other guest that
-carries an `ops` program (weforge-infra's `docs/operations.md`). The Mayor
-runs such a deploy from Oreb or Mani, at a seam of the builds, and finishes
-it as that document says.
+carries an `ops` program (weforge-infra's `docs/operations.md`). Such a
+deploy runs on Oreb or Mani by the operator's hand, since no session logs
+into those machines: at a seam of the builds, the Mayor escalates it as a
+proposal that waits, with the commands for the operator to copy, as
+weforge-method's `docs/delivery.md` says, and finishes it as weforge-infra's
+document says once Babbie is back.
 
 The work plans **one** restart, Deploy task D2. That is possible because
 nothing that turns a mirror on is in Babbie's configuration (Decision 1).
@@ -84,7 +87,7 @@ nothing that turns a mirror on is in Babbie's configuration (Decision 1).
 | Parts 1, 3–10 merged | the ADR; the README notices; the services repository's new name; the city's order, switched off. Nothing on GitHub | none: no part changes a machine |
 | Part 2 merged; D1's fingerprints, if any, merged | nothing yet: Babbie runs the old configuration | none |
 | D2, the metal-1 deploy | the account, the keys (made at boot), the unit and its timer, the status file, `github-mirrors` on Babbie's path. Every mirror is `awaiting setup`, and nothing is pushed | Babbie once, and the other guests that carry `ops` once |
-| D4, D5, D7, the setups on Oreb | each set-up mirror pushed within ten minutes, then kept current every minute | none |
+| D4, D5, D7, the operator's setups | each set-up mirror pushed within ten minutes, then kept current every minute | none |
 | D6, the order switched on | the Mayor's mail when a mirror is behind | none: a city configuration change |
 
 Three things would each need another `metal-1` deploy, and so another
@@ -99,9 +102,10 @@ None of these is planned. Each comes to the Mayor when it happens.
 ## Global Constraints
 
 - Nothing is created, changed or pushed on GitHub but by the deploy's
-  tasks, and the repositories only by the setup.
-- The operator's `gh` login is used on Oreb alone, where it is. Nothing of
-  it is copied to Babbie, and no output that shows it is copied back.
+  tasks, and the repositories only by the operator's setup.
+- The operator's `gh` login is used at their own workstation, by their own
+  hand. Nothing of it reaches Babbie, and no session logs into the
+  workstations.
 - No key, token, ping URL or secret value is printed, logged, committed or
   written into a bead, mail or record. A scan's finding is named by commit,
   file, rule and line, never by its value.
@@ -945,10 +949,12 @@ the seed takes it.
 
 ### D2: the metal-1 deploy
 
-The Mayor deploys `metal-1` from Oreb or Mani. The commit deployed is the
-tip of weforge-infra's `main` that carries Part 2 and D1's fingerprints,
-after its full `tests/run`. The deploy is finished as weforge-infra's
-operations document says. **This is the change's one planned restart of
+The operator deploys `metal-1` from Oreb or Mani by their own hand, on the
+Mayor's proposal that waits, with the commands to copy, as "The order, and
+what restarts Babbie" says. The commit deployed is the tip of
+weforge-infra's `main` that carries Part 2 and D1's fingerprints, after its
+full `tests/run`. The deploy is finished as weforge-infra's operations
+document says. **This is the change's one planned restart of
 Babbie.** Then, on Babbie:
 
 - the nine `.pub` files are in `/var/lib/github-mirrors-public/`, and no
@@ -963,16 +969,13 @@ into weforge-infra at `os/guest/babbie/github-mirrors/<name>.pub`, in a
 patch merged by its rule. Babbie reads none of them, so the patch needs no
 deploy.
 
-### D4: the first mirror, its setup run by a session on Oreb
+### D4: the first mirror, by the operator's hand
 
-The session that holds this task, on Babbie, runs the setup for
-weforge-docket alone on Oreb, over SSH (`ssh oreb`). There, in Oreb's
-weforge-infra checkout at D3's merged commit, with the operator's own `gh`
-login that Oreb holds, it first runs `gh auth status`, reading its exit
-status alone, to see that the login answers. If it does not, the session
-asks the operator, through the liaison, to log in again or unlock the login
-on Oreb, the one step only they can take, since only they receive its code.
-Then it runs:
+The setup is a one-off act on the operator's own account, so it is theirs.
+The Mayor sends the liaison the setup for weforge-docket alone, and the
+liaison puts it to the operator. On Mani or Oreb, in weforge-infra at D3's
+merged commit, with their own `gh` login, which never reaches Babbie, the
+operator runs:
 
 ```sh
 bin/nix build .#github-mirrors-list
@@ -980,18 +983,21 @@ bin/ops mirror setup --list result weforge-docket
 bin/ops mirror setup --check --list result weforge-docket
 ```
 
-Until the setup runs, the service keeps weforge-docket awaiting setup, and
-nothing is pushed. Within ten minutes of the setup:
+Until the operator runs it, the service keeps weforge-docket awaiting
+setup, and nothing is pushed. The operator tells the liaison the check's
+exit status; the Mayor proves the rest from Babbie, with
+`github-mirrors report` and the public mirror read over HTTPS without a
+login. Within ten minutes of the setup:
 - weforge-docket's `main` on GitHub equals Babbie's;
 - its README shows the notice;
 - the check ends 0;
 - `github-mirrors report` shows it live.
 
-### D5: the other seven but the city, set up by a session on Oreb
+### D5: the other seven but the city, by the operator's hand
 
-As D4, on Oreb, for weforge-hub, weforge-commons, weforge-method,
-weforge-explorer, weforge-internal, gazette-works and gazette-craft, in one
-setup and one check. Then prove:
+As D4, for weforge-hub, weforge-commons, weforge-method, weforge-explorer,
+weforge-internal, gazette-works and gazette-craft, in one setup and one
+check. Then prove:
 
 - each mirror's `main` and tags equal Babbie's canonical refs;
 - weforge-explorer's push carried its seven workflow files. If GitHub
@@ -1025,15 +1031,16 @@ Babbie's health condition for those minutes, so `babbie-healthy` goes down
 and the wake sweep mails the Mayor of it. The Mayor expects that mail, and
 tells the liaison beforehand so that the operator is not alarmed.
 
-### D7: the city's mirror, last, its setup run by a session on Oreb
+### D7: the city's mirror, last, by the operator's hand
 
 Blocked by the adoption arc's seeding task. That task runs, before the seed
 takes the city, `github-mirrors scan weforge-city --storage
 ~/.radicle/storage` with the binary and configuration installed at D2. Once
-the seed holds the city, the session that holds this task runs the setup
-for `weforge-city` on Oreb as in D4; the setup itself refuses while the seed
-does not hold it. Its push is proved as D4's. The change is complete after
-this task, with the spec's Completion checked against the deploy's record.
+the seed holds the city, the Mayor sends the liaison the setup for
+`weforge-city`, and the operator runs it as in D4; the setup itself refuses
+while the seed does not hold it. Its push is proved as D4's. The change is
+complete after this task, with the spec's Completion checked against the
+deploy's record.
 
 ## Self-check against the spec
 

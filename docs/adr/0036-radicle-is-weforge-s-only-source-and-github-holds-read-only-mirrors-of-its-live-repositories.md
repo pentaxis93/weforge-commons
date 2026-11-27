@@ -122,17 +122,17 @@ operator and the Mayor.
 
 **The procedures** give each step as a command, or, where a step has no
 command, as a step by hand, marked so. `<name>` is the repository's name. A
-command that begins with `bin/` or `gh` runs on Oreb, which a session on
-Babbie reaches over SSH, with the operator's own `gh` login there, which is
-never copied to Babbie; a `bin/` command runs in weforge-infra's checkout
-there. Should that login lapse, logging in again on Oreb is the operator's,
-since only they receive its code. One that begins with `sudo` runs on
-Babbie.
+command that begins with `bin/` or `gh` is the operator's, run by their own
+hand at one of their workstations, Mani or Oreb, with their own `gh` login,
+which never reaches Babbie; a `bin/` command runs in weforge-infra's
+checkout there. No session logs into those workstations. One that begins
+with `sudo` runs on Babbie.
 
-- **A mirror added.** There is no switch to turn a mirror on: the setup is
-  what enables it. The deploy puts every listed repository in Babbie's
-  configuration, a repository never pushed is awaiting setup and is tried
-  every ten minutes, and it is pushed at the first run its key is allowed.
+- **A mirror added.** There is no switch to turn a mirror on: the
+  operator's setup is what enables it. The deploy puts every listed
+  repository in Babbie's configuration, a repository never pushed is
+  awaiting setup and is tried every ten minutes, and it is pushed at the
+  first run its key is allowed.
   1. By hand: add its entry to the list in `weforge.githubMirrors` and
      merge the change in weforge-infra by that repository's rule.
   2. By hand: deploy `metal-1`, as weforge-infra's operations document
