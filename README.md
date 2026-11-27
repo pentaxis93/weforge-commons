@@ -93,6 +93,7 @@ title states the decision, and the status says whether the record still binds.
 
 | ADR | Title | Status |
 | --- | --- | --- |
+| [0037](docs/adr/0037-the-operator-s-public-text-is-in-american-english.md) | The operator's public text is in American English | Accepted |
 | [0036](docs/adr/0036-radicle-is-weforge-s-only-source-and-github-holds-read-only-mirrors-of-its-live-repositories.md) | Radicle is WeForge's only source, and GitHub holds read-only mirrors of its live repositories | Accepted |
 | [0035](docs/adr/0035-a-website-s-repository-is-named-by-its-domain.md) | A website's repository is named by its domain | Accepted |
 | [0034](docs/adr/0034-a-build-ends-at-its-reviewed-proposal-where-its-owner-merges-and-the-forge-is-the-record-of-the-owner-s-verdict.md) | A build ends at its reviewed proposal where its owner merges, and the forge is the record of the owner's verdict | Proposed |

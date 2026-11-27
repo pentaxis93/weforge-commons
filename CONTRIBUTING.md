@@ -388,6 +388,16 @@ Pages addresses are unaffected. The name is separate from the label the
 repository may claim on Pages, which cannot hold a dot, and a copy of the
 repository on another forge keeps the name it has there.
 
+## Spelling
+
+Public text in a WeForge repository is in American English: documents,
+READMEs, sites and the messages a program prints, as
+[ADR 0037](docs/adr/0037-the-operator-s-public-text-is-in-american-english.md)
+decides. New text is written that way from now on. Existing text in British
+spelling is corrected when a change touches it, and no change is made only to
+sweep it. The rule concerns spelling only; a project's own decisions on
+register still stand.
+
 ## Continuous integration
 
 WeForge CI runs a repository's Ambient plan on every push to its default
