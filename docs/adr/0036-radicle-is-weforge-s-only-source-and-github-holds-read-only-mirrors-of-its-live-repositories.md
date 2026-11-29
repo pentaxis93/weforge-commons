@@ -6,6 +6,10 @@ Date: 2026-11-23
 
 Accepted
 
+Amended 2026-11-29 by [ADR 0039](0039-the-city-is-its-operator-s-and-is-named-for-them.md):
+the city's repository and its mirror on GitHub take the name
+`pentaxis93-city`.
+
 ## Context
 
 The operator plans in a project of the Claude app. The project reads GitHub

@@ -159,3 +159,48 @@ fn the_record_is_in_american_english() {
         );
     }
 }
+
+/// The text of one record's `## Status` section, with its whitespace folded.
+fn status_of(path: &str) -> (String, String) {
+    let text = read(&root(), path).or_fail();
+    let lines = sections(&text, "## ")
+        .into_iter()
+        .find(|(name, _)| name == "Status")
+        .map(|(_, lines)| lines)
+        .unwrap_or_else(|| panic!("{path}: the section '## Status' is missing"));
+    let folded = lines
+        .join(" ")
+        .split_whitespace()
+        .collect::<Vec<_>>()
+        .join(" ");
+    (first_word(&lines), folded)
+}
+
+#[test]
+fn the_two_records_it_amends_say_so_under_their_status() {
+    const AMENDMENT: &str = "Amended 2026-11-29 by \
+        [ADR 0039](0039-the-city-is-its-operator-s-and-is-named-for-them.md):";
+    for (path, first, name) in [
+        (
+            "docs/adr/0024-weforge-s-repositories-are-arranged-by-offer-and-the-factory-is-one-repository.md",
+            "Proposed",
+            "`pentaxis93-city`",
+        ),
+        (
+            "docs/adr/0036-radicle-is-weforge-s-only-source-and-github-holds-read-only-mirrors-of-its-live-repositories.md",
+            "Accepted",
+            "`pentaxis93-city`",
+        ),
+    ] {
+        let (word, status) = status_of(path);
+        assert_eq!(word, first, "{path}: the Status's first word must stay");
+        assert!(
+            status.contains(AMENDMENT),
+            "{path}: the Status lacks the line '{AMENDMENT} ...'"
+        );
+        assert!(
+            status.contains(name),
+            "{path}: the Status's amendment does not name {name}"
+        );
+    }
+}

@@ -93,6 +93,7 @@ title states the decision, and the status says whether the record still binds.
 
 | ADR | Title | Status |
 | --- | --- | --- |
+| [0039](docs/adr/0039-the-city-is-its-operator-s-and-is-named-for-them.md) | The city is its operator's and is named for them | Accepted |
 | [0038](docs/adr/0038-a-hub-release-is-the-forge-s-own-release-record.md) | A Hub release is the forge's own release record | Accepted |
 | [0037](docs/adr/0037-the-operator-s-public-text-is-in-american-english.md) | The operator's public text is in American English | Accepted |
 | [0036](docs/adr/0036-radicle-is-weforge-s-only-source-and-github-holds-read-only-mirrors-of-its-live-repositories.md) | Radicle is WeForge's only source, and GitHub holds read-only mirrors of its live repositories | Accepted |
