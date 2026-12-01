@@ -122,7 +122,7 @@ None of these is planned. Each comes to the Mayor when it happens.
 
 ## Decisions this plan makes
 
-1. **The setup turns a mirror on, not a switch in Babbie's
+1. **The operator's setup turns a mirror on, not a switch in Babbie's
    configuration.** The spec gives each entry an `enabled` switch, so that
    the deploy can turn the mirrors on one at a time. Each turn would be a
    deploy of `metal-1`, and so a restart of Babbie: three restarts where
@@ -130,8 +130,17 @@ None of these is planned. Each comes to the Mayor when it happens.
    configuration from D2. A repository never pushed is `awaiting setup`. It
    is tried every ten minutes, so that unregistered keys do not knock at
    GitHub every minute, and it becomes live at the first push its key is
-   allowed. The setup, which creates the repository and adds its key, is
-   the act that enables it.
+   allowed. The operator's setup, which creates the repository and adds its
+   key, is the act that enables it. Who runs the setup: the operator, at
+   their own workstation, as this plan was made; a session on Oreb over
+   SSH from 2026-11-26, by the operator's decision of that day for low
+   friction, when their decision of 2026-11-18, about 16:29Z, that
+   Babbie's key comes off their devices for security, was not named to
+   them, superseded the next day; the operator again from 2026-11-27, when
+   they restored the decision of 18 November after the Gazette's report.
+   The spec's
+   [The GitHub side](../specs/2026-11-23-github-mirrors-design.md#the-github-side-by-the-operators-hand)
+   keeps the record.
 
    The staged order of the spec's deploy stands, gated by the setups:
    D4 before D5 before D7. The guards the switch gave are kept by other
@@ -149,7 +158,7 @@ None of these is planned. Each comes to the Mayor when it happens.
 2. **The commands' names.** The spec names `ops mirror run`, `report` and
    `scan`. They are one binary of the `ops` crate, `github-mirrors`, with the
    commands `run`, `report` and `scan`, installed on Babbie as `follow` is.
-   `ops mirror setup` stays a command of `ops`. It runs as
+   `ops mirror setup` stays a command of `ops`. The operator runs it with
    `bin/ops mirror setup`, which, like `bin/ops backup mirror`, starts `ops`
    without the Bitwarden step. The mixin's option is `weforge.githubMirrors`,
    the spec's `weforge.mirrors` renamed so that it names what it mirrors to.
@@ -538,7 +547,7 @@ Tests, each written to fail first: `all_current_ends_0`, `awaiting_setup_is_list
 
 Verify: the seven tests pass under `tests/run --check ops`.
 
-#### Task 2.6: the setup
+#### Task 2.6: the operator's setup
 
 **Covers:** 6
 
@@ -1077,7 +1086,7 @@ draft's form also parsed under `derive --dry-run`.
 4. **Fingerprints belong in `.gitleaksignore`**, not in the configuration.
    Checked against gitleaks 8.30.1's `--gitleaks-ignore-path`. Taken, with
    a test that a DID's extracted secret matches the allow list.
-5. **The setup's commands would fail.** `nix run .#ops` finds no
+5. **The operator's commands would fail.** `nix run .#ops` finds no
    `mainProgram`, D4's check named every repository, `--list` was not
    passed, and `Cmd` clears the environment `gh`'s login may need. Checked:
    `bin/ops` already starts `backup mirror` without Bitwarden. Taken:

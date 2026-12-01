@@ -6,7 +6,9 @@ after an outside review. Approved by the liaison as envoy on 2026-11-23,
 under the operator's standing decision of 2026-11-19 on envoy-spec approval.
 The order of the city's mirror after its seeding, a fact from the Mayor, the
 operator's decision on the repositories' names and the Mayor's call on when
-the services repository is renamed were written in after that approval. Home: weforge-commons, because
+the services repository is renamed were written in after that approval, as
+was the record of who runs the setup, changed on 2026-11-26 and returned
+on 2026-11-27 ([The GitHub side](#the-github-side-by-the-operators-hand)). Home: weforge-commons, because
 the rule that Radicle is the only source and GitHub only mirrors it binds
 every WeForge repository. Slug: `github-mirrors`. This spec is kept in
 weforge-commons on the branch `github-mirrors`.
@@ -417,6 +419,22 @@ Two procedures follow from it, and the ADR records them:
 
 One residual remains: GitHub cannot turn off comments on commits in a public
 repository. The README's notice covers it; nothing reads those comments.
+
+The record of who runs the setup, in order:
+
+- 2026-11-23, as this design was approved: the operator, at their own
+  terminal on one of their workstations, with their own `gh` login.
+- 2026-11-26, about 17:35Z: a session on Babbie, on Oreb over SSH, with the
+  operator's `gh` login there, so that the login never reaches Babbie. This
+  followed the operator's decision of that day, about 16:45Z, that sessions
+  on Babbie log into the operator's own computers, given for low friction
+  (the change `low-friction`). When that decision was put to the operator,
+  their decision of 2026-11-18, about 16:29Z, that Babbie's key comes off
+  their devices for security (factory-machine's decision 4), was not named
+  to them. Superseded the next day; it no longer holds.
+- 2026-11-27, recorded about 04:24Z: after the Gazette's report of that
+  day, the operator restored their decision of 18 November, and the setup
+  returned to the operator's hand, as above (the change `key-off`).
 
 ### The README
 

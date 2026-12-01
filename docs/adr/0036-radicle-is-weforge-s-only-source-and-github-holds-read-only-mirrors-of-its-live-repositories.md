@@ -6,6 +6,20 @@ Date: 2026-11-23
 
 Accepted
 
+Its procedures were changed on 2026-11-26 by the change `low-friction`,
+under the operator's decision of that day, about 16:45Z, that sessions on
+Babbie log into the operator's own computers, given for low friction, and
+their word of about 17:35Z for this change: the procedures gave their
+`bin/` and `gh` commands to a session on Babbie, run on Oreb over SSH with
+the operator's own `gh` login there. When the decision of 16:45Z was put
+to the operator, their decision of 2026-11-18, about 16:29Z, that Babbie's
+key comes off their devices for security (factory-machine's decision 4),
+was not named to them. On
+2026-11-27, after the Gazette's report of that day, the operator restored
+the decision of 18 November, and the change `key-off` returned the
+procedures to the operator's hand. The change of 26 November is superseded
+and no longer holds.
+
 Amended 2026-11-29 by [ADR 0039](0039-the-city-is-its-operator-s-and-is-named-for-them.md):
 the city's repository and its mirror on GitHub take the name
 `pentaxis93-city`.
