@@ -24,6 +24,17 @@ Amended 2026-11-29 by [ADR 0039](0039-the-city-is-its-operator-s-and-is-named-fo
 the city's repository and its mirror on GitHub take the name
 `pentaxis93-city`.
 
+Amended 2026-12-01 by the change `sigil-craft-rig`, under the operator's
+decision of 2026-12-01, about 19:42Z, that sigil-craft's home becomes a
+private Radicle repository with its private GitHub repository as a one-way
+mirror, as weforge-internal's is. Their reason: secure private storage the
+city can work with, and the GitHub copy the hosted Gemini app reads keeps
+working. sigil-craft holds the craft of the Escape Wheel, a project of the
+operator's that the city holds as one of its rigs since ADR 0039. Its row in
+the table below is the operator's word of the same day, about 20:01Z: like
+weforge-internal's, it shows that the repository exists and nothing of its
+content.
+
 ## Context
 
 The operator plans in a project of the Claude app. The project reads GitHub
@@ -64,10 +75,11 @@ The operator's decisions, with their reasons:
   `weforge` stays free on both forges for the factory, whose rename is not
   this record's.
 - **WeForge on GitHub is under the operator's own account**, a public step
-  the operator accepts. Only WeForge's repositories are mirrored; the
-  operator's personal repositories are not.
+  the operator accepts. The list holds WeForge's live repositories and any
+  other of the operator's projects they add to it by a decision of their
+  own; the rest of their repositories are not mirrored.
 
-The nine repositories mirrored, each under the name its Radicle project
+The ten repositories mirrored, each under the name its Radicle project
 bears, with the visibility it has on Radicle:
 
 | GitHub name | RID | Visibility |
@@ -81,6 +93,7 @@ bears, with the visibility it has on Radicle:
 | weforge-internal | `rad:z3dAKigw9d31yebBYECBqDH7nDHEc` | private |
 | gazette-works | `rad:z3uwKPq1r8VKRzdvFBNmyJbBouZUW` | public |
 | gazette-craft | `rad:zHJVYL5q3WW7umfLXAab65pLEB5a` | public |
+| sigil-craft | `rad:z3Sog9utKVCh7LtJbeexN6qzijvgL` | private |
 
 The city's mirror waits for the city's repository to be seeded.
 

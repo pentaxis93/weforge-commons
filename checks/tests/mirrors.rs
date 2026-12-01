@@ -3,8 +3,8 @@ use weforge_commons_checks::{OrFail, first_word, read, root, sections};
 
 const RECORD: &str = "docs/adr/0036-radicle-is-weforge-s-only-source-and-github-holds-read-only-mirrors-of-its-live-repositories.md";
 
-/// The nine repositories mirrored, each with its GitHub name and its RID.
-const MIRRORS: [(&str, &str); 9] = [
+/// The ten repositories mirrored, each with its GitHub name and its RID.
+const MIRRORS: [(&str, &str); 10] = [
     ("weforge-city", "rad:zBHqhkM1cFioJbwsVithywp6wLVx"),
     ("weforge-hub", "rad:zyT4ocmuv2yx1aT2B9CQVwtVoFzr"),
     ("weforge-commons", "rad:z4AwmzGV2fgzyck7sCvy8cwNqeJpY"),
@@ -14,6 +14,7 @@ const MIRRORS: [(&str, &str); 9] = [
     ("weforge-internal", "rad:z3dAKigw9d31yebBYECBqDH7nDHEc"),
     ("gazette-works", "rad:z3uwKPq1r8VKRzdvFBNmyJbBouZUW"),
     ("gazette-craft", "rad:zHJVYL5q3WW7umfLXAab65pLEB5a"),
+    ("sigil-craft", "rad:z3Sog9utKVCh7LtJbeexN6qzijvgL"),
 ];
 
 /// The record's text with each run of whitespace folded to one space, so that a phrase or a
@@ -49,7 +50,7 @@ fn the_record_is_titled_dated_and_accepted() {
 }
 
 #[test]
-fn the_record_names_the_nine_mirrors_with_their_rids() {
+fn the_record_names_the_ten_mirrors_with_their_rids() {
     let text = record();
     for (name, rid) in MIRRORS {
         assert!(
