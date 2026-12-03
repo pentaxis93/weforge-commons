@@ -38,29 +38,16 @@ services in different repositories. Hosting services pair a committed file with
 an account-side link, and read files a pull request can change from the default
 or base branch only.
 
-Three passages shaped the decision:
+Three passages in the reference library shaped the decision; they are kept
+privately in
+`pentaxis93-library: citations/weforge-commons/0009-a-repository-turns-a-weforge-service-on-in-its-weforge-directory.md`:
 
-- Neal Ford, Mark Richards, Pramod Sadalage and Zhamak Dehghani, *Software
-  Architecture: The Hard Parts*, `softwarearchitecture_thehardparts.epub`,
-  sha256 `d6c2b426…`, `OEBPS/ch13.html#ch13-contracts` "Contracts" through
-  "Stamp Coupling". A structure that changes often and is used by several
-  distinct parts creates problems; contracts stay at a "need to know" level,
-  and one structure each party touches a corner of is often an accidental
-  anti-pattern. This decides one file per service over one shared manifest.
-- Max Körbächer, Andreas Grabner and Hilliary Lipsig, *Platform Engineering for
-  Architects*, 978-1-83620-359-9, `platformengineeringforarchitects.epub`,
-  sha256 `20cba576…`, `OEBPS/Text/B31164_05.xhtml#_idParaDest-140` "Providing
-  templates as Golden Paths for easier starts!" through "Software catalog".
-  Templates reach developers through a command that initializes repositories,
-  and catalogs work by parsing metadata files in those repositories. This
-  decides that `weforge init` writes the directory and that services read it
-  from the repository.
-- Ajay Chankramath, Nic Cheneweth, Bryan Oliver and Sean Alvarez, *Effective
-  Platform Engineering*, 9781633436497, `Effective_Platform_Engineering.epub`,
-  sha256 `103ef52f…`, `OEBPS/Text/chapter-6.html`, the paragraph on keeping
-  local pipelines "as dumb as possible". The repository's file says when; the
-  platform holds how. This decides that a service's file carries its switch and
-  its settings, and the service keeps how it acts.
+- One file per service over one shared manifest (library record, 1).
+- `weforge init` writes the directory, and services read it from the
+  repository (library record, 2).
+- The repository's file says when; the platform holds how. A service's file
+  carries its switch and its settings, and the service keeps how it acts
+  (library record, 3).
 
 Three shapes were considered: one file per service, with presence as the
 switch; one shared manifest with a table per service; and one file per service

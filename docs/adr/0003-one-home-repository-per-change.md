@@ -27,13 +27,14 @@ its repository was the change's centre, plan the change from there, and
 finish their own parts without anyone checking that the change as a whole was
 done.
 
-Sam Newman, *Building Microservices*, 2nd edition, "Cross-Cutting Changes",
-describes the same situation between teams. Some changes cannot be kept inside
-one service, and the team making one either submits changes to the services
-other teams own or asks those teams to make them. Newman records that
-coordinating such a change is painful and accepted as exceptional. A rule for
-WeForge's cross-cutting changes cannot make them cheap; it can make them
-coordinated, with one place that knows every part and its state.
+Published work describes the same situation between teams (library record, 1).
+Some changes cannot be kept inside one service, and the team making one either
+submits changes to the services other teams own or asks those teams to make
+them. Coordinating such a change is painful and accepted as exceptional. A rule
+for WeForge's cross-cutting changes cannot make them cheap; it can make them
+coordinated, with one place that knows every part and its state. What the
+reference library gave is kept privately in
+`pentaxis93-library: citations/weforge-commons/0003-one-home-repository-per-change.md`.
 
 ## Decision
 

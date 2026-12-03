@@ -466,37 +466,26 @@ Work in the plan, done by the session that executes it, in WeForge's store:
 
 ## Library
 
-Read in full unless stated, from the reference library, originals verified
-by SHA-256 against their cards:
+The need: how to limit and visualize work in flight, and how to keep one
+authoritative copy of each piece of planning state, for the two-slot loop and
+its door-and-record shape. The library was read in full unless stated, and the
+originals were verified by checksum against their cards; the passages cited
+are kept privately in
+`pentaxis93-library: citations/weforge-commons/2026-10-31-beads-loop-design.md`.
+The record lists no corrections to the catalogue.
 
-- Thiago Maior, *The Cloud DevOps Engineer's Guide*, 978-1-83546-167-9,
-  `clouddevopsengineersguide.epub`, sha256 `1866f693…`,
-  `EPUB/Chapter_1.xhtml#h3_28` "Kanban: Visualizing the flow of work", read
-  in full. Kanban is flow-based: visualize the workflow, limit work in
-  progress, optimize flow; explicit WIP limits "prevent bottlenecks and
-  ensure a smooth, continuous flow of work," and the method suits "teams that
-  deal with a high volume of unplanned work." Supports the two slots as an
-  explicit WIP limit and the small sessions beside them as the unplanned
-  work Kanban expects.
-- Gregor Hohpe, *The Software Architect Elevator*, 978-1-492-07754-1,
-  `softwarearchitectelevator.epub`, sha256 `5033c5d7…`,
-  `OEBPS/ch25.html` "Single Source of Truth", read in full with the
-  following "Trunk-Based Development". Version control helps "if all team
-  members look at the same version"; copies kept apart give "each person
-  their own source of truth, which is going to lead to friction in the best
-  case and lost information in the worst," and a shared document ended
-  "my version versus your version" discussions. Supports retiring the home
-  issue as a second copy of the epic's state.
-- Tanusree McCabe, *Fundamentals of Enterprise Architecture*,
-  9781098159375, `fundamentalsofenterprisearchitecture.epub`, sha256
-  `f63f8a35…`, `OEBPS/ch04.html#ch04_distribute_single_source_of_truth_…`
-  "Distribute: Single Source of Truth", read in full. One authoritative
-  source per piece of information avoids "proliferation, or having multiple
-  places to find the same information"; a contribution made elsewhere should
-  be "encouraged to contribute … to the official source of truth and link to
-  it." Supports the door-and-record shape: an issue is a contribution, the
-  bead is the record, and the bead links back.
+- Work in a flow-based method is visualized and limited in progress, and the
+  method suits a high volume of unplanned work. This supports the two slots as
+  an explicit WIP limit and the small sessions beside them as the unplanned
+  work such a method expects (library record, 1).
+- Copies kept apart give each person their own source of truth, which leads to
+  friction and lost information. This supports retiring the home issue as a
+  second copy of the epic's state (library record, 2).
+- One authoritative source per piece of information avoids multiple places to
+  find the same thing, and a contribution made elsewhere should link to the
+  source. This supports the door-and-record shape: an issue is a contribution,
+  the bead is the record, and the bead links back (library record, 3).
 
 The library has no book on issue-tracker practice or on agent task
-coordination as such; "WIP", "kanban", "triage" and "single source of truth"
-were the terms searched across cards and tables of contents.
+coordination as such; the record lists the terms searched across cards and
+tables of contents.

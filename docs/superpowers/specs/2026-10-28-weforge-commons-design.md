@@ -124,42 +124,26 @@ retires the dormant first attempt at a commons.
 ## What the library says
 
 Consulted through the `library` skill on 2026-10-28; checksums verified
-against the cards.
+against the cards. The need: whether and how an ecosystem's decision records
+and proposal route should be open to everyone, to settle where the public
+record lives and how proposals reach it. The library was read; the passages
+cited are kept privately in
+`pentaxis93-library: citations/weforge-commons/2026-10-28-weforge-commons-design.md`.
+The record lists no corrections to the catalogue.
 
-- Andrew Harmel-Law, *Facilitating Software Architecture* (9781098151867,
-  `facilitatingsoftwarearchitecture.epub`, sha256 17614a48),
-  `OEBPS/ch08.html#ch08_transparency_for_social_cohesion_and_trust_1728359502820964`,
-  "Transparency for Social Cohesion and Trust", read in full. Transparency
-  around decisions is what lets anyone influence the many small decisions
-  that drift a system, and trust is built by watching decision power
-  exercised in the open; the forum is open "so that anyone in the
-  organization can attend". Also
-  `OEBPS/ch06.html#ch06_introducing_architecture_decision_records_1728364283183110`,
-  "Introducing Architectural Decision Records", read in full: ADRs are
-  immutable and superseded rather than rewritten, and the series as a group
-  "tell[s] an essential story of a software system, steps and missteps
-  alike".
-- Tanusree McCabe, *Fundamentals of Enterprise Architecture*
-  (`fundamentalsofenterprisearchitecture.epub`, sha256 f63f8a35),
-  `OEBPS/ch04.html#ch04_distribute_transparent_to_find_1721833294243264`
-  "Distribute: Transparent to Find" and
-  `#ch04_distribute_single_source_of_truth_1721833294243290` "Distribute:
-  Single Source of Truth", both read in full. Architecture information must
-  be findable where a reader would look, "if someone has to go hunting ...
-  the information is not transparent enough"; there is one authoritative
-  source, and a copy elsewhere should be "encouraged to contribute ... to the
-  official source of truth and link to it". That is the defect the Gazette
-  found: weforge's public copy of ADR 0002 links to a source nobody outside
-  can read.
-- Sam Newman, *Building Microservices*, 2nd edition
-  (`buildingmicroservices2ndedition.epub`, sha256 b5de62e5),
-  `OEBPS/ch15.html#idm45699524963712` "Internal Open Source" with its three
-  subsections, read in full. The shape of the proposal route: core
-  committers stay the owners, anyone else "make[s] the change yourself and
-  send[s] them a pull request", and the owners accept the cost of
-  gatekeeping. Newman's caution that a service is opened to outside patches
-  once its core is stable applies: the series has five records and a settled
-  form.
+- Decisions taken in the open let anyone influence the many small decisions
+  that drift a system (library record, 1). ADRs are immutable and superseded
+  rather than rewritten, and the series as a group tells the story of the
+  system, steps and missteps alike (library record, 2).
+- Architecture information must be findable where a reader would look, and
+  there is one authoritative source that copies link to (library record, 3).
+  That is the defect the Gazette found: weforge's public copy of ADR 0002
+  links to a source nobody outside can read.
+- The shape of the proposal route: core committers stay the owners, anyone
+  else makes the change and sends a patch, and the owners accept the cost of
+  gatekeeping (library record, 4). A service is opened to outside patches once
+  its core is stable, and that applies here: the series has five records and
+  a settled form.
 
 These passages support the choice; they do not make it. The operator's
 reason is that the privacy had no purpose left.
@@ -287,9 +271,9 @@ the rest of its text untouched.
 
 Its Context tells what happened: the Gazette's report of 2026-10-28 and what
 it found; the reason ADR 0001 gave for privacy and why it does not apply to
-what the repository holds; the audit; the library passages above; and the
-alternatives, both decisions' B and C, in the Context where a reader tempted
-to reopen them will look.
+what the repository holds; the audit; the library passages above (kept in
+the private record); and the alternatives, both decisions' B and C, in the
+Context where a reader tempted to reopen them will look.
 
 Its Decision:
 

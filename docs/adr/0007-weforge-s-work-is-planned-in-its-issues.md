@@ -20,11 +20,10 @@ their private tools. WeForge is an open source project, and its work belongs
 in its issues, where anyone can read it, take it up or propose work of their
 own. How a contributor orders their own work is their own affair.
 
-The repository's ADRs follow Nygard's form. Andrew Harmel-Law, in
-*Facilitating Software Architecture*, "The ADR Lifecycle"
-(`facilitatingsoftwarearchitecture.epub`, sha256 `17614a48…`,
-`OEBPS/ch06.html#ch06_the_adr_lifecycle_1728364283186533`), describes ADRs as
-immutable: a later decision supersedes an earlier one and links back to it.
+The repository's ADRs follow Nygard's form, which makes ADRs immutable: a later
+decision supersedes an earlier one and links back to it (library record, 1).
+What the reference library gave is kept privately in
+`pentaxis93-library: citations/weforge-commons/0007-weforge-s-work-is-planned-in-its-issues.md`.
 ADR 0006 cites this principle. Removing references to the operator's own
 planning requires a limited departure from it while preserving the decisions
 and their reasoning.

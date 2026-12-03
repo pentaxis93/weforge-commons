@@ -55,26 +55,17 @@ and a plan decomposed into task beads that a worker drains one claim at a
 time, closing each with the commit in the reason. Neither tool has a
 milestone or a focus concept of its own.
 
-The decision rests on these readings, each read in full:
+The decision rests on these readings, each read in full and kept privately in
+`pentaxis93-library: citations/weforge-commons/0013-weforge-s-work-runs-on-its-beads.md`:
 
-- Thiago Maior, *The Cloud DevOps Engineer's Guide*
-  (`clouddevopsengineersguide.epub`, sha256 `1866f693…`), "Kanban: Visualizing
-  the flow of work": explicit limits on work in progress "prevent bottlenecks
-  and ensure a smooth, continuous flow of work," and the method suits "teams
-  that deal with a high volume of unplanned work." The two slots are such a
-  limit, and the small sessions beside them are the unplanned work.
-- Gregor Hohpe, *The Software Architect Elevator*
-  (`softwarearchitectelevator.epub`, sha256 `5033c5d7…`), "Single Source of
-  Truth", with the following "Trunk-Based Development": copies kept apart give
-  "each person their own source of truth, which is going to lead to friction
-  in the best case and lost information in the worst." The home issue is such
-  a copy of the epic's state.
-- Tanusree McCabe, *Fundamentals of Enterprise Architecture*
-  (`fundamentalsofenterprisearchitecture.epub`, sha256 `f63f8a35…`),
-  "Distribute: Single Source of Truth": one authoritative source per piece of
-  information avoids "multiple places to find the same information," and a
-  contribution made elsewhere should link to the official source. An issue is
-  such a contribution; the bead is the record and links back to it.
+- The two slots are a limit on work in progress, and the small sessions beside
+  them are the unplanned work (library record, 1).
+- The home issue is a second copy of the epic's state, and copies kept apart
+  lead to friction and lost information (library record, 2).
+- One authoritative source per piece of information avoids many places to find
+  the same information, and a contribution made elsewhere links to it. An issue
+  is such a contribution; the bead is the record and links back to it (library
+  record, 3).
 
 ## Decision
 

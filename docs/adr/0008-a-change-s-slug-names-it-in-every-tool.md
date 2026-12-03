@@ -25,28 +25,17 @@ reads that member's `AGENTS.md` and WeForge Method's files, not this
 repository's `CONTRIBUTING.md`, so a session naming a branch or a spec never
 met the rule.
 
-Three passages shaped the decision:
+Three passages in the reference library shaped the decision; they are kept
+privately in
+`pentaxis93-library: citations/weforge-commons/0008-a-change-s-slug-names-it-in-every-tool.md`:
 
-- Vlad Khononov, *Learning Domain-Driven Design*, 978-1-098-10013-1,
-  `learningdomain-drivendesign.epub`, sha256 `acad9f41…`,
-  `OEBPS/ch02.html#what_is_a_ubiquitous_languagequestion_m` "What Is a
-  Ubiquitous Language?" through "Consistency". Parties that must communicate
-  efficiently speak one language rather than translating, and each term has
-  one meaning. This decides that one name is used unchanged in every tool, and
-  that the name has one word for it, the slug.
-- Eben Hewitt, *Semantic Software Design*, 9781492045953,
-  `semanticsoftwaredesign.epub`, sha256 `205eef26…`,
-  `OEBPS/ch03.html#idm45593314839128` "Naming". A name says as narrowly and
-  completely as it can what its thing is, and does not false-advertise. This
-  decides that a slug names the change, not its state, its ordinal or its
-  parent.
-- Tod Golding, *Building Multi-Tenant SaaS Architectures*, 9781098140649,
-  `buildingmulti-tenantsaasarchitectures.epub`, sha256 `a15e44e6…`,
-  `OEBPS/ch05.html#generating_a_tenant_identifier` "Generating a Tenant
-  Identifier". A friendly name is kept apart from an identifier so that the
-  friendly name can change freely. A slug is a friendly name doing an
-  identifier's job, so this decides the reverse: it is chosen once and does
-  not change once Git depends on it, while the change's title stays free.
+- One name is used unchanged in every tool, and the name has one word for it,
+  the slug (library record, 1).
+- A slug names the change, not its state, its ordinal or its parent (library
+  record, 2).
+- A slug is a friendly name doing an identifier's job, so it is chosen once and
+  does not change once Git depends on it, while the change's title stays free
+  (library record, 3).
 
 Three approaches were considered. The first tightened `CONTRIBUTING.md` alone,
 which depends on sessions reading a document they never load. The second adds

@@ -76,9 +76,9 @@ weforge-ecosystem, is chosen to stand apart from it.
 
 - A second copy of any planning state. The execution record lives in Git.
 - A "blessed" repository that the member repositories' agents do not read.
-  Harmel-Law warns against ADRs kept somewhere developers never go; the
-  member pointer and the rule that repository-local decisions stay local
-  exist to keep this repository close to the work.
+  ADRs kept somewhere developers never go are a known failure (library
+  record, 1); the member pointer and the rule that repository-local decisions
+  stay local exist to keep this repository close to the work.
 - Multiple homes for ecosystem decisions. After this project there is one
   series in Git, replacing weforge's `docs/adr/` and weforge-proposals as the
   homes for ecosystem decisions.
@@ -154,9 +154,10 @@ as weforge, registered with WeForge the way the other private members
 (weforge-infra, weforge-method, weforge-internal) are. It holds:
 
 - `README.md`: what the repository is, the list of members, and the index of
-  ADRs, newest first, with status. The index is Harmel-Law's "architectural
-  change-log page": every non-draft record, unique ID, a title that states
-  the decision, readable by everyone who works in the ecosystem.
+  ADRs, newest first, with status. The index is an "architectural
+  change-log page" (library record, 1): every non-draft record, unique ID, a
+  title that states the decision, readable by everyone who works in the
+  ecosystem.
 - `AGENTS.md`: project instructions for agents working in the repository,
   in the ecosystem's usual form, pointing at the planning description and
   the ADR series, and holding the section "The ecosystem seat" (below),
@@ -292,11 +293,10 @@ repository, chosen before any session starts on it.
 - **Who works it.** Either one session works the change across repositories
   from the home, or each repository's own session takes its request issue.
   That is a per-change call, made in the home issue. The structure is the
-  same either way. Newman describes the same two modes for a cross-cutting
-  change (one team submitting changes to others' services, or asking those
-  teams to make them) and records that such changes are painful and
-  exceptional; the home rule does not make them cheap, it makes them
-  coordinated.
+  same either way. A cross-cutting change has the same two modes (one team
+  submitting changes to others' services, or asking those teams to make them),
+  and such changes are painful and exceptional (library record, 2); the home
+  rule does not make them cheap, it makes them coordinated.
 - **Closing.** Whoever closes the last part goes to the home issue, checks
   that every listed part is closed and that the home's own completion
   condition is met with its evidence recorded, and only then closes it. A
@@ -455,36 +455,23 @@ The project dogfoods the convention it introduces.
 ## Library
 
 Consulted through the pentaxis93 reference library on 2026-10-27, checksums
-verified against the cards.
+verified against the cards. The need: how decision records are kept and curated
+so that the people building the systems find them, and how a change that spans
+repositories is coordinated. The library was read; the passages cited are kept
+privately in
+`pentaxis93-library: citations/weforge-commons/2026-10-27-ecosystem-planning-repository-design.md`.
+The record lists no corrections to the catalogue.
 
-- Andrew Harmel-Law, *Facilitating Software Architecture* (9781098151867,
-  `facilitatingsoftwarearchitecture.epub`, sha256 17614a48…),
-  `OEBPS/ch06.html#ch06_managing_adrs_1728364283186795` "Managing ADRs"
-  through `#ch06_curating_adrs_1728364283187060` "Curating ADRs", read in
-  full. Nygard's choice of developer tooling and formats is a principle, not
-  a convenience: ADRs belong where the people building the systems already
-  work, and a "blessed by architects" repository recreates the barrier ADRs
-  were meant to remove. Files in source control with pull requests for the
-  Draft and Proposed stages are one of the two predominant ways; work
-  ticketing systems are the author's own preference for their typed status
-  fields and queries. Curation: a change-log page listing every non-draft
-  ADR newest first, unique IDs, titles that state the decision, read access
-  for everyone. Applied here: the series lives in Git in Nygard's form, the
-  README index is the change-log page, and the member pointer plus the
-  local-decisions-stay-local rule answer the "blessed repository" warning.
-- Sam Newman, *Building Microservices*, 2nd edition (9781492034025,
-  `buildingmicroservices2ndedition.epub`, sha256 b5de62e5…),
-  `OEBPS/ch15.html#idm45699524977872` "Cross-Cutting Changes", read in
-  full. Some cross-cutting changes are unavoidable; the team making one
-  either submits changes to the services other teams own or asks those
-  teams to make them, and coordinating that is painful and accepted as
-  exceptional. Applied here: the two working modes under "Who works it",
-  and the expectation that the home rule coordinates such changes rather
-  than making them cheap.
-- Searched and found nothing adequate on: issue hierarchies or parent and
-  sub-issue conventions (terms: epic, sub-task, parent issue, work item,
-  backlog); retiring a repository explicitly (terms: retire, archive,
-  deprecate repository). The sub-issue convention and the retirement
+- The design's own judgment on records: the series lives in Git in Nygard's
+  form, the README index is the change-log page, and the member pointer plus
+  the local-decisions-stay-local rule keep decisions close to the work rather
+  than in a repository the builders never visit (library record, 1).
+- The design's own judgment on cross-cutting changes: the two working modes
+  under "Who works it", and the expectation that the home rule coordinates such
+  changes rather than making them cheap (library record, 2).
+- The library held nothing adequate on issue hierarchies or parent and
+  sub-issue conventions, or on retiring a repository explicitly; the record
+  lists the terms searched. The sub-issue convention and the retirement
   procedure rest on this ecosystem's own precedent.
 
 ## Resolved during review

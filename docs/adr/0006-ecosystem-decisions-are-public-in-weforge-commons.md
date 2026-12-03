@@ -44,22 +44,21 @@ with it too, every issue, patch and review, so the audit is repeated over all
 of it immediately before the repository is made public, and a closed issue
 that quoted private planning was deleted first.
 
-Published work on architecture decisions supports opening the record.
-Andrew Harmel-Law, in *Facilitating Software Architecture* (chapters 6 and 8),
-argues that transparency around decisions is what lets anyone influence the
-many small decisions by which a system drifts, and that trust is built by
-watching decision power exercised in the open; ADRs are immutable, superseded
-rather than rewritten, and together tell the system's story, missteps
-included. Tanusree McCabe, in *Fundamentals of Enterprise Architecture*
-(chapter 4), asks that architecture information be findable where a reader
-would look, from one authoritative source that copies link to and contribute
-to. weforge's public copy of ADR 0002 links to a source nobody outside can
-read, which is the defect the Gazette found. Sam Newman, in *Building
-Microservices*, second edition (chapter 15), describes the route a public
-record needs: its owners stay the owners, anyone else proposes a change for
-them to accept, and the owners take on the cost of gatekeeping, which suits a
-record whose form has settled. These passages support the choice; the
-operator's reason is that the privacy had no purpose left.
+Published work on architecture decisions supports opening the record; what the
+reference library gave is kept privately in
+`pentaxis93-library: citations/weforge-commons/0006-ecosystem-decisions-are-public-in-weforge-commons.md`.
+Transparency around decisions is what lets anyone influence the many small
+decisions by which a system drifts, and trust is built by watching decision
+power exercised in the open; ADRs are immutable, superseded rather than
+rewritten, and together tell the system's story, missteps included (library
+record, 1). Architecture information should be findable where a reader would
+look, from one authoritative source that copies link to and contribute to
+(library record, 2). weforge's public copy of ADR 0002 links to a source nobody
+outside can read, which is the defect the Gazette found. A public record needs
+a route: its owners stay the owners, anyone else proposes a change for them to
+accept, and the owners take on the cost of gatekeeping, which suits a record
+whose form has settled (library record, 3). These passages support the choice;
+the operator's reason is that the privacy had no purpose left.
 
 Two decisions were taken, each from three alternatives.
 

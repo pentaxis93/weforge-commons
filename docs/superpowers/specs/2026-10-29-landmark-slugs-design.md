@@ -44,11 +44,10 @@ slug from the moment it is named.
 
 - A slug that changes. Once a slug is in Git, in a branch, a filename or a
   label, renaming it breaks the one thing the slug exists for. A slug is a
-  friendly name doing an identifier's job, and Golding's advice on tenant
-  identifiers applies: a friendly name may be changed only while nothing
-  depends on it.
+  friendly name doing an identifier's job, and a friendly name may be changed
+  only while nothing depends on it (library record, 3).
 - A slug that false-advertises. A slug names the thing, not its state, its
-  ordinal or its parent, as Hewitt advises for any name.
+  ordinal or its parent, as a good name does (library record, 2).
 - Two slugs on one thing. A branch, a worktree and a filename can hold one
   name; an issue that carried two slug labels could not say which names its
   branch.
@@ -133,9 +132,9 @@ slug of their own, and a session that starts on a sub-issue reads the slug
 from the sub-issue's body line.
 
 The word is "slug". The public documents say "slug" where they now say "short
-name", so that one term has one meaning, as Khononov requires of a ubiquitous
-language. The change that introduced the convention, `public-planning`, is
-named as its first example; this change is the second.
+name", so that one term has one meaning (library record, 1). The change that
+introduced the convention, `public-planning`, is named as its first example;
+this change is the second.
 
 ### Where the rule lives
 
@@ -210,27 +209,20 @@ label and body line.
 
 ## Library
 
-Read in full:
+The need: how a change's short name is chosen and kept, so that one name serves
+as its identifier across every tool. The library was read; the passages cited
+are kept privately in
+`pentaxis93-library: citations/weforge-commons/2026-10-29-landmark-slugs-design.md`.
+The record lists no corrections to the catalogue.
 
-- Vlad Khononov, *Learning Domain-Driven Design*, 978-1-098-10013-1,
-  `learningdomain-drivendesign.epub`, sha256 `acad9f41…`,
-  `OEBPS/ch02.html#what_is_a_ubiquitous_languagequestion_m` "What Is a
-  Ubiquitous Language?" through `#consistency-id000043` "Consistency", read in
-  full. Parties that must communicate efficiently speak one language instead
-  of translating; each term has one and only one meaning, and two terms are
-  not used interchangeably. Applied: one slug, used unchanged in every tool,
-  and one word for it.
-- Eben Hewitt, *Semantic Software Design*, 9781492045953,
-  `semanticsoftwaredesign.epub`, sha256 `205eef26…`,
-  `OEBPS/ch03.html#idm45593314839128` "Naming", read in full. Name things as
-  narrowly and as completely as their idea communicates; do not false-advertise
-  in the name. Applied: a slug names the thing, not its state, ordinal or
-  parent.
-- Tod Golding, *Building Multi-Tenant SaaS Architectures*, 9781098140649,
-  `buildingmulti-tenantsaasarchitectures.epub`, sha256 `a15e44e6…`,
-  `OEBPS/ch05.html#generating_a_tenant_identifier` "Generating a Tenant
-  Identifier", read in full. A friendly name is kept apart from the identifier
-  so that the friendly name can change without impact on the rest of the
-  system. Applied in the other direction: a slug is a friendly name doing an
-  identifier's job, so it is chosen once and does not change once Git depends
-  on it; the title stays free to change.
+- One term has one meaning, and two terms are not used interchangeably.
+  Applied: one slug, used unchanged in every tool, and one word for it
+  (library record, 1).
+- A name is as narrow and as complete as its idea, and does not
+  false-advertise. Applied: a slug names the thing, not its state, ordinal or
+  parent (library record, 2).
+- A friendly name is kept apart from the identifier so that it can change
+  without impact on the rest of the system. Applied in the other direction: a
+  slug is a friendly name doing an identifier's job, so it is chosen once and
+  does not change once Git depends on it; the title stays free to change
+  (library record, 3).

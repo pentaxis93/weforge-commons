@@ -8,7 +8,7 @@
 
 **Tech Stack:** Markdown; Radicle 1.10.3 (`rad`); `weforge init --existing` for registration; Python 3 for `checks/check.py`; WeForge Method's `weforge:radicle`, `superpowers:finishing-a-development-branch` and `weforge:ship` for patches.
 
-**Spec:** `docs/superpowers/specs/2026-10-28-weforge-commons-design.md`, beside this plan. Its "What the library says" carries the design research (Harmel-Law, *Facilitating Software Architecture*, ch. 6 and 8; McCabe, *Fundamentals of Enterprise Architecture*, ch. 4; Newman, *Building Microservices* 2nd ed., ch. 15). ADR 0006's Context cites them from there.
+**Spec:** `docs/superpowers/specs/2026-10-28-weforge-commons-design.md`, beside this plan. Its "What the library says" carries the design research, kept privately in `pentaxis93-library: citations/weforge-commons/2026-10-28-weforge-commons-design.md` (library record, 1 to 4: chapters 6 and 8 of one work, chapter 4 of a second and chapter 15 of a third). ADR 0006's Context cites them from there.
 
 ## Global Constraints
 

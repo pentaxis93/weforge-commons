@@ -24,16 +24,11 @@ service, and each service's state would gain a second owner. The command could
 recompute the state from the seed's list and the repository's files, but it
 cannot know who holds a label or whether a deploy succeeded. Each service can
 publish its own verdicts once, where the command, the explorer and anyone can
-read them. The design chose the third, from these passages:
-
-- Gregor Hohpe, *The Software Architect Elevator*, 978-1-492-07754-1,
-  `softwarearchitectelevator.epub`, sha256 `5033c5d7…`,
-  `OEBPS/ch30.html#idm46778096723896` "Asking Doesn't Scale—Build a Cache!"
-  and `#idm46778096707752` "Self-Service Is Better Service". Answer once "so
-  that everyone can see (and search) the answer", and offer functions as
-  service APIs that others can build their own interfaces on. This decides
-  that a service publishes its verdicts rather than answering for them
-  through the registry or the operator.
+read them. The design chose the third, from a passage in the reference library kept
+privately in
+`pentaxis93-library: citations/weforge-commons/0011-a-service-reports-a-repository-s-status-in-a-document-the-seed-advertises.md`:
+a service publishes its verdicts rather than answering for them through the
+registry or the operator (library record, 1).
 
 A shape held only in prose binds no writer and reader to one definition, so
 the document is held as the registry API is held: as a contract in the weforge

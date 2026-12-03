@@ -81,13 +81,12 @@ follows.
 
 - A second source of truth for execution state. The store holds the graph;
   issue bodies and status paragraphs point at beads by slug and stop
-  restating what the graph knows. Hohpe's observation about shared documents
-  applies: when everyone works on one version, the "my version versus your
-  version" discussions go away.
-- Session output in the store. Williams' safeguards for durable agent memory
-  exclude temporary reasoning chains and unverified model output; a bead
-  carries concise, verified facts about work, and the operator's thinking
-  stays in the operator's record.
+  restating what the graph knows. When everyone works on one version,
+  discussions of competing versions go away (library record, 4).
+- Session output in the store. Safeguards for durable agent memory exclude
+  temporary reasoning chains and unverified model output (library record, 1);
+  a bead carries concise, verified facts about work, and the operator's
+  thinking stays in the operator's record.
 - Improvised sync. Beads syncs Dolt history through a Dolt remote, as its
   documentation describes; this design adds one step, in one place, to carry
   that history onto Radicle, and nothing else.
@@ -454,44 +453,30 @@ The private repository and the scratch directories were removed.
 
 ## Library
 
-Read in full unless stated:
+Read in full unless stated. The need: what a durable planning store for agent
+work should hold, and how to keep one authoritative copy of its state. The
+library was read; the passages cited are kept privately in
+`pentaxis93-library: citations/weforge-commons/2026-10-31-planning-beads-design.md`.
+The record lists no corrections to the catalogue.
 
-- Trevoir Williams, *Agentic AI for DevOps Engineers*,
-  `agenticaifordevopsengineers.epub`, sha256 `eb34fc17…`,
-  `EPUB/Chapter_6.xhtml#h1_142` "Memory in DevOps agents" and `#h2_144`
-  "Production safeguards for durable memory". Durable memory holds concise,
-  reusable facts with provenance, validation, scope, retention, deletion,
-  deduplication and concurrent-write controls; it excludes secrets,
-  temporary reasoning chains and unverified model output. Applied: the store
-  holds work and its graph; the operator's thinking and session output stay
-  out.
-- Adam Bellemare, *Building Event-Driven Microservices*, 2nd edition,
-  `buildingevent-drivenmicroservices2ndedition.epub`, sha256 `278be29e…`,
-  `OEBPS/ch10.html` "Implementing Orchestration via a Durable Execution
-  Engine" through "Further Considerations of Durable Execution". Work state
-  kept in a durable store outside the worker lets the worker resume from its
-  last known good state; the costs are a new dependency with lock-in, a
-  learning curve, engine-specific abstractions and versioning. Applied: the
-  store is that durable state for disposable sessions, and the named costs
-  are the cost of Dolt and Beads, equal across the approaches.
-- Andrew Harmel-Law, *Facilitating Software Architecture*,
-  `facilitatingsoftwarearchitecture.epub`, sha256 `17614a48…`,
-  `OEBPS/ch06.html#ch06_adrs_in_work_ticketing_systems` "ADRs in
-  Work-Ticketing Systems". Typed fields, status, targeted alerting and
-  queries are what a ticketing system adds over documents; start simple and
-  swap later. Applied: the beads are the typed, queryable layer; the ADRs
-  stay as files here.
-- Gregor Hohpe, *The Software Architect Elevator*,
-  `softwarearchitectelevator.epub`, sha256 `5033c5d7…`,
-  `OEBPS/ch25.html#idm46778097279336` "Single Source of Truth". One shared
-  version that everyone edits ends the "my version versus your version"
-  friction. Applied: one store, and status text that points at it instead of
-  restating it.
-- *The Cloud DevOps Engineer's Guide*, `clouddevopsengineersguide.epub`,
-  sha256 `1866f693…`, `EPUB/Chapter_1.xhtml#h3_28` "Kanban: Visualizing the
-  flow of work", definition only. Limits on work in progress prevent
-  bottlenecks and keep flow continuous. Applied: a bounded number of claimed
-  epics is such a limit; the library has nothing deeper on ready-work
-  selection or dependency-driven queues, searched under work in progress,
-  kanban, backlog, ready queue, issue tracker, dependency graph and critical
-  path.
+- Durable memory holds concise, verified facts with scope and controls, and
+  excludes secrets, temporary reasoning chains and unverified model output.
+  Applied: the store holds work and its graph; the operator's thinking and
+  session output stay out (library record, 1).
+- Work state kept in a durable store outside the worker lets the worker resume
+  from its last known good state, at the cost of a new dependency and its
+  lock-in, a learning curve, engine-specific abstractions and versioning.
+  Applied: the store is that durable state for disposable sessions, and the
+  named costs are the cost of Dolt and Beads, equal across the approaches
+  (library record, 2).
+- A ticketing system adds typed fields, status, targeted alerting and queries
+  over documents; start simple and swap later. Applied: the beads are the
+  typed, queryable layer; the ADRs stay as files here (library record, 3).
+- One shared version that everyone edits ends the friction of competing
+  versions. Applied: one store, and status text that points at it instead of
+  restating it (library record, 4).
+- Limits on work in progress prevent bottlenecks and keep flow continuous
+  (definition only). Applied: a bounded number of claimed epics is such a
+  limit (library record, 5); the library has nothing deeper on ready-work
+  selection or dependency-driven queues, and the record lists the terms
+  searched.

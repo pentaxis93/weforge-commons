@@ -86,12 +86,13 @@ which is the convention it introduces.
   leaves to each change's home issue whether one session works every part
   from the home or each repository's own session takes its part; for this
   change, one session works every part from the home.
-- The repository's ADRs follow Nygard's form. Andrew Harmel-Law,
-  *Facilitating Software Architecture* (`facilitatingsoftwarearchitecture.epub`,
-  sha256 `17614a48…`), `OEBPS/ch06.html#ch06_the_adr_lifecycle_1728364283186533`,
-  "The ADR Lifecycle", read in full: ADRs are immutable; a later decision
-  supersedes an earlier one and links back to it. ADR 0006 already cites this.
-  This change departs from it in four records, and the new ADR says why.
+- The repository's ADRs follow Nygard's form. The reference library's reading
+  on the ADR lifecycle: ADRs are immutable; a later decision supersedes an
+  earlier one and links back to it (library record, 1). What it gave is kept
+  privately in
+  `pentaxis93-library: citations/weforge-commons/2026-10-29-public-planning-design.md`.
+  ADR 0006 already cites this. This change departs from it in four records,
+  and the new ADR says why.
 - weforge-internal's rule: nothing in it may be copied into a public
   repository, issue or page.
 
@@ -216,14 +217,14 @@ status Accepted, indexed first in the README.
   about the operator's planning.
 - **Consequences.** `CONTRIBUTING.md` and `AGENTS.md` as above. ADRs 0001,
   0003, 0005 and 0006 are amended in place, which this record justifies:
-  ADR 0006 cites Harmel-Law on immutability, and immutability protects the
-  record of a decision; the amended sentences described where the operator
-  kept their own notes, which was never a decision of this repository's, and
-  each amended record carries a dated note naming this ADR. The earlier specs,
-  plans and evidence here, and the descriptions of this repository's issues
-  and patches, lose their references and stay as records. The same is done in
-  pentaxis93-nix-config and weforge-docket under sub-issues of this change's
-  home issue. The operator's own records take over what the public documents
+  ADR 0006 cites the reading on immutability (library record, 1), and
+  immutability protects the record of a decision; the amended sentences
+  described where the operator kept their own notes, which was never a
+  decision of this repository's, and each amended record carries a dated note
+  naming this ADR. The earlier specs, plans and evidence here, and the
+  descriptions of this repository's issues and patches, lose their references
+  and stay as records. The same is done in pentaxis93-nix-config and
+  weforge-docket under sub-issues of this change's home issue. The operator's own records take over what the public documents
   drop.
 
 ### Amendments to ADRs 0001, 0003, 0005 and 0006

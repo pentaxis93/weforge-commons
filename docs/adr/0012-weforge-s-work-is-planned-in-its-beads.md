@@ -55,30 +55,17 @@ precedent of [ADR 0001](0001-ecosystem-decisions-live-in-weforge-ecosystem.md):
 a record is either superseded entire or amended in place, and a record half
 superseded would fit neither this repository's checks nor its readers.
 
-The decision rests on these readings:
+The decision rests on these readings, kept privately in
+`pentaxis93-library: citations/weforge-commons/0012-weforge-s-work-is-planned-in-its-beads.md`:
 
-- Trevoir Williams, *Agentic AI for DevOps Engineers*
-  (`agenticaifordevopsengineers.epub`, sha256 `eb34fc17…`), "Production
-  safeguards for durable memory": durable memory holds concise, verified facts
-  with provenance and concurrent-write controls, and excludes temporary
-  reasoning chains and unverified model output. The store holds work and its
-  graph, not session output.
-- Adam Bellemare, *Building Event-Driven Microservices*, 2nd edition
-  (`buildingevent-drivenmicroservices2ndedition.epub`, sha256 `278be29e…`),
-  "Implementing Orchestration via a Durable Execution Engine": work state kept
-  in a durable store outside the worker lets the worker resume from its last
-  known good state, at the cost of a new dependency. Sessions are the
-  disposable workers; the store is that state.
-- Andrew Harmel-Law, *Facilitating Software Architecture*
-  (`facilitatingsoftwarearchitecture.epub`, sha256 `17614a48…`), "ADRs in
-  Work-Ticketing Systems": typed fields, status and queries are what a
-  ticketing system adds over documents. The beads are that typed layer; the
-  ADRs stay as files.
-- Gregor Hohpe, *The Software Architect Elevator*
-  (`softwarearchitectelevator.epub`, sha256 `5033c5d7…`), "Single Source of
-  Truth": one shared version that everyone edits ends the friction between
-  versions. There is one store, and other text points at it instead of
-  restating it.
+- The store holds work and its graph, not session output (library record, 1).
+- Work state kept in a durable store outside the worker lets the worker resume
+  from its last known good state, at the cost of a new dependency. Sessions are
+  the disposable workers; the store is that state (library record, 2).
+- The beads are the typed layer a ticketing system adds over documents; the
+  ADRs stay as files (library record, 3).
+- There is one store, and other text points at it instead of restating it
+  (library record, 4).
 
 ## Decision
 
