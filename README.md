@@ -50,6 +50,7 @@ change that creates it: the same work adds it here and puts in its
 | gazette-works | The newspaper's works | public | `rad:z3uwKPq1r8VKRzdvFBNmyJbBouZUW` |
 | weforge-internal | The private work of running WeForge | private | `rad:z3dAKigw9d31yebBYECBqDH7nDHEc` |
 | weforge-commons, formerly weforge-ecosystem | This repository | public | `rad:z4AwmzGV2fgzyck7sCvy8cwNqeJpY` |
+| pentaxis93-city, formerly weforge | The operator's city, from which WeForge is run | public | `rad:zBHqhkM1cFioJbwsVithywp6wLVx` |
 
 ## Not members
 
