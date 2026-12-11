@@ -94,6 +94,7 @@ title states the decision, and the status says whether the record still binds.
 
 | ADR | Title | Status |
 | --- | --- | --- |
+| [0040](docs/adr/0040-a-piece-of-work-is-reviewed-by-a-model-of-another-family-than-its-author-s.md) | A piece of work is reviewed by a model of another family than its author's | Accepted |
 | [0039](docs/adr/0039-the-city-is-its-operator-s-and-is-named-for-them.md) | The city is its operator's and is named for them | Accepted |
 | [0038](docs/adr/0038-a-hub-release-is-the-forge-s-own-release-record.md) | A Hub release is the forge's own release record | Accepted |
 | [0037](docs/adr/0037-the-operator-s-public-text-is-in-american-english.md) | The operator's public text is in American English | Accepted |

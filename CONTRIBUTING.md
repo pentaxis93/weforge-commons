@@ -89,7 +89,10 @@ each happens owns it:
    session, so a change that waits for its brainstorm is already a record. It
    ends at the approved spec on the slug's branch in the home and
    the brief rewritten on the epic to match it. The operator approves the
-   spec after an outside review and one round; the brainstorm's session
+   spec after its review by a model of another family than its author's and
+   one round, as
+   [ADR 0040](docs/adr/0040-a-piece-of-work-is-reviewed-by-a-model-of-another-family-than-its-author-s.md)
+   decides; the brainstorm's session
    closes its phase bead with the spec's commit in the reason. In a public
    home the spec becomes public with the change's patch; until then the brief
    stands on its own.
