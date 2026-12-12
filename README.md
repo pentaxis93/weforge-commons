@@ -94,6 +94,7 @@ title states the decision, and the status says whether the record still binds.
 
 | ADR | Title | Status |
 | --- | --- | --- |
+| [0041](docs/adr/0041-the-factory-signs-with-its-person-s-key-and-the-light-install-leaves-the-machine-as-it-was.md) | The factory signs with its person's key and the light install leaves the machine as it was | Proposed |
 | [0040](docs/adr/0040-a-piece-of-work-is-reviewed-by-a-model-of-another-family-than-its-author-s.md) | A piece of work is reviewed by a model of another family than its author's | Accepted |
 | [0039](docs/adr/0039-the-city-is-its-operator-s-and-is-named-for-them.md) | The city is its operator's and is named for them | Accepted |
 | [0038](docs/adr/0038-a-hub-release-is-the-forge-s-own-release-record.md) | A Hub release is the forge's own release record | Accepted |
