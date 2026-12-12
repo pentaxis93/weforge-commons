@@ -14,7 +14,11 @@ the factory works for the person, under an identity of its own on each forge,
 not with the person's keys; what it delivers is still theirs.
 
 Amended 2026-12-12 by [ADR 0041](0041-the-factory-signs-with-its-person-s-key-and-the-light-install-leaves-the-machine-as-it-was.md):
-The light install has two forms. On a new key the factory runs in an account of its own.
+on Radicle the factory signs with the person's key, whether they bring it or
+the installer makes it for them. This replaces the factory's own Radicle
+node identity under ADR 0033. The light install has two forms. With the
+person's existing key the factory runs in their account, and on a new key
+the factory runs in an account of its own.
 
 ## Context
 
