@@ -32,13 +32,15 @@ in weforge-method (`rad:z2LuffJQq988nTwt4xePkdaD8kpYE`,
 ## Decision
 
 **One Radicle identity.** The factory signs with the person's key. On
-2026-12-04 at 18:46Z the operator chose this because a second key would
-split the person's record and leave their work under an identity others
-would not recognize. A person with a Radicle identity on the machine
-chooses between that identity and one made for them, with neither
-preselected. A person without one gets a new identity. The operator
-limited the choice at 18:49Z that day to the local Radicle profile and its
-node, because that is where the person's identity has its history.
+Radicle this replaces ADR 0033's decision of 2026-11-18 that the factory
+signs as itself with a node identity of its own. On 2026-12-04 at 18:46Z
+the operator chose this because a second key would split the person's
+record and leave their work under an identity others would not recognize.
+A person with a Radicle identity on the machine chooses between that
+identity and one made for them, with neither preselected. A person
+without one gets a new identity. The operator limited the choice at
+18:49Z that day to the local Radicle profile and its node, because that is
+where the person's identity has its history.
 
 **Where the factory runs.** On 2026-12-04 at 15:32Z and 18:46Z
 the operator chose to run the factory on a new key in a separate account
@@ -71,8 +73,8 @@ they had no Mac on which to test or support the install.
 The operator's 2026-11-18 decision that the release ships no passwordless
 sudo was narrowed on 2026-12-05 so the check that workers hold no
 administrator's right applies to the separate account on a new key.
-That is the form where the installer can enforce the same restriction
-as WeForge's own workers. On the person's existing identity, the 18:43Z
+The release is proven on WeForge's own machine, and its workers hold no
+root there or in the product. On the person's existing identity, the 18:43Z
 and 18:54Z decisions on 2026-12-05 call for the installer to disclose any
 existing rule that lets the account become administrator without a
 password before proceeding with the person's choice. The disclosure
