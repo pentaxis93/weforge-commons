@@ -1,10 +1,10 @@
 use regex::Regex;
-use weforge_commons_checks::{OrFail, first_word, read, root, sections};
+use weforge_commons_checks::{OrFail, first_word, read, root, sections, tables};
 
 const RECORD: &str = "docs/adr/0036-radicle-is-weforge-s-only-source-and-github-holds-read-only-mirrors-of-its-live-repositories.md";
 
-/// The ten repositories mirrored, each with its GitHub name and its RID.
-const MIRRORS: [(&str, &str); 10] = [
+/// The nine repositories mirrored, each with its GitHub name and its RID.
+const MIRRORS: [(&str, &str); 9] = [
     ("weforge-city", "rad:zBHqhkM1cFioJbwsVithywp6wLVx"),
     ("weforge-hub", "rad:zyT4ocmuv2yx1aT2B9CQVwtVoFzr"),
     ("weforge-commons", "rad:z4AwmzGV2fgzyck7sCvy8cwNqeJpY"),
@@ -14,7 +14,6 @@ const MIRRORS: [(&str, &str); 10] = [
     ("weforge-internal", "rad:z3dAKigw9d31yebBYECBqDH7nDHEc"),
     ("gazette-works", "rad:z3uwKPq1r8VKRzdvFBNmyJbBouZUW"),
     ("gazette-craft", "rad:zHJVYL5q3WW7umfLXAab65pLEB5a"),
-    ("sigil-craft", "rad:z3Sog9utKVCh7LtJbeexN6qzijvgL"),
 ];
 
 /// The record's text with each run of whitespace folded to one space, so that a phrase or a
@@ -50,18 +49,35 @@ fn the_record_is_titled_dated_and_accepted() {
 }
 
 #[test]
-fn the_record_names_the_ten_mirrors_with_their_rids() {
-    let text = record();
+fn the_record_names_the_nine_mirrors_with_their_rids() {
+    let (_, decision) = sections(&record_lines(), "## ")
+        .into_iter()
+        .find(|(heading, _)| heading == "Decision")
+        .expect("ADR 0036 has a Decision section");
+    let (columns, rows) = tables(RECORD, "Decision", &decision)
+        .or_fail()
+        .into_iter()
+        .find(|(columns, _)| columns.iter().any(|column| column == "GitHub name"))
+        .expect("ADR 0036 lists the GitHub mirrors in a table");
+    assert!(
+        columns.iter().any(|column| column == "RID"),
+        "{RECORD}: the mirror table has no RID column"
+    );
+    assert_eq!(rows.len(), MIRRORS.len(), "{RECORD}: mirror count");
     for (name, rid) in MIRRORS {
+        let cell = format!("`{rid}`");
         assert!(
-            text.contains(name),
-            "{RECORD}: the mirror {name} is missing"
-        );
-        assert!(
-            text.contains(rid),
-            "{RECORD}: the RID of {name}, {rid}, is missing"
+            rows.iter()
+                .any(|row| row["GitHub name"] == name && row["RID"] == cell),
+            "{RECORD}: missing mirror {name} with RID {rid}"
         );
     }
+    assert!(
+        decision
+            .join(" ")
+            .contains("The nine repositories mirrored"),
+        "{RECORD}: the Decision must state that nine repositories are mirrored"
+    );
 }
 
 #[test]

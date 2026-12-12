@@ -35,6 +35,13 @@ the table below is the operator's word of the same day, about 20:01Z: like
 weforge-internal's, it shows that the repository exists and nothing of its
 content.
 
+Amended 2026-12-12 by the change `craft-public`. On 2026-12-09 at 18:33Z,
+the operator decided to take sigil-craft off the GitHub mirror list once
+the craft moved to escapewheel.org. The craft now lives there, and
+sigil-craft stays on Radicle as a private archive. Readers of its GitHub
+mirror could mistake the archived rules for current ones. Babbie stops
+updating that mirror when its list follows this record.
+
 ## Context
 
 The operator plans in a project of the Claude app. The project reads GitHub
@@ -79,7 +86,7 @@ The operator's decisions, with their reasons:
   other of the operator's projects they add to it by a decision of their
   own; the rest of their repositories are not mirrored.
 
-The ten repositories mirrored, each under the name its Radicle project
+The nine repositories mirrored, each under the name its Radicle project
 bears, with the visibility it has on Radicle:
 
 | GitHub name | RID | Visibility |
@@ -93,7 +100,6 @@ bears, with the visibility it has on Radicle:
 | weforge-internal | `rad:z3dAKigw9d31yebBYECBqDH7nDHEc` | private |
 | gazette-works | `rad:z3uwKPq1r8VKRzdvFBNmyJbBouZUW` | public |
 | gazette-craft | `rad:zHJVYL5q3WW7umfLXAab65pLEB5a` | public |
-| sigil-craft | `rad:z3Sog9utKVCh7LtJbeexN6qzijvgL` | private |
 
 The city's mirror waits for the city's repository to be seeded.
 
