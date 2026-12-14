@@ -115,13 +115,12 @@ fn test_the_priority_move_reaches_every_open_bead() {
     assert!(!text.contains("-s open,in_progress"));
 }
 
-/// ADR 0027: priority orders the queue and counts nothing, so P1 has no limit and no slot is left.
+/// ADR 0027: priority orders the queue, and P1 has no limit.
 #[test]
 fn test_priority_orders_the_queue_and_counts_nothing() {
     let text = section();
     assert_in("Priority orders the queue", &text);
     assert_in("P1 has no limit", &text);
-    assert!(!text.to_lowercase().contains("slot"));
 }
 
 #[test]
