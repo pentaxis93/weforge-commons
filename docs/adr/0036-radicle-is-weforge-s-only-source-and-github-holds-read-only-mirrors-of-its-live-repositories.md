@@ -41,6 +41,15 @@ sigil-craft stays on Radicle as a private archive. Readers of its GitHub
 mirror could mistake the archived rules for current ones. Babbie stops
 updating that mirror when its list follows this record.
 
+Amended 2026-12-15 by the change `escapewheel-mirror`, under the operator's
+decision of 2026-12-15, about 16:27Z, that escapewheel.org is mirrored to
+GitHub like the repositories on this record's list. Their reasons: apps that
+read GitHub alone can then read the Escape Wheel's site, entries and craft
+from their source, and nothing of the Escape Wheel has reached GitHub since
+sigil-craft left the list on 2026-12-12; and escapewheel.org is public, so a
+mirror makes it easier to discover. Its row keeps its Radicle visibility,
+public.
+
 ## Context
 
 The operator plans in a project of the Claude app. The project reads GitHub
@@ -85,7 +94,7 @@ The operator's decisions, with their reasons:
   other of the operator's projects they add to it by a decision of their
   own; the rest of their repositories are not mirrored.
 
-The nine repositories mirrored, each under the name its Radicle project
+The ten repositories mirrored, each under the name its Radicle project
 bears, with the visibility it has on Radicle:
 
 | GitHub name | RID | Visibility |
@@ -99,6 +108,7 @@ bears, with the visibility it has on Radicle:
 | weforge-internal | `rad:z3dAKigw9d31yebBYECBqDH7nDHEc` | private |
 | gazette-works | `rad:z3uwKPq1r8VKRzdvFBNmyJbBouZUW` | public |
 | gazette-craft | `rad:zHJVYL5q3WW7umfLXAab65pLEB5a` | public |
+| escapewheel.org | `rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6` | public |
 
 The city's mirror waits for the city's repository to be seeded.
 

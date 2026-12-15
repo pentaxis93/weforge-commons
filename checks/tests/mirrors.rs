@@ -3,17 +3,50 @@ use weforge_commons_checks::{OrFail, first_word, read, root, sections, tables};
 
 const RECORD: &str = "docs/adr/0036-radicle-is-weforge-s-only-source-and-github-holds-read-only-mirrors-of-its-live-repositories.md";
 
-/// The nine repositories mirrored, each with its GitHub name and its RID.
-const MIRRORS: [(&str, &str); 9] = [
-    ("weforge-city", "rad:zBHqhkM1cFioJbwsVithywp6wLVx"),
-    ("weforge-hub", "rad:zyT4ocmuv2yx1aT2B9CQVwtVoFzr"),
-    ("weforge-commons", "rad:z4AwmzGV2fgzyck7sCvy8cwNqeJpY"),
-    ("weforge-method", "rad:z2LuffJQq988nTwt4xePkdaD8kpYE"),
-    ("weforge-explorer", "rad:zfDzx7HXQQjT1x9ue1iMyHsjydQy"),
-    ("weforge-docket", "rad:z4De6Hp2tRvKbzFq85uyybQucNnii"),
-    ("weforge-internal", "rad:z3dAKigw9d31yebBYECBqDH7nDHEc"),
-    ("gazette-works", "rad:z3uwKPq1r8VKRzdvFBNmyJbBouZUW"),
-    ("gazette-craft", "rad:zHJVYL5q3WW7umfLXAab65pLEB5a"),
+/// The ten repositories mirrored, each with its GitHub name, its RID and its visibility.
+const MIRRORS: [(&str, &str, &str); 10] = [
+    ("weforge-city", "rad:zBHqhkM1cFioJbwsVithywp6wLVx", "public"),
+    ("weforge-hub", "rad:zyT4ocmuv2yx1aT2B9CQVwtVoFzr", "public"),
+    (
+        "weforge-commons",
+        "rad:z4AwmzGV2fgzyck7sCvy8cwNqeJpY",
+        "public",
+    ),
+    (
+        "weforge-method",
+        "rad:z2LuffJQq988nTwt4xePkdaD8kpYE",
+        "public",
+    ),
+    (
+        "weforge-explorer",
+        "rad:zfDzx7HXQQjT1x9ue1iMyHsjydQy",
+        "public",
+    ),
+    (
+        "weforge-docket",
+        "rad:z4De6Hp2tRvKbzFq85uyybQucNnii",
+        "public",
+    ),
+    (
+        "weforge-internal",
+        "rad:z3dAKigw9d31yebBYECBqDH7nDHEc",
+        "private",
+    ),
+    (
+        "gazette-works",
+        "rad:z3uwKPq1r8VKRzdvFBNmyJbBouZUW",
+        "public",
+    ),
+    (
+        "gazette-craft",
+        "rad:zHJVYL5q3WW7umfLXAab65pLEB5a",
+        "public",
+    ),
+    (
+        "escapewheel.org",
+        "rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6",
+        "public",
+    ),
 ];
 
 /// The record's text with each run of whitespace folded to one space, so that a phrase or a
@@ -49,7 +82,7 @@ fn the_record_is_titled_dated_and_accepted() {
 }
 
 #[test]
-fn the_record_names_the_nine_mirrors_with_their_rids() {
+fn the_record_names_the_ten_mirrors_with_their_rids_and_visibility() {
     let (_, decision) = sections(&record_lines(), "## ")
         .into_iter()
         .find(|(heading, _)| heading == "Decision")
@@ -59,24 +92,25 @@ fn the_record_names_the_nine_mirrors_with_their_rids() {
         .into_iter()
         .find(|(columns, _)| columns.iter().any(|column| column == "GitHub name"))
         .expect("ADR 0036 lists the GitHub mirrors in a table");
-    assert!(
-        columns.iter().any(|column| column == "RID"),
-        "{RECORD}: the mirror table has no RID column"
-    );
+    for column in ["RID", "Visibility"] {
+        assert!(
+            columns.iter().any(|heading| heading == column),
+            "{RECORD}: the mirror table has no {column} column"
+        );
+    }
     assert_eq!(rows.len(), MIRRORS.len(), "{RECORD}: mirror count");
-    for (name, rid) in MIRRORS {
+    for (name, rid, visibility) in MIRRORS {
         let cell = format!("`{rid}`");
         assert!(
-            rows.iter()
-                .any(|row| row["GitHub name"] == name && row["RID"] == cell),
-            "{RECORD}: missing mirror {name} with RID {rid}"
+            rows.iter().any(|row| row["GitHub name"] == name
+                && row["RID"] == cell
+                && row["Visibility"] == visibility),
+            "{RECORD}: missing mirror {name} with RID {rid}, {visibility}"
         );
     }
     assert!(
-        decision
-            .join(" ")
-            .contains("The nine repositories mirrored"),
-        "{RECORD}: the Decision must state that nine repositories are mirrored"
+        decision.join(" ").contains("The ten repositories mirrored"),
+        "{RECORD}: the Decision must state that ten repositories are mirrored"
     );
 }
 
