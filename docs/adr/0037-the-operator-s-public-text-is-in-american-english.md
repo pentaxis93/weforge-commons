@@ -8,28 +8,22 @@ Accepted
 
 ## Context
 
-The operator's projects, WeForge's among them, publish a great deal of text:
-documents, READMEs, sites and the messages their programs print. Until now no
-record said which spelling that text uses, and no record in this repository
-said anything about spelling. British spelling entered the operator's projects
-without the operator's word.
+The operator's projects publish documents, READMEs, sites, and messages from
+programs. A shared spelling convention gives readers consistent public text
+across those projects and gives contributors a default for new projects.
 
 ## Decision
 
-All public text of the operator's projects, WeForge's included, is in American
-English. This covers documents, READMEs, sites and the messages a program
-prints.
+On 2026-11-27 the operator chose American English spelling for all public
+text across their projects, including WeForge. A single convention gives
+each project the same default from its first publication. Each project sets
+its own register. Write new text in American English and correct existing
+spelling when a change touches the text.
 
-New text is written in American English from now on. Existing text is
-corrected when a change touches it; no change is made only to sweep it.
-
-The rule concerns spelling only. A project's own decisions on register still
-stand, escapewheel.org's among them.
-
-The rule is the operator's standing decision of 2026-11-27. The reason is the
-operator's: they are not British, British spelling entered their projects
-without their word, and a decision per project would let British spelling
-return as the default with each new one.
+On 2026-12-15 the operator decided that a patch may consist entirely of
+spelling corrections. Readers can get a correction as soon as someone spots
+the error. Sequence spelling fixes around active patches that touch the same
+text as you would any overlapping changes.
 
 ## Consequences
 
@@ -39,8 +33,5 @@ The WeForge pack's documentation skill, in weforge-method, is to cite this
 record, in a change of its own there, so that a session writing public text in
 any member finds the rule where it writes.
 
-Text in British spelling that a member already holds stays until a change
-touches it, and that change puts what it touches into American English.
-
-This record binds WeForge's repositories. The operator's decision covers their
-other projects too, but those are outside this record.
+This record binds WeForge's repositories. The operator applies the same
+convention to their other projects.

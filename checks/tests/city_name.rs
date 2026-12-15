@@ -58,7 +58,7 @@ fn the_context_gives_the_operators_decision_and_the_records_it_amends() {
         "ADR 0024",
         "ADR 0036",
         "`weforge-city`",
-        "rigs that are not WeForge's",
+        "rigs that belonged to other projects",
     ] {
         assert!(
             context.contains(needed),
@@ -68,12 +68,13 @@ fn the_context_gives_the_operators_decision_and_the_records_it_amends() {
 }
 
 #[test]
-fn the_decision_gives_one_city_per_operator_and_its_name() {
+fn the_work_determines_the_number_of_cities_and_the_operator_gives_this_city_its_name() {
     let decision = section("Decision");
     for needed in [
-        "one city per operator",
-        "all of that operator's projects",
-        "the factory, WeForge Cloud and WeForge Hub",
+        "2026-12-15",
+        "the work determines how many cities an operator runs",
+        "a project may have a city of its own",
+        "readers can tell whose city it is",
         "`pentaxis93`",
         "the operator's handle",
         "configuration",
@@ -95,11 +96,11 @@ fn the_decision_names_the_repository_with_its_reasons() {
     for needed in [
         "`pentaxis93-city`",
         "Radicle and on GitHub",
-        "Radicle ID does not change",
+        "keeps its Radicle ID",
         // The three reasons of the plan's Decision 6.
-        "WeForge's city",
+        "the operator's city repository",
         "profile repository",
-        "form of the name it replaces",
+        "`-city` naming pattern",
     ] {
         assert!(
             decision.contains(needed),
@@ -115,8 +116,7 @@ fn the_decision_keeps_the_machines_name_for_one_reason() {
         "keeps the name `weforge`",
         "`factory-machine`",
         "2026-11-18",
-        "no longer holds",
-        "the machine runs WeForge, the factory",
+        "because it runs WeForge, the factory",
     ] {
         assert!(
             decision.contains(needed),
@@ -126,14 +126,14 @@ fn the_decision_keeps_the_machines_name_for_one_reason() {
 }
 
 #[test]
-fn the_consequences_name_the_change_and_leave_membership_undecided() {
+fn the_consequences_keep_membership_a_separate_decision() {
     let consequences = section("Consequences");
     for needed in [
         "`city-name`",
         "CONTRIBUTING.md",
         "README",
-        "remains a member",
-        "not decided here",
+        "remains a WeForge member is a separate decision",
+        "ADR 0024 lists the repository among WeForge's operations",
     ] {
         assert!(
             consequences.contains(needed),

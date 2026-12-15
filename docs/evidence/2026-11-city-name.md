@@ -32,15 +32,14 @@ artifact exists, so the plan-review stage was skipped with none to cite.
 | Repair status | `not_needed` (`gc.build.repair_status`); the fix lane was a no-op |
 | Publish authorization | `push=true`, `open_pr=true` on the root; the finalizer publishes nothing |
 
-What the stack delivers:
+What the reviewed November 2026 stack delivered:
 
 - Requirement 1: `docs/adr/0039-the-city-is-its-operator-s-and-is-named-for-them.md`,
-  Accepted, 2026-11-29. It records one city per operator, the name `pentaxis93`,
-  the planning store's database and prefix staying `wf`, the city's repository
-  taking the name `pentaxis93-city` on Radicle and GitHub with its Radicle ID
-  unchanged, and the machine keeping the name `weforge` for the one reason that it
-  runs WeForge, the factory. Whether the city's repository remains a member is left
-  undecided.
+  Accepted, 2026-11-29. That revision recorded one city per operator, the name
+  `pentaxis93`, the planning store's database and prefix staying `wf`, the
+  city's repository taking the name `pentaxis93-city` on Radicle and GitHub
+  with its Radicle ID unchanged, and the machine keeping the name `weforge`
+  because it runs WeForge, the factory. Membership was left undecided.
 - Requirement 2: an amendment line under the Status of ADR 0024 and of ADR 0036,
   each naming ADR 0039 and what it changes, with their first Status words
   (`Proposed`, `Accepted`) and their bodies unchanged, ADR 0036's `weforge-city`

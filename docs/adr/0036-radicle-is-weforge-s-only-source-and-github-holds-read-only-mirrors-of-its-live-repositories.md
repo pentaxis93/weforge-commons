@@ -29,11 +29,10 @@ decision of 2026-12-01, about 19:42Z, that sigil-craft's home becomes a
 private Radicle repository with its private GitHub repository as a one-way
 mirror, as weforge-internal's is. Their reason: secure private storage the
 city can work with, and the GitHub copy the hosted Gemini app reads keeps
-working. sigil-craft holds the craft of the Escape Wheel, a project of the
-operator's that the city holds as one of its rigs since ADR 0039. Its row in
-the table below is the operator's word of the same day, about 20:01Z: like
-weforge-internal's, it shows that the repository exists and nothing of its
-content.
+working. At the time, sigil-craft held the craft of the Escape Wheel and
+was a rig in the city. Its row in the table below is the operator's word
+of the same day, about 20:01Z. Like weforge-internal's, the row lists the
+repository without describing its contents.
 
 Amended 2026-12-12 by the change `craft-public`. On 2026-12-09 at 18:33Z,
 the operator decided to take sigil-craft off the GitHub mirror list once
