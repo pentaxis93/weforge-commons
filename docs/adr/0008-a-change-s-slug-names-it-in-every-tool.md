@@ -49,8 +49,8 @@ already makes the easiest path. The operator chose the second.
 ## Decision
 
 Every WeForge change has a slug, the one name by which it is pointed at in
-Git, in Radicle and in any record that refers to it. A slug is two or three
-words in kebab case pairing the change's subject with its point, as
+Git, in Radicle and in any record that refers to it. A slug is short, usually
+two or three words, in kebab case. It pairs the change's subject with its point, as
 `public-planning` and `landmark-slugs` do. It names the thing, not its state
 or its place in a larger unit, and is not an action with an object, since
 names of that kind recur across members. Slugs form one flat namespace across

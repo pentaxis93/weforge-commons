@@ -148,8 +148,9 @@ limits, stated plainly:
 that GitHub does not yet hold, it scans them for secrets. On the first push
 that is the whole history. A finding holds that repository: nothing of it is
 pushed, and the report names the commit, the file and the rule, never the
-value. A hold is released only by a reviewed change to the scan's
-configuration.
+value. A scan hold clears when a rescan finds no secrets in the history
+that would be pushed. A reviewed change to the scan's configuration or a
+change to the source repository's refs triggers that rescan.
 
 **A mirror that falls behind reaches the Mayor.** A mirror that is behind or
 failing for more than fifteen minutes, or a service that has stopped, is

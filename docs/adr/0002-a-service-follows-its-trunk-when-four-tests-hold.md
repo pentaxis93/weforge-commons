@@ -113,3 +113,6 @@ no change when one of them ships. A service that wants to follow but fails a
 test is changed until it passes, for example by adding the checks or the
 atomic switch, rather than being exempted. A later design that pins a service
 passing all four tests departs from this record and proposes a new one.
+For every eligible service, following trunk makes a checked change live
+without a second repository's pin bump, review and deploy. A deliberate pin
+restores that cost, so its decision records the reason for taking it.

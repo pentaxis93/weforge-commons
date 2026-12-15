@@ -21,18 +21,10 @@ Delivery: Radicle patches to main. A change is done once its patch is merged to 
 
 ## Sessions started here
 
-Where a session starts decides what it reads. Claude Code and Codex load the
-`AGENTS.md` of the working directory, and a session started through the city,
-`gc session new weforge-commons/claude`, works in this repository's checkout
-with the WeForge pack's skills. A session started in this repository
-therefore reads these instructions and none of any member's. The members'
-checkouts sit beside this one on the development host, so a session started
-here reaches every member by path. That is why a change is designed here: its
-home is part of its design, and only a session that can reach every member can
-split a change or choose any of them as its home. A session in a member works
-a change already placed there; when that change turns out to reach other
-repositories, the session takes it back here, where its home and its parts are
-settled.
+A city session started here works in this repository's checkout with the
+WeForge pack's skills. A brainstorm starts in a fresh session that can
+reach every member and choose any of them as the change's home. A WeForge
+hand can start in a rig or in the city.
 
 Tell what a session started here does by what its request asks:
 
@@ -90,8 +82,8 @@ from one stage to the next, while WeForge's sessions often carry nothing
 between them, so each stage starts clean from a handover artifact: the brief,
 then the spec. The WeForge pack's Superpowers skills give no answer on
 sessions and leave them to Superpowers' default, so this rule is a project
-instruction of this repository. It takes precedence over those skills for
-sessions started here only.
+instruction for the WeForge workflow and takes precedence over those skills
+for its sessions.
 [ADR 0005](docs/adr/0005-a-change-is-designed-from-weforge-ecosystem.md)
 records the decision.
 

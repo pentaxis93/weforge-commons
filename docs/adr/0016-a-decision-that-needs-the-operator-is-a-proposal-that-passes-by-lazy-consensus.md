@@ -73,6 +73,12 @@ with a reason, and never lengthens it. Within the window the operator may:
 - −1 with a reason: a veto says why and, where it can, what instead.
 - Ask for more time, which moves the deadline.
 
+The operator sets how long the city waits on their silence, as
+[ADR 0031](0031-a-released-factory-s-defaults-are-cautious-and-its-owner-sets-its-autonomy-in-the-city-s-settings-file.md)
+records. A unilateral extension would keep the city waiting beyond the
+time the operator gave it. The operator can extend their own deadline by
+asking for more time.
+
 The Mayor's channel sends a reminder at two thirds of the window. Silence at
 the deadline is consent: the Mayor proceeds and records that the proposal
 passed. Work the proposal does not block never waits on it.

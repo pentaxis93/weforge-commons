@@ -47,10 +47,9 @@ adding one, since it generalizes the cross-provider review of builds.
 
 ## Consequences
 
-- [CONTRIBUTING.md](../../CONTRIBUTING.md#how-weforge-is-planned) says that
-  the operator approves a spec after its review by a model of another family
-  and one round. ADR 0026 carries an amendment under its Status that names
-  this record, and its body keeps its words.
+- Under [ADR 0026](0026-a-change-runs-as-phase-beads-under-its-epic-and-the-store-is-built-in-layers.md)
+  and [CONTRIBUTING.md](../../CONTRIBUTING.md#how-weforge-is-planned), spec
+  approval follows the return and triage of the cross-family review.
 - A member's text that names Gemini as the reviewer of a kind of work, or
   makes a spec's review a run of its own, follows this record.
 - A harness can serve models of more than one family, so a review's provider

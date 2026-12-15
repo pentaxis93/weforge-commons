@@ -80,7 +80,7 @@ each happens owns it:
    change is linked to it with `bd dep add <this epic> <other epic>`, and a
    change started from an issue carries the issue as the epic's external
    reference, as [Filing an issue here](#filing-an-issue-here) describes.
-2. **The brainstorm**, in a session started in weforge-commons, starts from
+2. **The brainstorm**, in a fresh session that can reach every member, starts from
    the handover brief. The brief is written by the session that had the
    conversation: the liaison, or the Mayor for a change that begins in the
    Mayor's own session. The liaison's mail to the Mayor carries the brief the
@@ -88,11 +88,12 @@ each happens owns it:
    mail alone, making the epic and phase beads and starting the brainstorm's
    session, so a change that waits for its brainstorm is already a record. It
    ends at the approved spec on the slug's branch in the home and
-   the brief rewritten on the epic to match it. The operator approves the
-   spec after its review by a model of another family than its author's and
-   one round, as
+   the brief rewritten on the epic to match it. The spec is approved once its
+   review by a model of another family than its author's has come back and
+   each finding has been triaged, as
    [ADR 0040](docs/adr/0040-a-piece-of-work-is-reviewed-by-a-model-of-another-family-than-its-author-s.md)
-   decides; the brainstorm's session
+   describes. The operator approves a spec they shape directly. The liaison
+   approves an envoy brainstorm's spec on that record. The brainstorm's session
    closes its phase bead with the spec's commit in the reason. In a public
    home the spec becomes public with the change's patch; until then the brief
    stands on its own.
@@ -110,9 +111,11 @@ each happens owns it:
    A task is
    `bd create "<title>" --parent <part> --no-inherit-labels -l <slug> -p <N>`,
    in its part's scope, with blocking edges `bd dep add <later> <earlier>`
-   forming one chain. The Mayor approves the plan when its review passes and
-   closes the plan's phase bead when the approved plan is merged and every
-   part's beads have been made from it. Nothing of the change is slung while
+   forming one chain. A part builds in one stacked worktree, so each task
+   starts from its predecessor's result. Put independent work in separate
+   parts so it can run in parallel. The Mayor approves the plan when its
+   review passes and closes the plan's phase bead once the approved plan is
+   merged and every part's beads have been made from it. Nothing of the change is slung while
    its plan bead is open.
    A plan's Tech Stack follows
    [ADR 0014](docs/adr/0014-weforge-writes-its-programs-in-rust.md): Rust for
@@ -244,11 +247,9 @@ here while its home does not exist yet, as
 [ADR 0005](docs/adr/0005-a-change-is-designed-from-weforge-ecosystem.md) allows, is
 for a public home.
 
-The home is part of the change's design, so the brainstorm settles it, and it
-may be clear earlier. A session in a member therefore works a change already
-placed there. When that change turns out to reach other repositories, the
-session takes it back to weforge-commons, where its home and its parts are
-settled.
+The home is part of the change's design. The brainstorm confirms it even
+when it is apparent from the brief, so its starting session can reach every
+member and choose any of them as the home.
 
 The home holds the spec, the plan and the evidence. The change's epic in the
 planning store holds the rest of its record, as
@@ -355,15 +356,11 @@ ADR.
 
 ## How a change arrives
 
-A change is designed from weforge-commons, as
-[ADR 0005](docs/adr/0005-a-change-is-designed-from-weforge-ecosystem.md) decides
-and the
-[instructions for sessions started there](AGENTS.md#sessions-started-here)
-describe. The change is brainstormed there, because a session started in
-weforge-commons can reach every member and so can split a change or settle
-its home, and a session started in a member sees only that member. The change
-then reaches a member in one of two forms. When the member is its home, it
-arrives as a branch named for the change, holding the approved spec; a fresh
+A brainstorm starts in a session that can reach every member, so it can
+split the change or choose its home, as
+[ADR 0005](docs/adr/0005-a-change-is-designed-from-weforge-ecosystem.md)
+decides. The change then reaches a member in one of two forms. When the
+member is its home, it arrives as a branch named for the change, holding the approved spec; a fresh
 session started in the member, on that branch, plans and executes it as
 Superpowers and the WeForge pack direct, starting from the spec and needing
 nothing from the session that wrote it. When the change is homed elsewhere, its
@@ -530,8 +527,8 @@ decision or a comment is closed at once by whoever gives the answer, with
 `rad issue state --closed`. Open therefore means one thing: not yet answered.
 
 **A change has a slug.** The slug is the one name by which a change is pointed
-at in Git, in Radicle and in any record that refers to it: two or three words
-in kebab case that pair the change's subject with its point, as
+at in Git, in Radicle and in any record that refers to it. It is short, usually
+two or three words, in kebab case. It pairs the change's subject with its point, as
 `public-planning` and `landmark-slugs` do. It names the thing, not its state or
 its place in a larger unit, and it is not an action with an object, such as
 `fix-labels`, since names of that kind recur across members over time. Slugs

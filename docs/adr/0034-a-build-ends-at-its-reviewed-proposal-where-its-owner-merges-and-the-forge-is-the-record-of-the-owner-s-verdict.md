@@ -211,7 +211,11 @@ no hand. A proposal closed
 unmerged is reported to the Mayor once as declined, and nothing is removed:
 what the owner wants next, the feature dropped, done another way or left for
 later, is theirs to say. Each episode is mailed to the Mayor once, and no mail
-carries what the owner wrote.
+carries what the owner wrote. City mail is public and the source repository
+may be private. The Mayor reads the owner's wording on the proposal itself,
+under that repository's access controls. WeForge Method's
+[ADR 0024](https://weforge.build/rad:z2LuffJQq988nTwt4xePkdaD8kpYE/tree/docs/adr/0024-work-that-stops-wakes-the-mayor-by-gas-city-s-events-where-it-fires-them-and-a-sweep-where-it-does-not.md)
+records the same boundary for incident mail.
 
 **The factory answers its owner on the proposal, under its own identity.**
 Each forge records who wrote an entry, and the factory and its owner sign as

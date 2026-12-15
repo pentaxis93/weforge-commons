@@ -74,7 +74,12 @@ priority.
 
 The operator opens a brainstorm; the Mayor does not call for one. Every
 brainstorm opens through the Mayor, which may decline one for want of
-allowance and says when there will be some.
+allowance and says when there will be some. In the
+[city-capacity design](https://weforge.build/rad:z2LuffJQq988nTwt4xePkdaD8kpYE/tree/docs/superpowers/specs/2026-11-12-city-capacity-design.md),
+the person or agent that shapes the project begins the brainstorm and the
+other receives it. For WeForge, the operator shapes the project. An envoy
+starts from the operator's principles. In an agent-led project, that agent
+would initiate its brainstorms.
 
 ## Consequences
 

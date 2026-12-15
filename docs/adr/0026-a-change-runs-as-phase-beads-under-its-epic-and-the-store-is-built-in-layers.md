@@ -42,7 +42,10 @@ orders the layer beneath it:
   `member:<repository>`, in its rig's scope or the city's. Its brief states
   what changes in that repository and what completes the part.
 - A task is a child of its part. The part's tasks form one chain of blocking
-  edges.
+  edges. The build gives a part one stacked worktree with no join step, so each
+  task starts from the preceding task's result. Independent work goes into
+  separate parts that can run in parallel. See the [WeForge Method build
+  guide](https://weforge.build/rad:z2LuffJQq988nTwt4xePkdaD8kpYE/tree/README.md).
 
 Whoever opens a change makes its epic and phase beads then. The phase beads
 make its position visible from the opening, before it has a spec or parts
@@ -55,8 +58,10 @@ ready to build. Each phase closes on its deliverable:
 | build | Every part carrying the slug is closed in every scope | The Mayor |
 | deploy | The parts' deploy tasks are closed | The Mayor |
 
-The operator approves the spec after an outside review and one round. The
-Mayor approves the plan when its review passes. Nothing of a change is slung
+The spec is approved once its review by a model of another family than its
+author's has come back and each finding has been triaged. The operator approves a spec they
+shape directly. The liaison approves an envoy brainstorm's spec on that
+record. The Mayor approves the plan when its review passes. Nothing of a change is slung
 while its plan bead is open. A checkpoint is a deliverable saved and approved
 where it was made; it does not hold finished work for a later formal approval.
 
