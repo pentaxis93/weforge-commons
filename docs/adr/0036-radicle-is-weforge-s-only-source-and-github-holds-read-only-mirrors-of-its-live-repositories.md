@@ -50,6 +50,28 @@ sigil-craft left the list on 2026-12-12; and escapewheel.org is public, so a
 mirror makes it easier to discover. Its row keeps its Radicle visibility,
 public.
 
+Amended 2026-12-18 by the change `public-mirrors`, under the operator's
+decision of 2026-12-18, about 09:23Z, that every active public repository is
+mirrored to GitHub, read-only, under this record. The decision is a
+criterion, active and public, and the city applies it: it amends this record
+and Babbie's list together and gives the operator an account of what it
+added and of any active public repository it left off, with the reason, so
+the operator need not name each repository. Their reasons: the city
+keeps Radicle as its only source while its public work gains GitHub's
+visibility; and a designer with access to the repositories then reads any
+public repository from its mirror. The city read as WeForge's public
+repositories the thirteen its seed served on 2026-12-18, each of whose `main`
+had moved that month, so all thirteen were active. Nine were already listed;
+`pentaxis93-nix-config`, `pentaxis93.dev` and `prayer-wheel` were added, each
+public as on Radicle, each with its README's `## Source` section. The paper's
+record, `gazette`, was left off for now: its README is written by
+gazette-works under Gazette's own key, so its notice needs a change there
+first. The public repositories on Babbie's node that the seed did not serve
+were left off, since a public mirror's source must be on the seed before its
+setup: `pentaxis93-dotfiles`, which was active, and others whose `main` had
+not moved since the summer, attics, proofs and other people's projects. No
+private repository was added.
+
 ## Context
 
 The operator plans in a project of the Claude app. The project reads GitHub
@@ -94,7 +116,7 @@ The operator's decisions, with their reasons:
   other of the operator's projects they add to it by a decision of their
   own; the rest of their repositories are not mirrored.
 
-The ten repositories mirrored, each under the name its Radicle project
+The thirteen repositories mirrored, each under the name its Radicle project
 bears, with the visibility it has on Radicle:
 
 | GitHub name | RID | Visibility |
@@ -109,6 +131,9 @@ bears, with the visibility it has on Radicle:
 | gazette-works | `rad:z3uwKPq1r8VKRzdvFBNmyJbBouZUW` | public |
 | gazette-craft | `rad:zHJVYL5q3WW7umfLXAab65pLEB5a` | public |
 | escapewheel.org | `rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6` | public |
+| pentaxis93-nix-config | `rad:z4CJuBukmtGdmNLCdVSGj5dRAWn5s` | public |
+| pentaxis93.dev | `rad:z4ZDkDzcL752P8qzZrQXuUen1Yc8K` | public |
+| prayer-wheel | `rad:z3V6mdzcLjXgLXF8PJ9e7HXZFkLJw` | public |
 
 The city's mirror waits for the city's repository to be seeded.
 
@@ -120,7 +145,9 @@ encrypted secrets, a push cannot be recalled, and planning rarely needs it.
 The operator may add it later by a decision of their own.
 
 A repository is added to the list, or taken off it, only by the operator's
-decision, which amends this record and Babbie's list together. The list is
+decision, which amends this record and Babbie's list together. Their
+decision of 2026-12-18 is such a decision for every repository that is active
+and public: the city applies it, as that day's amendment says. The list is
 kept here because weforge-infra, which carries it out, is private and the
 planning project cannot read it.
 

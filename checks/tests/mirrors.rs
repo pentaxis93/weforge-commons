@@ -3,8 +3,8 @@ use weforge_commons_checks::{OrFail, first_word, read, root, sections, tables};
 
 const RECORD: &str = "docs/adr/0036-radicle-is-weforge-s-only-source-and-github-holds-read-only-mirrors-of-its-live-repositories.md";
 
-/// The ten repositories mirrored, each with its GitHub name, its RID and its visibility.
-const MIRRORS: [(&str, &str, &str); 10] = [
+/// The thirteen repositories mirrored, each with its GitHub name, its RID and its visibility.
+const MIRRORS: [(&str, &str, &str); 13] = [
     ("weforge-city", "rad:zBHqhkM1cFioJbwsVithywp6wLVx", "public"),
     ("weforge-hub", "rad:zyT4ocmuv2yx1aT2B9CQVwtVoFzr", "public"),
     (
@@ -47,6 +47,21 @@ const MIRRORS: [(&str, &str, &str); 10] = [
         "rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6",
         "public",
     ),
+    (
+        "pentaxis93-nix-config",
+        "rad:z4CJuBukmtGdmNLCdVSGj5dRAWn5s",
+        "public",
+    ),
+    (
+        "pentaxis93.dev",
+        "rad:z4ZDkDzcL752P8qzZrQXuUen1Yc8K",
+        "public",
+    ),
+    (
+        "prayer-wheel",
+        "rad:z3V6mdzcLjXgLXF8PJ9e7HXZFkLJw",
+        "public",
+    ),
 ];
 
 /// The record's text with each run of whitespace folded to one space, so that a phrase or a
@@ -82,7 +97,7 @@ fn the_record_is_titled_dated_and_accepted() {
 }
 
 #[test]
-fn the_record_names_the_ten_mirrors_with_their_rids_and_visibility() {
+fn the_record_names_the_thirteen_mirrors_with_their_rids_and_visibility() {
     let (_, decision) = sections(&record_lines(), "## ")
         .into_iter()
         .find(|(heading, _)| heading == "Decision")
@@ -109,8 +124,10 @@ fn the_record_names_the_ten_mirrors_with_their_rids_and_visibility() {
         );
     }
     assert!(
-        decision.join(" ").contains("The ten repositories mirrored"),
-        "{RECORD}: the Decision must state that ten repositories are mirrored"
+        decision
+            .join(" ")
+            .contains("The thirteen repositories mirrored"),
+        "{RECORD}: the Decision must state that thirteen repositories are mirrored"
     );
 }
 
