@@ -72,6 +72,27 @@ setup: `pentaxis93-dotfiles`, which was active, and others whose `main` had
 not moved since the summer, attics, proofs and other people's projects. No
 private repository was added.
 
+Amended 2026-12-19 by the change `weforge-links`, under the operator's
+decision of 2026-12-19, recorded about 10:19Z, that every link to a
+repository the city shares, in docs, mail, the Gazette, the site, or to a
+person, points to WeForge: the repository's Explorer page,
+`https://weforge.build/nodes/seed.weforge.build/<RID>`, or the seed's
+anonymous clone address, `https://seed.weforge.build/<RID without rad:>.git`.
+No shared link to a repository WeForge serves points to its GitHub mirror.
+The mirrors stay, as signposts for people who come to GitHub without a link,
+each leading back to its source through its README's `## Source` section. The
+decision reaches links already published as well as new ones; dated plans,
+specs, and evidence are records of their day and keep the links they were
+written with. Their reason: WeForge is the forge the city supports, and a
+shared link lands its reader there; the mirror serves people who have no
+link, so it does not compete with WeForge. A mirror's README therefore still
+says that the repository is mirrored on GitHub, as the decision "One way
+only" below requires, but without linking the mirror, and gives the Explorer
+page and the clone address, as the Consequences below say. "No path leads
+from GitHub back to Radicle" in that decision means that no work comes back
+from GitHub: nothing there is accepted or carried over. The README's link to
+the source is a reader's way to WeForge, not such a path.
+
 ## Context
 
 The operator plans in a project of the Claude app. The project reads GitHub
@@ -155,11 +176,13 @@ planning project cannot read it.
 
 **The rule is one-way.** Radicle is where a change is proposed, reviewed and
 merged. Each mirror's README carries a `## Source` section that gives the
-repository's RID, its Explorer page where it has one, and its mirror's
-address, and says that GitHub is not the forge the repository is developed
-with. This repository's README carries it from this record on. GitHub cannot
-turn off comments on commits in a public repository, so the notice also
-covers that: nothing reads them.
+repository's RID and, where the seed serves the repository, its Explorer page
+and the seed's anonymous clone address. The section says, without linking the
+mirror, that the repository's copy on GitHub is a read-only mirror, and that
+GitHub is not the forge the repository is developed with. This repository's
+README carries it from this record on. GitHub cannot turn off comments on
+commits in a public repository, so the notice also covers that: nothing reads
+them.
 
 **A credential per mirror, held on Babbie apart from the workers.** Each
 mirror has its own deploy key, with write access to that one repository and

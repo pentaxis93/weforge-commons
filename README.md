@@ -24,9 +24,10 @@ records why the record is public.
 
 This repository's source is on Radicle, at
 `rad:z4AwmzGV2fgzyck7sCvy8cwNqeJpY`; read it at
-<https://weforge.build/nodes/seed.weforge.build/rad:z4AwmzGV2fgzyck7sCvy8cwNqeJpY>.
-GitHub holds a read-only mirror of its main branch and tags at
-<https://github.com/pentaxis93/weforge-commons>. GitHub is not the forge this
+<https://weforge.build/nodes/seed.weforge.build/rad:z4AwmzGV2fgzyck7sCvy8cwNqeJpY>,
+or clone it without credentials from
+<https://seed.weforge.build/z4AwmzGV2fgzyck7sCvy8cwNqeJpY.git>. GitHub holds a
+read-only mirror of its main branch and tags. GitHub is not the forge this
 repository is developed with: it takes no issues or pull requests. Propose a
 change, or report a problem, with a patch or an issue on Radicle.
 [ADR 0036](docs/adr/0036-radicle-is-weforge-s-only-source-and-github-holds-read-only-mirrors-of-its-live-repositories.md)
