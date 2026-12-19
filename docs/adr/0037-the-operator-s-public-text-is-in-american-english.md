@@ -25,6 +25,17 @@ spelling corrections. Readers can get a correction as soon as someone spots
 the error. Sequence spelling fixes around active patches that touch the same
 text as you would any overlapping changes.
 
+On 2026-12-19 the operator decided that WeForge's public text uses the
+serial comma, "A, B, and C": its sites, its READMEs, its documents, and its
+programs' messages. New text is written that way, and the change
+`weforge-links` brought WeForge's existing site pages and READMEs to it in
+one pass. The decision sets punctuation only: the spelling above still holds,
+and each project still sets its own register. Their reason: the serial comma
+is the convention of American technical writing, as the Chicago Manual of
+Style and Google's and Microsoft's developer style guides give it, and with
+it all the operator's public text reads in one style, as escapewheel.org's
+already did.
+
 ## Consequences
 
 [CONTRIBUTING.md](../../CONTRIBUTING.md) states the rule for contributors.

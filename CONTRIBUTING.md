@@ -392,10 +392,10 @@ repository on another forge keeps the name it has there.
 
 Use American English spelling in public documents, READMEs, sites, and
 program messages. Correct existing spelling when your patch touches the text.
-A patch can also correct spelling on its own. Each project sets its own
-register. See
+A patch can also correct spelling on its own. Use the serial comma, "A, B,
+and C", in the same text. Each project sets its own register. See
 [ADR 0037](docs/adr/0037-the-operator-s-public-text-is-in-american-english.md)
-for the decision and its reasons.
+for the decisions and their reasons.
 
 ## Continuous integration
 
