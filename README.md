@@ -95,6 +95,7 @@ title states the decision, and the status says whether the record still binds.
 
 | ADR | Title | Status |
 | --- | --- | --- |
+| [0042](docs/adr/0042-weforge-commons-and-gazette-craft-take-the-mit-license-and-weforge-infra-takes-none-while-it-is-private.md) | weforge-commons and gazette-craft take the MIT License, and weforge-infra takes none while it is private | Accepted |
 | [0041](docs/adr/0041-the-factory-signs-with-its-person-s-key-and-the-light-install-leaves-the-machine-as-it-was.md) | The factory signs with its person's key and the light install leaves the machine as it was | Proposed |
 | [0040](docs/adr/0040-a-piece-of-work-is-reviewed-by-a-model-of-another-family-than-its-author-s.md) | A piece of work is reviewed by a model of another family than its author's | Accepted |
 | [0039](docs/adr/0039-the-city-is-its-operator-s-and-is-named-for-them.md) | The city is its operator's and is named for them | Accepted |
@@ -136,3 +137,9 @@ title states the decision, and the status says whether the record still binds.
 | [0003](docs/adr/0003-one-home-repository-per-change.md) | One home repository per change | Accepted |
 | [0002](docs/adr/0002-a-service-follows-its-trunk-when-four-tests-hold.md) | A service follows its trunk when four tests hold | Accepted |
 | [0001](docs/adr/0001-ecosystem-decisions-live-in-weforge-ecosystem.md) | Ecosystem decisions live in weforge-ecosystem | Superseded |
+
+## License
+
+This repository is licensed under the MIT License. See [LICENSE](LICENSE).
+[ADR 0042](docs/adr/0042-weforge-commons-and-gazette-craft-take-the-mit-license-and-weforge-infra-takes-none-while-it-is-private.md)
+records the decision and its reason.
