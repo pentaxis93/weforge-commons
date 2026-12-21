@@ -1,0 +1,100 @@
+# 45. WeForge hosts a factory for each of Second Wind's clients, and the operator's factory runs on the same hosting
+
+Date: 2026-12-21
+
+## Status
+
+Accepted
+
+Supersedes, with
+[ADR 0047](0047-the-weforge-ecosystem-has-no-front-door-and-weforge-does-not-aim-at-mass-adoption.md),
+[ADR 0019](0019-the-factory-s-front-door-is-a-light-install-in-the-adopter-s-own-account-and-the-box-is-its-always-on-form.md).
+Amends
+[ADR 0017](0017-the-factory-is-delivered-as-a-box-of-its-own-built-from-one-definition-weforge-owns.md),
+[ADR 0024](0024-weforge-s-repositories-are-arranged-by-offer-and-the-factory-is-one-repository.md)
+and
+[ADR 0041](0041-the-factory-signs-with-its-person-s-key-and-the-light-install-leaves-the-machine-as-it-was.md).
+
+## Context
+
+[ADR 0017](0017-the-factory-is-delivered-as-a-box-of-its-own-built-from-one-definition-weforge-owns.md)
+delivered the factory as a box of its own, a guest on the adopter's machine
+or the same environment on a server, built from one definition that WeForge
+maintains and its own machines consume.
+[ADR 0019](0019-the-factory-s-front-door-is-a-light-install-in-the-adopter-s-own-account-and-the-box-is-its-always-on-form.md)
+made a light install in the adopter's own account the way in, and left the
+box as the home of a factory that runs day and night, on the adopter's
+server or on WeForge's.
+[ADR 0024](0024-weforge-s-repositories-are-arranged-by-offer-and-the-factory-is-one-repository.md)
+named three offers: the factory, which a person installs; Cloud, a factory
+WeForge runs for someone; and the Hub.
+[ADR 0041](0041-the-factory-signs-with-its-person-s-key-and-the-light-install-leaves-the-machine-as-it-was.md)
+gave the light install two forms on a person's own machine.
+
+On 2026-12-20 the operator parked the hosted service, and no work served it.
+On 2026-12-21 they decided that hosting returns, for Second Wind's clients
+specifically, and that the route's next milestone is a private city: a city
+stood up by hand from the definition's template on WeForge's hosting,
+building to GitHub, for a named person. The first is a city of the
+operator's own. It is recorded here because it binds the factory's
+repository, the repository that declares WeForge's hosts and every member
+the factory is built from.
+
+Two other milestones were weighed and declined. Keeping the factory release
+without its parts for strangers would not exercise a hosted city at all.
+Setting no milestone until a client is near would leave the path a client's
+city takes untried until a client needs it.
+
+## Decision
+
+A factory that WeForge serves runs on WeForge's hosting. Each of Second
+Wind's clients has a city of their own there, in an account of its own, made
+from the definition's template and run under the client's own policies.
+
+The first cities are stood up by hand, before any part of standing one up is
+made a product.
+
+Once a hosted city works, the operator's own factory runs on the same
+hosting, as a city made the same way. There is one factory, not two: the
+city WeForge runs every day takes the path a client's city takes, so every
+day of WeForge's own work tests that path.
+
+WeForge does not offer hosting on its own, a factory run for anyone apart
+from Second Wind's clients.
+
+## Consequences
+
+ADR 0017's box has one home, WeForge's hosting, and the factory is not
+installed as a guest on a client's machine. Its one definition, consumed by
+WeForge's machines and by every hosted city, stands, and a release of WeForge
+is still a release of the definition's whole pinned set.
+
+ADR 0019 is superseded. Its light install goes under ADR 0047, and the
+always-on box it kept becomes the hosted city of this record.
+
+ADR 0024's Cloud is this hosting, for Second Wind's clients. The factory is
+not an offer a person installs.
+
+The forms ADR 0041 gives the light install on a person's own machine are not
+built. The change `light-install` keeps only the part that stands a city up
+in its own account on WeForge's hosting. The decisions of ADR 0041 that bear
+only on a person's own machine no longer bind: Nix installed where it is
+absent, Linux as the only supported system, an uninstall that leaves the
+machine as it was, and the disclosure of an administrator's rule in the
+person's account. What it decides of a city's own account, with no
+administrator's right for its workers, holds for every hosted city.
+
+Each hosted city's account keeps its workers from reaching another city's
+home, so the boundary that ADR 0041's separate account drew around a
+person's credentials is drawn here between clients.
+
+A hosted city is made from the definition's template, as
+[ADR 0025](0025-the-definition-carries-the-packs-and-is-installed-in-an-account-and-a-city-holds-only-its-owner-s-choices.md)
+decides, so the template comes before the first hosted city.
+
+What a paid hosted service needs is settled with the hosting work before a
+client's city is stood up. That includes unattended agents on a client's
+subscription and secrets kept for a client.
+
+The cost taken is that WeForge runs and keeps every client's city on its own
+hosting, and every client depends on that hosting staying up.

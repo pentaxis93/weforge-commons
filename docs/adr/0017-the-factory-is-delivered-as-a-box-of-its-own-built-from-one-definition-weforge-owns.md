@@ -12,6 +12,18 @@ a person first installs the factory into their own account, with an uninstall
 that leaves the machine as it was, and the box is the form of a factory that
 runs day and night.
 
+Amended 2026-12-21 by
+[ADR 0045](0045-weforge-hosts-a-factory-for-each-of-second-wind-s-clients-and-the-operator-s-factory-runs-on-the-same-hosting.md):
+the box has one home, WeForge's hosting, where each of Second Wind's clients
+has a city in an account of its own and the operator's factory runs the same
+way; the factory is not installed on a client's machine. The one definition
+stands.
+
+Amended 2026-12-21 by
+[ADR 0047](0047-the-weforge-ecosystem-has-no-front-door-and-weforge-does-not-aim-at-mass-adoption.md):
+the ecosystem is joined by invitation alone, and registration on the seed is
+not offered to outsiders.
+
 ## Context
 
 WeForge's factory is the city, its agents and the tools they run with. It has

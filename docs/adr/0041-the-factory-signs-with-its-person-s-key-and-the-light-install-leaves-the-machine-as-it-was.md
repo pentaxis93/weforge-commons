@@ -12,6 +12,13 @@ Amends
 and
 [ADR 0033](0033-the-factory-signs-as-itself-on-every-forge-and-on-github-it-is-an-app-its-owner-registers-and-installs.md).
 
+Amended 2026-12-21 by
+[ADR 0045](0045-weforge-hosts-a-factory-for-each-of-second-wind-s-clients-and-the-operator-s-factory-runs-on-the-same-hosting.md):
+the light install's forms on a person's own machine are not built, and its
+decisions that bear only on such a machine no longer bind. A city's own
+account, whose workers hold no administrator's right, holds for every city
+on WeForge's hosting.
+
 ## Context
 
 On 2026-11-11 the operator chose the light install in ADR 0019 so that a

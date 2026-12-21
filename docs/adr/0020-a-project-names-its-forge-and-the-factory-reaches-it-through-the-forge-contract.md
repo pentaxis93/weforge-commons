@@ -35,6 +35,14 @@ the contract has thirteen verbs, `comments` and `comment` joining the eleven;
 `comments` reads what has been written on a proposal, and `comment` writes
 there under the factory's own identity.
 
+Amended 2026-12-21 by
+[ADR 0046](0046-a-factory-reaches-each-forge-through-an-adapter-and-the-radicle-adapter-builds-to-the-weforge-ecosystem-alone.md):
+the adapter decides where a factory's work lands. The GitHub adapter builds
+to personal repositories on GitHub, public or private, and the Radicle
+adapter builds to the WeForge ecosystem alone. The release's proof from the
+site is replaced by a city on WeForge's hosting delivering a change to one of
+the operator's GitHub repositories as a merged pull request.
+
 ## Context
 
 Every WeForge repository is a Radicle repository, and the factory delivers its

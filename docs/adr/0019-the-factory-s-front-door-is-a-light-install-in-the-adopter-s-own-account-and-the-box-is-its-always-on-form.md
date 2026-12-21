@@ -4,7 +4,13 @@ Date: 2026-11-11
 
 ## Status
 
-Accepted
+Superseded by
+[ADR 0045](0045-weforge-hosts-a-factory-for-each-of-second-wind-s-clients-and-the-operator-s-factory-runs-on-the-same-hosting.md)
+and
+[ADR 0047](0047-the-weforge-ecosystem-has-no-front-door-and-weforge-does-not-aim-at-mass-adoption.md)
+on 2026-12-21: the ecosystem has no front door and WeForge offers no light
+install for strangers, and a factory WeForge serves runs in a city of its own
+on WeForge's hosting.
 
 Amends
 [ADR 0017](0017-the-factory-is-delivered-as-a-box-of-its-own-built-from-one-definition-weforge-owns.md).

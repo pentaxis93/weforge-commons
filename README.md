@@ -95,6 +95,9 @@ title states the decision, and the status says whether the record still binds.
 
 | ADR | Title | Status |
 | --- | --- | --- |
+| [0047](docs/adr/0047-the-weforge-ecosystem-has-no-front-door-and-weforge-does-not-aim-at-mass-adoption.md) | The WeForge ecosystem has no front door, and WeForge does not aim at mass adoption | Accepted |
+| [0046](docs/adr/0046-a-factory-reaches-each-forge-through-an-adapter-and-the-radicle-adapter-builds-to-the-weforge-ecosystem-alone.md) | A factory reaches each forge through an adapter, and the Radicle adapter builds to the WeForge ecosystem alone | Accepted |
+| [0045](docs/adr/0045-weforge-hosts-a-factory-for-each-of-second-wind-s-clients-and-the-operator-s-factory-runs-on-the-same-hosting.md) | WeForge hosts a factory for each of Second Wind's clients, and the operator's factory runs on the same hosting | Accepted |
 | [0044](docs/adr/0044-what-runs-is-read-from-what-runs-it.md) | What runs is read from what runs it | Accepted |
 | [0043](docs/adr/0043-a-credit-gate-s-status-answer-carries-its-estimate-under-one-of-three-bases-as-the-capacity-meter-reads-it.md) | A credit gate's status answer carries its estimate under one of three bases, as the capacity meter reads it | Accepted |
 | [0042](docs/adr/0042-weforge-commons-and-gazette-craft-take-the-mit-license-and-weforge-infra-takes-none-while-it-is-private.md) | weforge-commons and gazette-craft take the MIT License, and weforge-infra takes none while it is private | Accepted |
@@ -120,7 +123,7 @@ title states the decision, and the status says whether the record still binds.
 | [0022](docs/adr/0022-on-github-the-factory-works-as-the-person-s-account-and-writes-only-to-what-that-account-owns.md) | On GitHub, the factory works as the person's account, and writes only to what that account owns | Superseded |
 | [0021](docs/adr/0021-a-project-s-config-toml-names-its-forge-in-forge-and-its-hub-in-hub.md) | A project's `config.toml` names its forge in `[forge]` and its Hub in `[hub]` | Accepted |
 | [0020](docs/adr/0020-a-project-names-its-forge-and-the-factory-reaches-it-through-the-forge-contract.md) | A project names its forge, and the factory reaches it through the forge contract | Accepted |
-| [0019](docs/adr/0019-the-factory-s-front-door-is-a-light-install-in-the-adopter-s-own-account-and-the-box-is-its-always-on-form.md) | The factory's front door is a light install in the adopter's own account, and the box is its always-on form | Accepted |
+| [0019](docs/adr/0019-the-factory-s-front-door-is-a-light-install-in-the-adopter-s-own-account-and-the-box-is-its-always-on-form.md) | The factory's front door is a light install in the adopter's own account, and the box is its always-on form | Superseded |
 | [0018](docs/adr/0018-the-adopter-is-the-active-pole-and-what-crosses-to-it-is-a-record-first.md) | The adopter is the active pole, and what crosses to it is a record first | Accepted |
 | [0017](docs/adr/0017-the-factory-is-delivered-as-a-box-of-its-own-built-from-one-definition-weforge-owns.md) | The factory is delivered as a box of its own, built from one definition WeForge owns | Accepted |
 | [0016](docs/adr/0016-a-decision-that-needs-the-operator-is-a-proposal-that-passes-by-lazy-consensus.md) | A decision that needs the operator is a proposal that passes by lazy consensus | Accepted |

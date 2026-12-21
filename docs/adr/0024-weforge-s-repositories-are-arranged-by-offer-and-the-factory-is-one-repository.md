@@ -10,6 +10,14 @@ Amended 2026-11-29 by [ADR 0039](0039-the-city-is-its-operator-s-and-is-named-fo
 the city is its operator's, and its repository takes the name
 `pentaxis93-city`.
 
+Amended 2026-12-21 by
+[ADR 0045](0045-weforge-hosts-a-factory-for-each-of-second-wind-s-clients-and-the-operator-s-factory-runs-on-the-same-hosting.md)
+and
+[ADR 0047](0047-the-weforge-ecosystem-has-no-front-door-and-weforge-does-not-aim-at-mass-adoption.md):
+the factory is not an offer a person installs; Cloud is WeForge's hosting
+for Second Wind's clients; and the Hub is the ecosystem's shared home,
+joined by invitation. The arrangement of the repositories stands.
+
 ## Context
 
 WeForge has three offers since 10 November 2026: the factory, which a person
