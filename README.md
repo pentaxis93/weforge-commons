@@ -95,6 +95,7 @@ title states the decision, and the status says whether the record still binds.
 
 | ADR | Title | Status |
 | --- | --- | --- |
+| [0043](docs/adr/0043-a-credit-gate-s-status-answer-carries-its-estimate-under-one-of-three-bases-as-the-capacity-meter-reads-it.md) | A credit gate's status answer carries its estimate under one of three bases, as the capacity meter reads it | Accepted |
 | [0042](docs/adr/0042-weforge-commons-and-gazette-craft-take-the-mit-license-and-weforge-infra-takes-none-while-it-is-private.md) | weforge-commons and gazette-craft take the MIT License, and weforge-infra takes none while it is private | Accepted |
 | [0041](docs/adr/0041-the-factory-signs-with-its-person-s-key-and-the-light-install-leaves-the-machine-as-it-was.md) | The factory signs with its person's key and the light install leaves the machine as it was | Proposed |
 | [0040](docs/adr/0040-a-piece-of-work-is-reviewed-by-a-model-of-another-family-than-its-author-s.md) | A piece of work is reviewed by a model of another family than its author's | Accepted |
