@@ -93,6 +93,21 @@ from GitHub back to Radicle" in that decision means that no work comes back
 from GitHub: nothing there is accepted or carried over. The README's link to
 the source is a reader's way to WeForge, not such a path.
 
+Amended 2026-12-21 by the change `liaison-record`, under the operator's
+decision of 2026-12-21, about 16:21Z, that the city liaison's notebook gets
+a private Radicle home and a private, read-only GitHub mirror, as
+weforge-internal has. The notebook is a git repository of linked notes that
+the liaison keeps of the work and reads at every start, and it had no remote.
+The home gives it a copy beyond Babbie, and the mirror lets a reader with
+access to the private GitHub repository read the state of WeForge's work from
+the notebook itself; a separate repository for that reader would duplicate it
+and drift. Two costs are accepted: the notebook's whole content sits in a
+private repository on GitHub, and a note removed by rewriting the notebook's
+history stays in the copies already pushed until those are purged. This
+record says what kind of repository the notebook is and publishes nothing of
+its notes. The notebook keeps no README, so its mirror carries no `## Source`
+section.
+
 ## Context
 
 The operator plans in a project of the Claude app. The project reads GitHub
@@ -137,7 +152,7 @@ The operator's decisions, with their reasons:
   other of the operator's projects they add to it by a decision of their
   own; the rest of their repositories are not mirrored.
 
-The thirteen repositories mirrored, each under the name its Radicle project
+The fourteen repositories mirrored, each under the name its Radicle project
 bears, with the visibility it has on Radicle:
 
 | GitHub name | RID | Visibility |
@@ -149,6 +164,7 @@ bears, with the visibility it has on Radicle:
 | weforge-explorer | `rad:zfDzx7HXQQjT1x9ue1iMyHsjydQy` | public |
 | weforge-docket | `rad:z4De6Hp2tRvKbzFq85uyybQucNnii` | public |
 | weforge-internal | `rad:z3dAKigw9d31yebBYECBqDH7nDHEc` | private |
+| weforge-liaison | `rad:zuvZcHNYEQ9Zm2wyoqTtVaeTigQB` | private |
 | gazette-works | `rad:z3uwKPq1r8VKRzdvFBNmyJbBouZUW` | public |
 | gazette-craft | `rad:zHJVYL5q3WW7umfLXAab65pLEB5a` | public |
 | escapewheel.org | `rad:z3qzBQqJpzAQnQ1NRfUXxUT7eXNb6` | public |
