@@ -9,6 +9,13 @@ Proposed
 Amended 2026-12-12 by [ADR 0041](0041-the-factory-signs-with-its-person-s-key-and-the-light-install-leaves-the-machine-as-it-was.md):
 An upgrade verifies the release's signed statement.
 
+Amended 2026-12-21 by
+[ADR 0045](0045-weforge-hosts-a-factory-for-each-of-second-wind-s-clients-and-the-operator-s-factory-runs-on-the-same-hosting.md):
+the definition is installed in a city's account on WeForge's hosting, one
+city to a machine, and not by a person on their own machine. Once a hosted
+city works, the operator's factory is installed the same way, not by a path
+of its own.
+
 ## Context
 
 [ADR 0017](0017-the-factory-is-delivered-as-a-box-of-its-own-built-from-one-definition-weforge-owns.md)

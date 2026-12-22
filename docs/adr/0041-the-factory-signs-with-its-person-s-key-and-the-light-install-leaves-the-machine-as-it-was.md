@@ -13,11 +13,14 @@ and
 [ADR 0033](0033-the-factory-signs-as-itself-on-every-forge-and-on-github-it-is-an-app-its-owner-registers-and-installs.md).
 
 Amended 2026-12-21 by
-[ADR 0045](0045-weforge-hosts-a-factory-for-each-of-second-wind-s-clients-and-the-operator-s-factory-runs-on-the-same-hosting.md):
+[ADR 0045](0045-weforge-hosts-a-factory-for-each-of-second-wind-s-clients-and-the-operator-s-factory-runs-on-the-same-hosting.md)
+and
+[ADR 0047](0047-the-weforge-ecosystem-has-no-front-door-and-weforge-does-not-aim-at-mass-adoption.md):
 the light install's forms on a person's own machine are not built, and its
 decisions that bear only on such a machine no longer bind. A city's own
 account, whose workers hold no administrator's right, holds for every city
-on WeForge's hosting.
+on WeForge's hosting. The GitHub path that its last consequence leaves to the
+next release is the private city's.
 
 ## Context
 

@@ -21,7 +21,7 @@ delivering a change to one of their own GitHub repositories.
 keeps Radicle as WeForge's only source, with read-only mirrors on GitHub.
 
 Neither says where on each forge a factory's work may land. A Radicle
-adapter could be asked to serve any seed, network or node a person sets up,
+adapter could be asked to serve any seed, network, or node a person sets up,
 and the question whether WeForge keeps Radicle at all had been put to the
 operator.
 
@@ -30,7 +30,7 @@ The operator decided on 2026-12-21, beside
 and
 [ADR 0047](0047-the-weforge-ecosystem-has-no-front-door-and-weforge-does-not-aim-at-mass-adoption.md).
 It is recorded here because it binds the pack, its two adapters, every city's
-configuration and every member's account of how its work is delivered.
+configuration, and every member's account of how its work is delivered.
 
 ## Decision
 
@@ -47,7 +47,7 @@ forge contract, and the adapter decides where the factory's work lands:
 
 WeForge's Radicle support serves that ecosystem alone. A Radicle
 configuration or deployment of any other kind, such as another seed, a
-private network or a node set up its own way, is not supported.
+private network, or a node set up its own way, is not supported.
 
 The reasons are technical. WeForge's public forge, and the ecosystem the
 Gazette reports on, are made of Radicle, and GitHub cannot carry them. With
@@ -59,12 +59,15 @@ leaves its adapter one seed and one configuration to support.
 
 ADR 0020's rules stand. A project names its forge, one per project, and every
 forge operation goes through the contract. What this record adds is where
-each adapter lands work. ADR 0020's release proof from the site is replaced
-by the private city's proof under ADR 0045: a city stood up by hand on
-WeForge's hosting delivers a change to one of the operator's own GitHub
-repositories as a merged pull request.
+each adapter lands work. ADR 0020's release proof from the site is retired
+with the factory release under ADR 0047, and the private city's milestone
+under ADR 0045 takes its place: a city stood up by hand on WeForge's hosting
+delivers a change to one of the operator's own GitHub repositories as a
+merged pull request.
 
-The GitHub adapter is the one a hosted city builds through. The GitHub side
+A hosted city builds through the adapter of the forge its project names:
+GitHub for repositories on GitHub, a client's or the operator's, and Radicle
+for the ecosystem's. The GitHub side
 and the Radicle side are each a narrow set of acts under the one contract and
 the one factory, so the factory does not grow two change loops.
 

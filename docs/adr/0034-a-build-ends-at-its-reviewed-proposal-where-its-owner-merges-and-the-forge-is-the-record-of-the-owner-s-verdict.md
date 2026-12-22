@@ -33,6 +33,15 @@ Amends
 at an owner's merge, a commit is proven merged by the merged head's descent
 from it, and what the merge does not hold is kept by a ref.
 
+Amended 2026-12-21 by
+[ADR 0045](0045-weforge-hosts-a-factory-for-each-of-second-wind-s-clients-and-the-operator-s-factory-runs-on-the-same-hosting.md)
+and
+[ADR 0047](0047-the-weforge-ecosystem-has-no-front-door-and-weforge-does-not-aim-at-mass-adoption.md):
+the factory release, which was to build the Radicle half first and leave the
+GitHub half to the next release, is replaced by the private city, which
+builds to GitHub. When each half is built follows the route, not a release.
+ADR 0019's light install, which its consequences name, is superseded.
+
 ## Context
 
 [ADR 0031](0031-a-released-factory-s-defaults-are-cautious-and-its-owner-sets-its-autonomy-in-the-city-s-settings-file.md)

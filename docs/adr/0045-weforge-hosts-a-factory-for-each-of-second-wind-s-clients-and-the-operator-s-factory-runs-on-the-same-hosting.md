@@ -11,7 +11,11 @@ Supersedes, with
 [ADR 0019](0019-the-factory-s-front-door-is-a-light-install-in-the-adopter-s-own-account-and-the-box-is-its-always-on-form.md).
 Amends
 [ADR 0017](0017-the-factory-is-delivered-as-a-box-of-its-own-built-from-one-definition-weforge-owns.md),
-[ADR 0024](0024-weforge-s-repositories-are-arranged-by-offer-and-the-factory-is-one-repository.md)
+[ADR 0020](0020-a-project-names-its-forge-and-the-factory-reaches-it-through-the-forge-contract.md),
+[ADR 0024](0024-weforge-s-repositories-are-arranged-by-offer-and-the-factory-is-one-repository.md),
+[ADR 0025](0025-the-definition-carries-the-packs-and-is-installed-in-an-account-and-a-city-holds-only-its-owner-s-choices.md),
+[ADR 0033](0033-the-factory-signs-as-itself-on-every-forge-and-on-github-it-is-an-app-its-owner-registers-and-installs.md),
+[ADR 0034](0034-a-build-ends-at-its-reviewed-proposal-where-its-owner-merges-and-the-forge-is-the-record-of-the-owner-s-verdict.md),
 and
 [ADR 0041](0041-the-factory-signs-with-its-person-s-key-and-the-light-install-leaves-the-machine-as-it-was.md).
 
@@ -36,8 +40,9 @@ On 2026-12-21 they decided that hosting returns, for Second Wind's clients
 specifically, and that the route's next milestone is a private city: a city
 stood up by hand from the definition's template on WeForge's hosting,
 building to GitHub, for a named person. The first is a city of the
-operator's own. It is recorded here because it binds the factory's
-repository, the repository that declares WeForge's hosts and every member
+operator's own, and it proves the hosted path before the operator's main
+factory moves onto it. It is recorded here because it binds the factory's
+repository, the repository that declares WeForge's hosts, and every member
 the factory is built from.
 
 Two other milestones were weighed and declined. Keeping the factory release
@@ -67,8 +72,7 @@ hosting, as a city made the same way, on a machine of its own. There is one
 factory, not two: the city WeForge runs every day takes the path a client's
 city takes, so every day of WeForge's own work tests that path.
 
-WeForge does not offer hosting on its own, a factory run for anyone apart
-from Second Wind's clients.
+WeForge does not run a factory for anyone apart from Second Wind's clients.
 
 ## Consequences
 
@@ -84,13 +88,14 @@ ADR 0024's Cloud is this hosting, for Second Wind's clients. The factory is
 not an offer a person installs.
 
 The forms ADR 0041 gives the light install on a person's own machine are not
-built. The change `light-install` keeps only the part that stands a city up
-in its own account on WeForge's hosting. The decisions of ADR 0041 that bear
+built. The decisions of ADR 0041 that bear
 only on a person's own machine no longer bind: Nix installed where it is
 absent, Linux as the only supported system, an uninstall that leaves the
 machine as it was, and the disclosure of an administrator's rule in the
 person's account. What it decides of a city's own account, with no
-administrator's right for its workers, holds for every hosted city.
+administrator's right for its workers, holds for every hosted city. The
+GitHub path that its last consequence left to a later release is the private
+city's.
 
 Two clients' cities never share a machine, so the machine is the boundary
 between clients. Within its machine, a city's account keeps its workers to
@@ -100,7 +105,20 @@ around the machine's own.
 
 A hosted city is made from the definition's template, as
 [ADR 0025](0025-the-definition-carries-the-packs-and-is-installed-in-an-account-and-a-city-holds-only-its-owner-s-choices.md)
-decides, so the template comes before the first hosted city.
+decides, so the template comes before the first hosted city. ADR 0025's
+definition is installed in a city's account on WeForge's hosting, one city
+to a machine, and not by a person on their own machine. Once a hosted city
+works, the operator's factory is installed the same way, not by a path of
+its own.
+
+ADR 0033's GitHub App, which a factory's owner registers and installs,
+stands for a hosted city that builds to GitHub. What ADR 0033 requires of the
+light install falls with ADR 0019.
+
+ADR 0034's factory release, which was to build the Radicle half of
+`owner-merge` first and leave its GitHub half to the next release, is
+replaced by the private city, which builds to GitHub. When each half is built
+follows the route, not a release.
 
 What a paid hosted service needs is settled with the hosting work before a
 client's city is stood up. That includes unattended agents on a client's
