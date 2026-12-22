@@ -176,7 +176,10 @@ lazy consensus, as
 [ADR 0016](docs/adr/0016-a-decision-that-needs-the-operator-is-a-proposal-that-passes-by-lazy-consensus.md)
 decides, and which reaches the liaison first where one runs, as
 [ADR 0028](docs/adr/0028-the-operator-s-conversation-with-the-factory-is-the-liaison-s-and-the-mayor-s-proposals-reach-the-operator-through-it.md)
-records.
+records. A proposal's form and answer, and the rules for an act of the
+operator's hand, are in
+[ADR 0053](docs/adr/0053-what-the-city-puts-to-the-operator-holds-whenever-it-is-read.md),
+so that each holds whenever it is read.
 
 A question of the Mayor's, a proposal among them, is answered by whoever can
 see the truth of it best. The liaison answers from a decision on record and

@@ -12,6 +12,11 @@ the operator is the active pole, a human or an agent; the proposal is a record
 in the store, carried in the form the active pole takes in; and its deadline
 becomes a setting of `city.toml`.
 
+Amended 2026-12-22 by
+[ADR 0053](0053-what-the-city-puts-to-the-operator-holds-whenever-it-is-read.md):
+that record extends the form of a proposal, and a bare veto holds from the
+moment it is given, with its reason sought separately.
+
 ## Context
 
 [ADR 0015](0015-weforge-s-sessions-are-autonomous-and-the-mayor-is-their-executive.md)
