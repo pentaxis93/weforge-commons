@@ -95,6 +95,7 @@ title states the decision, and the status says whether the record still binds.
 
 | ADR | Title | Status |
 | --- | --- | --- |
+| [0050](docs/adr/0050-a-session-runs-on-the-harness-its-city-names-and-the-factory-reaches-each-harness-through-the-harness-contract.md) | A session runs on the harness its city names, and the factory reaches each harness through the harness contract | Proposed |
 | [0049](docs/adr/0049-the-weforge-command-moves-into-the-factory-s-repository-ahead-of-its-first-run.md) | The weforge command moves into the factory's repository ahead of its first run | Proposed |
 | [0048](docs/adr/0048-pentaxis93-city-takes-the-mit-license-and-gazette-works-names-pentaxis93-as-its-copyright-holder.md) | pentaxis93-city takes the MIT License, and gazette-works names pentaxis93 as its copyright holder | Accepted |
 | [0047](docs/adr/0047-the-weforge-ecosystem-has-no-front-door-and-weforge-does-not-aim-at-mass-adoption.md) | The WeForge ecosystem has no front door, and WeForge does not aim at mass adoption | Accepted |
