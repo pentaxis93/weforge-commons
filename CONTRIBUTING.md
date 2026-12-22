@@ -458,14 +458,11 @@ The pre-plan downloads the packages, pinned toolchain and crate dependencies
 in a networked preparation VM. The actual plan installs those packages and
 runs the checks in a fresh VM without network access.
 
-weforge adds `target: aarch64-apple-darwin` to the `rustup` action and appends
-these actions to `plan`:
+weforge-hub appends this action to `plan`:
 
 ```yaml
   - action: shell
     shell: cargo xtask check-versions
-  - action: shell
-    shell: cargo xtask check-macos
 ```
 
 A member whose `Checks:` line is one command the image can run uses only the

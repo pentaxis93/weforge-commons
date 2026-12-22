@@ -18,6 +18,11 @@ the factory is not an offer a person installs; Cloud is WeForge's hosting
 for Second Wind's clients; and the Hub is the ecosystem's shared home,
 joined by invitation. The arrangement of the repositories stands.
 
+Amended 2026-12-22 by
+[ADR 0049](0049-the-weforge-command-moves-into-the-factory-s-repository-ahead-of-its-first-run.md):
+the `weforge` command moves into the factory's repository ahead of the first
+run, and the repository's rename is a feature of its own.
+
 ## Context
 
 WeForge has three offers since 10 November 2026: the factory, which a person
