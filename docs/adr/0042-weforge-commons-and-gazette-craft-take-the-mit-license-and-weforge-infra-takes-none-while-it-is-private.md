@@ -6,6 +6,8 @@ Date: 2026-12-20
 
 Accepted
 
+Amended 2026-12-22 by [ADR 0048](0048-pentaxis93-city-takes-the-mit-license-and-gazette-works-names-pentaxis93-as-its-copyright-holder.md): pentaxis93-city, the city's repository, takes the MIT License too, and gazette-works names pentaxis93 as its copyright holder.
+
 ## Context
 
 Until 2026-12-20, weforge-commons and gazette-craft, both public on Radicle,

@@ -95,6 +95,7 @@ title states the decision, and the status says whether the record still binds.
 
 | ADR | Title | Status |
 | --- | --- | --- |
+| [0048](docs/adr/0048-pentaxis93-city-takes-the-mit-license-and-gazette-works-names-pentaxis93-as-its-copyright-holder.md) | pentaxis93-city takes the MIT License, and gazette-works names pentaxis93 as its copyright holder | Accepted |
 | [0047](docs/adr/0047-the-weforge-ecosystem-has-no-front-door-and-weforge-does-not-aim-at-mass-adoption.md) | The WeForge ecosystem has no front door, and WeForge does not aim at mass adoption | Accepted |
 | [0046](docs/adr/0046-a-factory-reaches-each-forge-through-an-adapter-and-the-radicle-adapter-builds-to-the-weforge-ecosystem-alone.md) | A factory reaches each forge through an adapter, and the Radicle adapter builds to the WeForge ecosystem alone | Accepted |
 | [0045](docs/adr/0045-weforge-hosts-a-factory-for-each-of-second-wind-s-clients-and-the-operator-s-factory-runs-on-the-same-hosting.md) | WeForge hosts a factory for each of Second Wind's clients, and the operator's factory runs on the same hosting | Accepted |
