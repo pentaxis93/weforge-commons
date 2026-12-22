@@ -120,7 +120,11 @@ each happens owns it:
    A plan's Tech Stack follows
    [ADR 0014](docs/adr/0014-weforge-writes-its-programs-in-rust.md): Rust for
    the programs WeForge writes, and a plan that chooses otherwise names the
-   record beside its Tech Stack.
+   record beside its Tech Stack. A plan names a decision record it adds by its
+   title, without a number, and the build that writes the record takes the next
+   free number, since another change can merge a record between the plan and
+   the build. A record whose number is taken while its patch is open takes the
+   next free number when the patch is rebased.
 4. **Execution** claims and closes the tasks under its repository's part, in
    the order `bd ready --parent <part> --exclude-type epic` gives them, or
    under each part in turn, in the part's own scope, when one session works
