@@ -155,8 +155,11 @@ each happens owns it:
    still open, such as the one its brainstorm started from, closes the epic
    naming that committed evidence's path in the reason, and recommends the
    change that should be lifted next.
-7. **Sync**: every session runs `bd sync` before it ends, and also before and
-   after a claim and after a close, in each scope it wrote to.
+7. **Read-back**: the city's stores run in Beads' proxied-server mode, where
+   each write goes to the store's server as it is made and `bd sync` is
+   refused, so a session has nothing to sync. It checks a write by reading it
+   back from the store: after a claim, a close, or any other write, it reads
+   the bead with `bd show <id>` in the scope it wrote to.
 
 The approved spec is the decision. Everything from the plan to the deploy is a
 consequence of that approval, and no later step holds finished work for a
@@ -238,9 +241,8 @@ git init --bare ../weforge-dolt.git && git push ../weforge-dolt.git refs/dolt/da
 git clone --no-checkout ../weforge-dolt.git ../weforge-beads && cd ../weforge-beads && bd bootstrap --yes && bd list --all
 ```
 
-The store's writers are WeForge's own sessions, which sync each scope through
-a hub of its own on Babbie. A contributor proposes work through issues
-and patches.
+The store's writers are WeForge's own sessions, whose writes go to the store's
+server on Babbie. A contributor proposes work through issues and patches.
 
 ## One home per change
 

@@ -41,7 +41,7 @@ fn test_the_planning_section_names_the_moments() {
         "--claim",
         "bd close",
         "discovered-from",
-        "bd sync",
+        "bd show <id>",
         "P0",
         "P4",
         "slug",
