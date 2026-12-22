@@ -109,9 +109,12 @@ ordinary balance.
 - **`exhausted-402`**: Google answered a call with HTTP 402, Payment Required,
   and the gate has latched: it refuses every call to generate until the
   operator clears the latch, while it still answers `status`.
-  `remaining_micros` is `0`, and the other fields keep their meaning. The
-  meter shows the pool as exhausted, with the anchor's date, and the wake
-  tells the Mayor when the basis turns to `exhausted-402`.
+  `remaining_micros` is `0`, and the other fields keep their meaning. A
+  latched gate answers this basis with no key or no anchor as well, its money
+  fields then `0` and `anchored_at` absent, so that a refusal already told
+  does not read as cleared. The meter shows the pool as exhausted, with the
+  anchor's date where there is one, and the wake tells the Mayor when the
+  basis turns to `exhausted-402`.
 
 ### What the wake tells
 
