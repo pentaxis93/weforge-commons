@@ -108,6 +108,11 @@ record says what kind of repository the notebook is and publishes nothing of
 its notes. The notebook keeps no README, so its mirror carries no `## Source`
 section.
 
+Amended 2026-12-22, under the operator's decision of that day, about 13:17Z:
+weforge-internal keeps its private, read-only mirror, which is in use, and
+that GitHub, an outside company, holds the copy is accepted. The decision
+covers this repository and this copy alone.
+
 ## Context
 
 The operator plans in a project of the Claude app. The project reads GitHub
