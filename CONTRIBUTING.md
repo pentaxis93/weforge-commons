@@ -164,15 +164,26 @@ formal approval. There is no operator gate, as
 [ADR 0015](docs/adr/0015-weforge-s-sessions-are-autonomous-and-the-mayor-is-their-executive.md)
 decides. A checkpoint is a deliverable saved and approved where it was made.
 A session that meets a decision it cannot settle from the spec takes it to the
-Mayor, and a decision that needs the operator reaches them through the
-liaison where one runs, and still as the Mayor's proposal, which passes by
+Mayor. What the Mayor cannot resolve it puts in a proposal, which passes by
 lazy consensus, as
 [ADR 0016](docs/adr/0016-a-decision-that-needs-the-operator-is-a-proposal-that-passes-by-lazy-consensus.md)
-decides and
+decides, and which reaches the liaison first where one runs, as
 [ADR 0028](docs/adr/0028-the-operator-s-conversation-with-the-factory-is-the-liaison-s-and-the-mayor-s-proposals-reach-the-operator-through-it.md)
-records for the liaison. The operator is the active pole, whoever holds the
-key, a human or an agent, and the proposal, like all that crosses to them, is
-a record in the store before it is carried in the form they take in, as
+records.
+
+A question of the Mayor's, a proposal among them, is answered by whoever can
+see the truth of it best. The liaison answers from a decision on record and
+cites it. Where the question turns on engineering truth, it answers by its own
+judgment, and the costlier a wrong answer is to undo, the surer it must be. It
+records such an answer as its own, with its reason. What comes to the operator
+is what is theirs and no decision of theirs yet settles: a real trade-off of
+values, what the project is, their money, a public commitment in their name,
+an act only their hand can do, an answer that would change what they asked
+for, or a question whose answer needs a fact only they hold, as
+[ADR 0051](docs/adr/0051-a-question-of-the-mayor-s-is-answered-by-whoever-can-see-its-truth-best.md)
+decides. The operator is the active pole, whoever holds the key, a human or an
+agent, and a proposal, like all that crosses to them, is a record in the store
+before it is carried in the form they take in, as
 [ADR 0018](docs/adr/0018-the-adopter-is-the-active-pole-and-what-crosses-to-it-is-a-record-first.md)
 decides.
 

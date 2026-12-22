@@ -8,6 +8,11 @@ Accepted
 
 Amended 2026-11-16 by the change `operator-intent`: the operator's decisions are recorded with their reasons, and the liaison carries the operator's intent.
 
+Amended 2026-12-22 by
+[ADR 0051](0051-a-question-of-the-mayor-s-is-answered-by-whoever-can-see-its-truth-best.md):
+the liaison also answers by its own judgment what turns on engineering truth,
+and a trade-off is not the operator's for its cost alone.
+
 ## Context
 
 [ADR 0015](0015-weforge-s-sessions-are-autonomous-and-the-mayor-is-their-executive.md)
