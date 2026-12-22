@@ -48,16 +48,24 @@ city takes untried until a client needs it.
 ## Decision
 
 A factory that WeForge serves runs on WeForge's hosting. Each of Second
-Wind's clients has a city of their own there, in an account of its own, made
-from the definition's template and run under the client's own policies.
+Wind's clients has a city of their own there, on a machine of its own and in
+an account of its own on that machine, made from the definition's template
+and run under the client's own policies.
+
+One city runs to a machine, and a virtual machine counts as a machine. The
+operator decided this layout on 2026-11-18, in the change `factory-machine`,
+because Gas City runs several cities on one machine but does not yet keep
+them apart: one city's processes can act under another's name, settings meant
+for one city reach every city on the machine, and all of them share one set
+of resource limits. A change to the layout is the operator's.
 
 The first cities are stood up by hand, before any part of standing one up is
 made a product.
 
 Once a hosted city works, the operator's own factory runs on the same
-hosting, as a city made the same way. There is one factory, not two: the
-city WeForge runs every day takes the path a client's city takes, so every
-day of WeForge's own work tests that path.
+hosting, as a city made the same way, on a machine of its own. There is one
+factory, not two: the city WeForge runs every day takes the path a client's
+city takes, so every day of WeForge's own work tests that path.
 
 WeForge does not offer hosting on its own, a factory run for anyone apart
 from Second Wind's clients.
@@ -84,9 +92,11 @@ machine as it was, and the disclosure of an administrator's rule in the
 person's account. What it decides of a city's own account, with no
 administrator's right for its workers, holds for every hosted city.
 
-Each hosted city's account keeps its workers from reaching another city's
-home, so the boundary that ADR 0041's separate account drew around a
-person's credentials is drawn here between clients.
+Two clients' cities never share a machine, so the machine is the boundary
+between clients. Within its machine, a city's account keeps its workers to
+what the account holds, with no administrator's right, so the boundary that
+ADR 0041's separate account drew around a person's credentials is drawn here
+around the machine's own.
 
 A hosted city is made from the definition's template, as
 [ADR 0025](0025-the-definition-carries-the-packs-and-is-installed-in-an-account-and-a-city-holds-only-its-owner-s-choices.md)
@@ -97,4 +107,5 @@ client's city is stood up. That includes unattended agents on a client's
 subscription and secrets kept for a client.
 
 The cost taken is that WeForge runs and keeps every client's city on its own
-hosting, and every client depends on that hosting staying up.
+hosting, a machine to each, at least a virtual one, and every client depends
+on that hosting staying up.

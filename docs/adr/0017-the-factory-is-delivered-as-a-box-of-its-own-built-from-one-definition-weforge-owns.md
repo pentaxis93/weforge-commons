@@ -15,9 +15,9 @@ runs day and night.
 Amended 2026-12-21 by
 [ADR 0045](0045-weforge-hosts-a-factory-for-each-of-second-wind-s-clients-and-the-operator-s-factory-runs-on-the-same-hosting.md):
 the box has one home, WeForge's hosting, where each of Second Wind's clients
-has a city in an account of its own and the operator's factory runs the same
-way; the factory is not installed on a client's machine. The one definition
-stands.
+has a city on a machine of its own, one city to a machine, in an account of
+its own, and the operator's factory runs the same way; the factory is not
+installed on a client's machine. The one definition stands.
 
 Amended 2026-12-21 by
 [ADR 0047](0047-the-weforge-ecosystem-has-no-front-door-and-weforge-does-not-aim-at-mass-adoption.md):
