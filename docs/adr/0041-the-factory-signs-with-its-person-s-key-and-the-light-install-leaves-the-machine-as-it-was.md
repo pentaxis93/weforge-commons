@@ -16,11 +16,14 @@ Amended 2026-12-21 by
 [ADR 0045](0045-weforge-hosts-a-factory-for-each-of-second-wind-s-clients-and-the-operator-s-factory-runs-on-the-same-hosting.md)
 and
 [ADR 0047](0047-the-weforge-ecosystem-has-no-front-door-and-weforge-does-not-aim-at-mass-adoption.md):
-the light install's forms on a person's own machine are not built, and its
-decisions that bear only on such a machine no longer bind. A city's own
-account, whose workers hold no administrator's right, holds for every city
-on WeForge's hosting. The GitHub path that its last consequence leaves to the
-next release is the private city's.
+the light install's forms on a person's own machine are not built, and this
+record's decisions that bear only on such a machine no longer bind, its
+numbered points among them. A city's own account, whose workers hold no
+administrator's right, holds for every city on WeForge's hosting. The GitHub
+path that this record's last consequence leaves to the next release, with the
+account that holds ADR 0033's GitHub App key, is the private city's. One
+Radicle identity and the upgrade's verification are not decided by these
+records, and stand until a change of their own.
 
 ## Context
 

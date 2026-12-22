@@ -39,10 +39,12 @@ Amended 2026-12-21 by
 [ADR 0046](0046-a-factory-reaches-each-forge-through-an-adapter-and-the-radicle-adapter-builds-to-the-weforge-ecosystem-alone.md):
 the adapter decides where a factory's work lands. The GitHub adapter builds
 to personal repositories on GitHub, public or private, and the Radicle
-adapter builds to the WeForge ecosystem alone. With
+adapter builds to the WeForge ecosystem alone.
+
+Amended 2026-12-21 by
 [ADR 0045](0045-weforge-hosts-a-factory-for-each-of-second-wind-s-clients-and-the-operator-s-factory-runs-on-the-same-hosting.md)
 and
-[ADR 0047](0047-the-weforge-ecosystem-has-no-front-door-and-weforge-does-not-aim-at-mass-adoption.md),
+[ADR 0047](0047-the-weforge-ecosystem-has-no-front-door-and-weforge-does-not-aim-at-mass-adoption.md):
 the release's proof from the site is replaced by a city on WeForge's hosting
 delivering a change to one of the operator's GitHub repositories as a merged
 pull request.

@@ -72,7 +72,8 @@ hosting, as a city made the same way, on a machine of its own. There is one
 factory, not two: the city WeForge runs every day takes the path a client's
 city takes, so every day of WeForge's own work tests that path.
 
-WeForge does not run a factory for anyone apart from Second Wind's clients.
+Apart from the operator's own, WeForge hosts a factory only for Second Wind's
+clients.
 
 ## Consequences
 
@@ -87,15 +88,24 @@ always-on box it kept becomes the hosted city of this record.
 ADR 0024's Cloud is this hosting, for Second Wind's clients. The factory is
 not an offer a person installs.
 
+With ADR 0047, the release's proof from the site that
+[ADR 0020](0020-a-project-names-its-forge-and-the-factory-reaches-it-through-the-forge-contract.md)
+set is replaced by this record's milestone: a city stood up by hand from the
+definition's template on WeForge's hosting delivers a change to one of the
+operator's own GitHub repositories as a merged pull request, and the
+operator's main city runs there.
+
 The forms ADR 0041 gives the light install on a person's own machine are not
-built. The decisions of ADR 0041 that bear
-only on a person's own machine no longer bind: Nix installed where it is
-absent, Linux as the only supported system, an uninstall that leaves the
-machine as it was, and the disclosure of an administrator's rule in the
-person's account. What it decides of a city's own account, with no
-administrator's right for its workers, holds for every hosted city. The
-GitHub path that its last consequence left to a later release is the private
-city's.
+built. The decisions of ADR 0041 that bear only on a person's own machine no
+longer bind: Nix installed where it is absent, Linux as the only supported
+system, an uninstall that leaves the machine as it was, and the disclosure of
+an administrator's rule in the person's account, with the numbered points that
+read the two forms. What it decides of a city's own account, with no
+administrator's right for its workers, holds for every hosted city. The GitHub
+path that its last consequence left to the next release is the private city's,
+with the account that holds ADR 0033's GitHub App key. One Radicle identity
+and the upgrade's verification are not decided here, and stand until a change
+of their own.
 
 Two clients' cities never share a machine, so the machine is the boundary
 between clients. Within its machine, a city's account keeps its workers to

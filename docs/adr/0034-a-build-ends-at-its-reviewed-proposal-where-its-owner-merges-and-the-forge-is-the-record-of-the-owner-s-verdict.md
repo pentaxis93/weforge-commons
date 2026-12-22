@@ -40,7 +40,9 @@ and
 the factory release, which was to build the Radicle half first and leave the
 GitHub half to the next release, is replaced by the private city, which
 builds to GitHub. When each half is built follows the route, not a release.
-ADR 0019's light install, which its consequences name, is superseded.
+The light install of
+[ADR 0019](0019-the-factory-s-front-door-is-a-light-install-in-the-adopter-s-own-account-and-the-box-is-its-always-on-form.md),
+which this record's consequences name, is superseded.
 
 ## Context
 

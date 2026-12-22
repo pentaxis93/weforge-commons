@@ -13,6 +13,7 @@ Amends
 [ADR 0017](0017-the-factory-is-delivered-as-a-box-of-its-own-built-from-one-definition-weforge-owns.md),
 [ADR 0020](0020-a-project-names-its-forge-and-the-factory-reaches-it-through-the-forge-contract.md),
 [ADR 0024](0024-weforge-s-repositories-are-arranged-by-offer-and-the-factory-is-one-repository.md),
+[ADR 0025](0025-the-definition-carries-the-packs-and-is-installed-in-an-account-and-a-city-holds-only-its-owner-s-choices.md),
 [ADR 0033](0033-the-factory-signs-as-itself-on-every-forge-and-on-github-it-is-an-app-its-owner-registers-and-installs.md),
 [ADR 0034](0034-a-build-ends-at-its-reviewed-proposal-where-its-owner-merges-and-the-forge-is-the-record-of-the-owner-s-verdict.md),
 and
@@ -62,6 +63,13 @@ decides.
 
 ADR 0019 is superseded, with ADR 0045. WeForge offers no light install for
 strangers, from the site or elsewhere.
+
+What other records built on that light install and the factory release falls
+with them: ADR 0020's release proof from the site, ADR 0025's install by a
+person on their own machine, what ADR 0033 requires of the light install,
+ADR 0034's release that was to build the Radicle half of `owner-merge` first,
+and the forms ADR 0041 gives the light install on a person's own machine.
+Each carries an amendment line, and ADR 0045 says what takes their place.
 
 Registration on the seed is not offered to outsiders. It is open only to the
 repositories of the operator and, later, of an invited graduate. ADR 0017's registration after a private start is

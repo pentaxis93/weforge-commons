@@ -10,7 +10,9 @@ Amended 2026-12-12 by [ADR 0041](0041-the-factory-signs-with-its-person-s-key-an
 An upgrade verifies the release's signed statement.
 
 Amended 2026-12-21 by
-[ADR 0045](0045-weforge-hosts-a-factory-for-each-of-second-wind-s-clients-and-the-operator-s-factory-runs-on-the-same-hosting.md):
+[ADR 0045](0045-weforge-hosts-a-factory-for-each-of-second-wind-s-clients-and-the-operator-s-factory-runs-on-the-same-hosting.md)
+and
+[ADR 0047](0047-the-weforge-ecosystem-has-no-front-door-and-weforge-does-not-aim-at-mass-adoption.md):
 the definition is installed in a city's account on WeForge's hosting, one
 city to a machine, and not by a person on their own machine. Once a hosted
 city works, the operator's factory is installed the same way, not by a path
