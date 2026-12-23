@@ -31,11 +31,12 @@ another family than its author's has reviewed it.
 Work is saved once it is on `main` there, or in an open patch there that says
 when it lands. A change still in work is on its branch there, owned by an open
 bead of the city's that says what lands it. Push before you end, hand off, or
-restart. A branch that `main` lacks and that no open patch or bead owns is
-stranded, and is discarded only on a recorded decision.
+restart. A branch that `main` lacks and that no such patch or bead owns is
+stranded, and is discarded only on the Mayor's recorded decision.
 
-Only a tool writes `patches/<id>`: Radicle makes it for a patch's head. There
-are no submodules.
+Only a tool writes `patches/<id>`: Radicle makes it for a patch's head.
+`refs/dolt/data`, not a branch, keeps the planning store's history up to
+2 November 2026. There are no submodules.
 [ADR 0054](docs/adr/0054-work-is-saved-on-main-of-its-canonical-home-or-in-an-open-proposal-there-and-each-member-s-branches-card-says-how.md)
 records the rule.
 

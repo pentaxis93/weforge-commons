@@ -40,11 +40,11 @@ its commits in one of those places, or, for a change still in work, pushed to
 the change's branch on the canonical home with an open bead of the city's
 that owns it and says what lands it.
 
-A branch whose changes `main` lacks, with no open proposal and no such bead,
-is stranded. It is closed, and its work discarded, only on a decision recorded
-on a bead, as
-[ADR 0032](0032-nothing-is-left-behind-when-work-merges.md) already requires
-of work that will never merge.
+A branch whose changes `main` lacks, with no open proposal that says when it
+lands and no such bead, is stranded. It is closed, and its work discarded,
+only on the Mayor's decision recorded on a bead.
+[ADR 0032](0032-nothing-is-left-behind-when-work-merges.md), still proposed,
+asks for a recorded decision before work that will never merge is removed.
 
 Every member carries a `## Branches` card in its `AGENTS.md`. The card is
 short, and it says what is true of that repository:

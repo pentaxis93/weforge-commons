@@ -19,12 +19,12 @@ Holding work `main` never took:
 | --- | --- | --- | --- |
 | weforge-commons | `gascity-pilot` | `f7e5a86` | keep, and file the work that lands its record |
 | weforge-hub | `patches/4b5da00`, a task-planning crate of 2026-10-08 | `d495ef7` | discard |
+| weforge-hub | `declared-pages`: its code landed, its own design and plan did not | `324e555` | keep, and file the work that lands the two documents |
 
 Whose work `main` had taken in a later form, all proposed for discard:
 
 | Repository | Branch | Head |
 | --- | --- | --- |
-| weforge-hub | `declared-pages`, whose code landed and whose own design and plan did not | `324e555` |
 | weforge-explorer | `landing-copy-1` | `b50aa0a` |
 | weforge-explorer | `weforge-site` | `0834980` |
 | weforge-commons | `city-capacity` | `aec44af` |
