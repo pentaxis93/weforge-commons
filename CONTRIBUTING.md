@@ -274,7 +274,9 @@ the home is weforge-commons. A change whose substance is private infrastructure
 or the private work of running WeForge has its home in weforge-infra or
 weforge-internal, even when it touches more than one repository, as
 [ADR 0006](docs/adr/0006-ecosystem-decisions-are-public-in-weforge-commons.md)
-decides, and its spec, plan and evidence stay there. A spec staged on a branch
+decides, and its spec, plan and evidence stay there. In every home the spec and
+the plan are deleted when the change's epic closes; the home's history keeps
+them, and its evidence stays. A spec staged on a branch
 here while its home does not exist yet, as
 [ADR 0005](docs/adr/0005-a-change-is-designed-from-weforge-ecosystem.md) allows, is
 for a public home.

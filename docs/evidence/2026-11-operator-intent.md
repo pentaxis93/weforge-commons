@@ -18,7 +18,7 @@ The run re-poured ADR 0028 whole in place, retitled it and renamed its file so t
 
 ## Artifacts
 
-All paths are relative to the weforge-commons checkout, and are untracked files of its `docs/superpowers/builds/operator-intent/`, except the commit.
+All paths are relative to the weforge-commons checkout, and are untracked files of its `docs/superpowers/builds/operator-intent/`, except the commit. The requirements, the plan and the decomposition were committed since and are in the history at `93b5e31`.
 
 - Requirements: `docs/superpowers/builds/operator-intent/requirements.md`
 - Plan: `docs/superpowers/builds/operator-intent/implementation-plan.md`

@@ -22,7 +22,8 @@ the finalize lane's own check of the tip passed.
   run, because the planning session's approved artifacts already existed:
   `docs/superpowers/builds/city-capacity/requirements.md`,
   `docs/superpowers/builds/city-capacity/implementation-plan.md` and
-  `docs/superpowers/builds/city-capacity/tasks.md`. No plan-review artifact
+  `docs/superpowers/builds/city-capacity/tasks.md`, all at
+  `93b5e31`. No plan-review artifact
   exists and none was required (the plan-review path is empty on the root).
 - **Implementation evidence.** `implementation-summary-6.1.md` and
   `implementation-summary-6.2.md`, one per task, each with its per-task spec
