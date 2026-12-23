@@ -7,6 +7,18 @@ This document holds the conventions that span the members. Each convention is
 decided in a record in [docs/adr/](docs/adr/), linked where it applies, and the
 record governs wherever this document and a record differ.
 
+WeForge's own delivery is by the forge a repository names, through the WeForge
+pack's forge contract, the program `weforge-forge`, as
+[ADR 0020](docs/adr/0020-a-project-names-its-forge-and-the-factory-reaches-it-through-the-forge-contract.md)
+and
+[ADR 0046](docs/adr/0046-a-factory-reaches-each-forge-through-an-adapter-and-the-radicle-adapter-builds-to-the-weforge-ecosystem-alone.md)
+decide. A repository names `radicle` or `github` as `name` under `[forge]` in
+its `.weforge/config.toml`, and where it names none the program takes the forge
+to be Radicle, as
+[ADR 0021](docs/adr/0021-a-project-s-config-toml-names-its-forge-in-forge-and-its-hub-in-hub.md)
+decides. Every WeForge repository is on Radicle: the patches and `rad` commands
+in this document are Radicle's, and a contributor uses them directly.
+
 ## How WeForge is planned
 
 WeForge's work runs on its beads, as
