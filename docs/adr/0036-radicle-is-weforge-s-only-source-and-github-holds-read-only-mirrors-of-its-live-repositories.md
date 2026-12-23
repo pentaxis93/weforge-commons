@@ -113,6 +113,18 @@ weforge-internal keeps its private, read-only mirror, which is in use, and
 that GitHub, an outside company, holds the copy is accepted. The decision
 covers this repository and this copy alone.
 
+Amended 2026-12-23, to record how the mirror has treated a branch since its
+fix of 2026-12-22. A branch on GitHub other than `main`, which the mirror did
+not make, no longer fails that repository's mirror. The mirror neither
+pushes, deletes, nor scans it, and keeps `main` and the tags current beside
+it. Its report names such branches, up to ten for a repository and the rest
+as a count, though that line alone is mailed to nobody. Refusing the branch
+had stopped `main` and the tags from reaching GitHub for as long as it stood,
+and kept nothing in the branch from anyone. A tag that Radicle does not hold
+is still removed, and any other ref there, apart from `HEAD` and GitHub's own
+`refs/pull/*`, still fails that mirror. The mirror still brings nothing back
+from GitHub.
+
 ## Context
 
 The operator plans in a project of the Claude app. The project reads GitHub
