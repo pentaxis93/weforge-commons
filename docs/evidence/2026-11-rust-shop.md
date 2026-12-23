@@ -5,8 +5,8 @@ the pack's bridge, forge, merged check and move-parts, nix-config's agent
 helpers and weforge-infra's VM-test tools. It also retired the Method plugin
 for the city's pack, started sessions through the city, and took python3 and uv
 out of Babbie's profile for every user. It belongs to the
-[spec](../superpowers/specs/2026-11-03-rust-shop-design.md), the
-[plan](../superpowers/plans/2026-11-03-rust-shop.md) and
+spec (`docs/superpowers/specs/2026-11-03-rust-shop-design.md` at `93b5e31`), the
+plan (`docs/superpowers/plans/2026-11-03-rust-shop.md` at `93b5e31`) and
 [ADR 0014](../adr/0014-weforge-writes-its-programs-in-rust.md). Its slug is
 `rust-shop`. The commands and results below come from the execution notes and
 ledger; they describe the completed work before this evidence was written.

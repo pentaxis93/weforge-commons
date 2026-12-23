@@ -19,8 +19,8 @@ things changed together:
   carry that planning.
 
 The record belongs to the
-[spec](../superpowers/specs/2026-10-31-beads-loop-design.md), the
-[plan](../superpowers/plans/2026-10-31-beads-loop.md) and
+spec (`docs/superpowers/specs/2026-10-31-beads-loop-design.md` at `93b5e31`), the
+plan (`docs/superpowers/plans/2026-10-31-beads-loop.md` at `93b5e31`) and
 [ADR 0013](../adr/0013-weforge-s-work-runs-on-its-beads.md). Its slug is
 `beads-loop`, and its record is its epic in WeForge's planning store; it has no
 home issue.

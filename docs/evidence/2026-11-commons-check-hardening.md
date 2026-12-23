@@ -5,8 +5,8 @@ that begins with the file's path wherever they panicked, misled or passed on
 malformed input, made a decision record's `Date:` line hold a date that
 exists, and had the walk read the files that the tree's own `.gitignore`
 files do not ignore, dot directories included. It belongs to the
-[spec](../superpowers/specs/2026-11-05-commons-check-hardening-design.md) and
-the [plan](../superpowers/plans/2026-11-05-commons-check-hardening.md). Its
+spec (`docs/superpowers/specs/2026-11-05-commons-check-hardening-design.md` at `93b5e31`) and
+the plan (`docs/superpowers/plans/2026-11-05-commons-check-hardening.md` at `93b5e31`). Its
 slug is `commons-check-hardening`.
 
 The work ran on 2026-11-06 on Babbie, through the build workflow

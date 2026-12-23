@@ -8,8 +8,9 @@ repositories, in [docs/adr/](docs/adr/); the list of members, in
 [CONTRIBUTING.md](CONTRIBUTING.md); and the instructions, below, by which a
 change is designed from here. Each project whose home is this repository keeps
 its spec and plan in `docs/superpowers/specs/` and `docs/superpowers/plans/`
-and its evidence in `docs/evidence/`, on `main`. A change here is good when a
-session in any member repository can find the rule that binds it.
+until it closes, when they are deleted and the history keeps them, and its
+evidence in `docs/evidence/`, on `main`. A change here is good when a session in
+any member repository can find the rule that binds it.
 
 Decisions that bind more than one WeForge repository are recorded in
 weforge-commons (`rad:z4AwmzGV2fgzyck7sCvy8cwNqeJpY`), a public repository; a

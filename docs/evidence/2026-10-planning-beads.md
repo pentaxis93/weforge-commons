@@ -4,8 +4,8 @@ Record of the change that made Beads WeForge's planning surface: one public
 store for the ecosystem, kept in this repository, synced through a hub on
 Babbie, mirrored onto Radicle, read by every session at its start, and holding
 every change in flight as an epic. It belongs to the
-[spec](../superpowers/specs/2026-10-31-planning-beads-design.md), the
-[plan](../superpowers/plans/2026-10-31-planning-beads.md) and
+spec (`docs/superpowers/specs/2026-10-31-planning-beads-design.md` at `93b5e31`), the
+plan (`docs/superpowers/plans/2026-10-31-planning-beads.md` at `93b5e31`) and
 [ADR 0012](../adr/0012-weforge-s-work-is-planned-in-its-beads.md). Its home
 issue is `0ef2c02107ee85746371bf547689dcb8f0f800b1` in weforge-commons, and its
 slug is `planning-beads`.

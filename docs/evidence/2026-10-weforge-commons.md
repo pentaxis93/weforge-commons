@@ -4,8 +4,8 @@ Record of the project that made this repository public as weforge-commons,
 WeForge Commons (`rad:z4AwmzGV2fgzyck7sCvy8cwNqeJpY`), retired the first
 attempt at a commons as weforge-commons-attic, and gave every reference to the
 record in a member a public target. It belongs to the
-[spec](../superpowers/specs/2026-10-28-weforge-commons-design.md), the
-[plan](../superpowers/plans/2026-10-28-weforge-commons.md) and
+spec (`docs/superpowers/specs/2026-10-28-weforge-commons-design.md` at `93b5e31`), the
+plan (`docs/superpowers/plans/2026-10-28-weforge-commons.md` at `93b5e31`) and
 [ADR 0006](../adr/0006-ecosystem-decisions-are-public-in-weforge-commons.md),
 and its home issue is `c34ff32a5ed3ed3861d883e1af8d8e14934fd3ad` in this
 repository. Each step gives its commands and their observed results.

@@ -3,8 +3,8 @@
 Record of the project that created weforge-ecosystem
 (`rad:z4AwmzGV2fgzyck7sCvy8cwNqeJpY`), WeForge's private planning repository,
 and landed its ten parts in other repositories. It belongs to the
-[spec](../superpowers/specs/2026-10-27-ecosystem-planning-repository-design.md)
-and the [plan](../superpowers/plans/2026-10-27-ecosystem-planning-repository.md),
+spec (`docs/superpowers/specs/2026-10-27-ecosystem-planning-repository-design.md` at `93b5e31`)
+and the plan (`docs/superpowers/plans/2026-10-27-ecosystem-planning-repository.md` at `93b5e31`),
 and its home issue is `640b342337ad315a02452afcfcc2abdc6064b13a` in this
 repository. Commands and their observed results; where a result comes from a
 session's own report rather than a command rerun for this record, the step

@@ -3,8 +3,8 @@
 Record of the change that placed WeForge's public planning in its issues and
 removed references to the operator's planning record from the public members.
 It belongs to the
-[spec](../superpowers/specs/2026-10-29-public-planning-design.md), the
-[plan](../superpowers/plans/2026-10-29-public-planning.md) and
+spec (`docs/superpowers/specs/2026-10-29-public-planning-design.md` at `93b5e31`), the
+plan (`docs/superpowers/plans/2026-10-29-public-planning.md` at `93b5e31`) and
 [ADR 0007](../adr/0007-weforge-s-work-is-planned-in-its-issues.md).
 Its home issue is `e0fb966b449ff68cbc7435dce1f3bd70c84b46da` in
 weforge-commons. The commands and results below come from the execution notes

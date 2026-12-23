@@ -3,8 +3,8 @@
 Record of the change that made a change's slug the one name that points at it
 in Git, in Radicle and in any record, put the rule where sessions act, and gave
 every change in flight its slug. It belongs to the
-[spec](../superpowers/specs/2026-10-29-landmark-slugs-design.md), the
-[plan](../superpowers/plans/2026-10-29-landmark-slugs.md) and
+spec (`docs/superpowers/specs/2026-10-29-landmark-slugs-design.md` at `93b5e31`), the
+plan (`docs/superpowers/plans/2026-10-29-landmark-slugs.md` at `93b5e31`) and
 [ADR 0008](../adr/0008-a-change-s-slug-names-it-in-every-tool.md). Its home
 issue is `5f16e315c05dc44bce8574422ebd2513e2837296` in weforge-commons, and its
 slug is `landmark-slugs`.
