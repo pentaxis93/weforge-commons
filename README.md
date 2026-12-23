@@ -46,9 +46,10 @@ change that creates it: the same work adds it here and puts in its
 | weforge-hub, formerly weforge | The `weforge` command and the seed's programs | public | `rad:zyT4ocmuv2yx1aT2B9CQVwtVoFzr` |
 | weforge-infra | Declared hosts | private | `rad:z4UfkCMB1pmskpWMQUutj8yr7aLF3` |
 | weforge-method | Development methodologies | public | `rad:z2LuffJQq988nTwt4xePkdaD8kpYE` |
-| docket | The nightly issue loop | public | `rad:z4De6Hp2tRvKbzFq85uyybQucNnii` |
+| weforge-docket, formerly docket | The nightly issue loop | public | `rad:z4De6Hp2tRvKbzFq85uyybQucNnii` |
 | weforge-explorer | weforge.build and the Explorer | public | `rad:zfDzx7HXQQjT1x9ue1iMyHsjydQy` |
 | gazette-works | The newspaper's works | public | `rad:z3uwKPq1r8VKRzdvFBNmyJbBouZUW` |
+| gazette-craft | The craft of Gazette's newsroom | public | `rad:zHJVYL5q3WW7umfLXAab65pLEB5a` |
 | weforge-internal | The private work of running WeForge | private | `rad:z3dAKigw9d31yebBYECBqDH7nDHEc` |
 | weforge-commons, formerly weforge-ecosystem | This repository | public | `rad:z4AwmzGV2fgzyck7sCvy8cwNqeJpY` |
 | pentaxis93-city, formerly weforge | The operator's city, from which WeForge is run | public | `rad:zBHqhkM1cFioJbwsVithywp6wLVx` |
@@ -71,9 +72,9 @@ repository that replaced it.
 
 | Repository | Retired | Replaced by | RID |
 | --- | --- | --- | --- |
-| weforge-ops | 2026-10-22 | weforge-infra | `rad:z3ndq6bqb61mu7hUwfwFjZDZNJEJb` |
+| weforge-weforge-ops, formerly weforge-ops | 2026-10-22 | weforge-infra | `rad:z3ndq6bqb61mu7hUwfwFjZDZNJEJb` |
 | weforge-v2-attic, formerly weforge, the earlier private repository | 2026-10-01 | weforge-hub (`rad:zyT4ocmuv2yx1aT2B9CQVwtVoFzr`) | `rad:z3fE3U8LRdvp5L7T6Kt6Ai4JBiMc2` |
-| weforge-work-attic, formerly weforge-work | 2026-10-27 | weforge-ecosystem (`rad:z4AwmzGV2fgzyck7sCvy8cwNqeJpY`) | `rad:z5FC16HK8tZVyRCmuugFxsAwsUiU` |
+| weforge-work-attic, formerly weforge-work | 2026-10-27 | weforge-commons (`rad:z4AwmzGV2fgzyck7sCvy8cwNqeJpY`) | `rad:z5FC16HK8tZVyRCmuugFxsAwsUiU` |
 | weforge-speckit-weforge-attic, formerly weforge-speckit-weforge | 2026-10-28 | weforge-method | `rad:z4RxmYmq46bwrPmXYMhtMxAx4e8QB` |
 | weforge-commons-attic, formerly weforge-commons | 2026-10-28 | weforge-commons (`rad:z4AwmzGV2fgzyck7sCvy8cwNqeJpY`) | `rad:z6k5SHCkrAeE5ZMJiURaLvBkEN3c` |
 
