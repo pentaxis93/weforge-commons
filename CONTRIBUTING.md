@@ -163,7 +163,9 @@ each happens owns it:
    [ADR 0032](docs/adr/0032-nothing-is-left-behind-when-work-merges.md)
    decides. A part left open at its merge for a task no patch delivers, such
    as a deploy, records the merge, and whoever closes that last task closes
-   the part, with the merge in the reason.
+   the part, with the merge in the reason. No change merges before it has
+   passed the elegance gate, at its design and at its review, as the pack's
+   skill `weforge-method.loop` says.
 6. **The epic's close**: after the parts and the applicable phase beads are
    closed, the Mayor checks the epic's completion condition against the
    build's final report, committed by publish by slug. When that condition
