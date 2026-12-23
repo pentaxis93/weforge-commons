@@ -39,7 +39,10 @@ A member is a Radicle repository WeForge's delegates own in which agents do
 development work under the ecosystem's rules. That rule, not this list,
 decides membership; the list records its answers. A repository joins in the
 change that creates it: the same work adds it here and puts in its
-`AGENTS.md` the sentence that points its sessions to this repository.
+`AGENTS.md` the sentence that points its sessions to this repository and a
+`## Branches` card that says how work is saved there, as
+[ADR 0054](docs/adr/0054-work-is-saved-on-main-of-its-canonical-home-or-in-an-open-proposal-there-and-each-member-s-branches-card-says-how.md)
+decides.
 
 | Repository | Role | Visibility | RID |
 | --- | --- | --- | --- |
@@ -96,6 +99,7 @@ title states the decision, and the status says whether the record still binds.
 
 | ADR | Title | Status |
 | --- | --- | --- |
+| [0054](docs/adr/0054-work-is-saved-on-main-of-its-canonical-home-or-in-an-open-proposal-there-and-each-member-s-branches-card-says-how.md) | Work is saved on main of its canonical home or in an open proposal there, and each member's Branches card says how | Accepted |
 | [0053](docs/adr/0053-what-the-city-puts-to-the-operator-holds-whenever-it-is-read.md) | What the city puts to the operator holds whenever it is read | Accepted |
 | [0052](docs/adr/0052-a-project-may-place-its-own-check-before-everything-its-city-writes-to-github-in-a-sender-that-alone-can-write.md) | A project may place its own check before everything its city writes to GitHub, in a sender that alone can write | Proposed |
 | [0051](docs/adr/0051-a-question-of-the-mayor-s-is-answered-by-whoever-can-see-its-truth-best.md) | A question of the Mayor's is answered by whoever can see its truth best | Accepted |

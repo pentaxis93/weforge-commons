@@ -327,6 +327,19 @@ home issues and sub-issues that changes kept before
 are closed, each named as the external reference of the bead that took its
 place.
 
+## Saving work
+
+Work is saved once it is on `main` of its repository's canonical home, or in
+an open patch there that says when it lands. A local commit, a push to a
+mirror, a stash, and a branch nothing owns are not saved. WeForge's own
+sessions keep a change still in work on its branch on the canonical home,
+owned by an open bead of the city's that says what lands it, and push before
+they end. Each member's `AGENTS.md` carries a `## Branches` card that says
+where its canonical home is, how a change lands there and past what gate, and
+which branches only a tool writes.
+[ADR 0054](docs/adr/0054-work-is-saved-on-main-of-its-canonical-home-or-in-an-open-proposal-there-and-each-member-s-branches-card-says-how.md)
+records the rule and its reason.
+
 ## Where decisions are recorded
 
 Where a decision is recorded depends on what it binds, as
