@@ -16,13 +16,13 @@ The change `gemini-api-credits` gives the city a metered route to the paid
 Gemini API. Every call goes through a gate, a service that holds the API key,
 books what each call costs in a ledger and refuses a call that would pass its
 caps. Google answers no query for the balance that is left, so the ledger is
-the only record of it. The gate is built in weforge-infra
+what the city can pace its spending by. The gate is built in weforge-infra
 (`rad:z4UfkCMB1pmskpWMQUutj8yr7aLF3`).
 
-The city's capacity meter shows that balance on the capacity card beside the
+The city's capacity meter shows that pace on the capacity card beside the
 subscriptions that [ADR 0027](0027-a-city-s-capacity-is-its-subscriptions-burn-and-priority-orders-the-queue.md)
-makes a city's capacity, and the wake tells the Mayor when the balance runs
-out. The meter is built in
+makes a city's capacity, and the wake tells the Mayor when Google
+asks for payment. The meter is built in
 weforge-method (`rad:z2LuffJQq988nTwt4xePkdaD8kpYE`). It must not hold or read
 the key, since a reader that could would be a second route to the paid API,
 outside the ledger. It asks the gate instead, with the gate's `status` request.
