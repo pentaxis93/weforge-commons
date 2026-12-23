@@ -20,6 +20,8 @@ the arc's conventions.
 Amended 2026-11-16 by [ADR 0032](0032-nothing-is-left-behind-when-work-merges.md):
 the ship ends with the close, which removes what the work left.
 
+Amended 2026-12-23 by [ADR 0055](0055-a-change-s-spec-and-plan-go-when-its-epic-closes-and-its-evidence-stays.md): the home holds the spec and the plan while the change is open, and the evidence stays.
+
 ## Context
 
 [ADR 0012](0012-weforge-s-work-is-planned-in-its-beads.md) built WeForge's

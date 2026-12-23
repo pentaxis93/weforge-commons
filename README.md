@@ -99,6 +99,7 @@ title states the decision, and the status says whether the record still binds.
 
 | ADR | Title | Status |
 | --- | --- | --- |
+| [0055](docs/adr/0055-a-change-s-spec-and-plan-go-when-its-epic-closes-and-its-evidence-stays.md) | A change's spec and plan go when its epic closes, and its evidence stays | Accepted |
 | [0054](docs/adr/0054-work-is-saved-on-main-of-its-canonical-home-or-in-an-open-proposal-there-and-each-member-s-branches-card-says-how.md) | Work is saved on main of its canonical home or in an open proposal there, and each member's Branches card says how | Accepted |
 | [0053](docs/adr/0053-what-the-city-puts-to-the-operator-holds-whenever-it-is-read.md) | What the city puts to the operator holds whenever it is read | Accepted |
 | [0052](docs/adr/0052-a-project-may-place-its-own-check-before-everything-its-city-writes-to-github-in-a-sender-that-alone-can-write.md) | A project may place its own check before everything its city writes to GitHub, in a sender that alone can write | Proposed |

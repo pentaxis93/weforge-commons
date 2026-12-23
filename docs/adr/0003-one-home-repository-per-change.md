@@ -10,6 +10,8 @@ Amended 2026-10-29 by [ADR 0007](0007-weforge-s-work-is-planned-in-its-issues.md
 
 Amended 2026-10-31 by [ADR 0013](0013-weforge-s-work-runs-on-its-beads.md): the epic holds what the home issue held, and the home issue retires.
 
+Amended 2026-12-23 by [ADR 0055](0055-a-change-s-spec-and-plan-go-when-its-epic-closes-and-its-evidence-stays.md): the home holds the spec and the plan while the change is open, and the evidence stays.
+
 ## Context
 
 Most WeForge changes land in one repository, and that repository holds

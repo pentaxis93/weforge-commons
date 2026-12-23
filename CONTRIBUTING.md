@@ -170,7 +170,10 @@ each happens owns it:
    is met, the Mayor closes the issues the epic itself answers that are
    still open, such as the one its brainstorm started from, closes the epic
    naming that committed evidence's path in the reason, and recommends the
-   change that should be lifted next.
+   change that should be lifted next. The change's spec and plan are then
+   deleted from its home, as
+   [ADR 0055](docs/adr/0055-a-change-s-spec-and-plan-go-when-its-epic-closes-and-its-evidence-stays.md)
+   decides.
 7. **Read-back**: the city's stores run in Beads' proxied-server mode, where
    each write goes to the store's server as it is made and `bd sync` is
    refused, so a session has nothing to sync. It checks a write by reading it
@@ -274,9 +277,7 @@ the home is weforge-commons. A change whose substance is private infrastructure
 or the private work of running WeForge has its home in weforge-infra or
 weforge-internal, even when it touches more than one repository, as
 [ADR 0006](docs/adr/0006-ecosystem-decisions-are-public-in-weforge-commons.md)
-decides, and its spec, plan and evidence stay there. In every home the spec and
-the plan are deleted when the change's epic closes; the home's history keeps
-them, and its evidence stays. A spec staged on a branch
+decides, and its spec, plan and evidence stay there. A spec staged on a branch
 here while its home does not exist yet, as
 [ADR 0005](docs/adr/0005-a-change-is-designed-from-weforge-ecosystem.md) allows, is
 for a public home.
@@ -285,7 +286,8 @@ The home is part of the change's design. The brainstorm confirms it even
 when it is apparent from the brief, so its starting session can reach every
 member and choose any of them as the home.
 
-The home holds the spec, the plan and the evidence. The change's epic in the
+The home holds the evidence and, until the change's epic closes, the spec and
+the plan; after that its history keeps them. The change's epic in the
 planning store holds the rest of its record, as
 [ADR 0013](docs/adr/0013-weforge-s-work-runs-on-its-beads.md) decides: the
 brief, the parts in each repository, their order and the state of each.
