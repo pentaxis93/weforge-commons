@@ -25,6 +25,12 @@ and
 the GitHub App stands for a hosted city that builds to GitHub, and what this
 record requires of the light install falls with ADR 0019.
 
+Amended 2026-12-23 by
+[ADR 0052](0052-a-project-may-place-its-own-check-before-everything-its-city-writes-to-github-in-a-sender-that-alone-can-write.md):
+on a machine with a sender, the tokens the sessions use can only read, the
+sender alone uses the token that writes, and `create-repository` is refused
+until a later design.
+
 ## Context
 
 [ADR 0019](0019-the-factory-s-front-door-is-a-light-install-in-the-adopter-s-own-account-and-the-box-is-its-always-on-form.md)
