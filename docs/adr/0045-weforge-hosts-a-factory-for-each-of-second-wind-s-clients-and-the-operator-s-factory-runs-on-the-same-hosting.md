@@ -15,7 +15,6 @@ Amends
 [ADR 0024](0024-weforge-s-repositories-are-arranged-by-offer-and-the-factory-is-one-repository.md),
 [ADR 0025](0025-the-definition-carries-the-packs-and-is-installed-in-an-account-and-a-city-holds-only-its-owner-s-choices.md),
 [ADR 0033](0033-the-factory-signs-as-itself-on-every-forge-and-on-github-it-is-an-app-its-owner-registers-and-installs.md),
-[ADR 0034](0034-a-build-ends-at-its-reviewed-proposal-where-its-owner-merges-and-the-forge-is-the-record-of-the-owner-s-verdict.md),
 and
 [ADR 0041](0041-the-factory-signs-with-its-person-s-key-and-the-light-install-leaves-the-machine-as-it-was.md).
 
@@ -124,11 +123,6 @@ its own.
 ADR 0033's GitHub App, which a factory's owner registers and installs,
 stands for a hosted city that builds to GitHub. What ADR 0033 requires of the
 light install falls with ADR 0019.
-
-ADR 0034's factory release, which was to build the Radicle half of
-`owner-merge` first and leave its GitHub half to the next release, is
-replaced by the private city, which builds to GitHub. When each half is built
-follows the route, not a release.
 
 What a paid hosted service needs is settled with the hosting work before a
 client's city is stood up. That includes unattended agents on a client's

@@ -15,7 +15,6 @@ Amends
 [ADR 0024](0024-weforge-s-repositories-are-arranged-by-offer-and-the-factory-is-one-repository.md),
 [ADR 0025](0025-the-definition-carries-the-packs-and-is-installed-in-an-account-and-a-city-holds-only-its-owner-s-choices.md),
 [ADR 0033](0033-the-factory-signs-as-itself-on-every-forge-and-on-github-it-is-an-app-its-owner-registers-and-installs.md),
-[ADR 0034](0034-a-build-ends-at-its-reviewed-proposal-where-its-owner-merges-and-the-forge-is-the-record-of-the-owner-s-verdict.md),
 and
 [ADR 0041](0041-the-factory-signs-with-its-person-s-key-and-the-light-install-leaves-the-machine-as-it-was.md).
 
@@ -67,7 +66,6 @@ strangers, from the site or elsewhere.
 What other records built on that light install and the factory release falls
 with them: ADR 0020's release proof from the site, ADR 0025's install by a
 person on their own machine, what ADR 0033 requires of the light install,
-ADR 0034's release that was to build the Radicle half of `owner-merge` first,
 and the forms ADR 0041 gives the light install on a person's own machine.
 Each carries an amendment line, and ADR 0045 says what takes their place.
 

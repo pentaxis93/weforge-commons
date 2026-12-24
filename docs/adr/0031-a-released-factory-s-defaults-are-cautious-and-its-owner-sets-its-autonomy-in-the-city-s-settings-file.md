@@ -18,10 +18,9 @@ the factory works with credentials its owner granted, not with its owner's
 keys; the conclusion that what makes a branch unwritable is the forge stands.
 
 Amended 2026-11-20 by [ADR 0034](0034-a-build-ends-at-its-reviewed-proposal-where-its-owner-merges-and-the-forge-is-the-record-of-the-owner-s-verdict.md):
-when `owner-merge` lands, a build that stops at its proposal is no longer
-resumed or finished by hand; it waits, and its owner's merge, of any shape
-the forge records, finishes the part with no hand, a rebase or a squash on
-Radicle once it is pushed to the patch as a revision.
+a build that stopped at its proposal is finished by its owner's merge of any
+shape the forge records, a rebase or a squash on Radicle once it is pushed to
+the patch as a revision.
 
 ## Context
 
@@ -136,10 +135,8 @@ feature a proposal blocks stalls until it is answered.
 A later feature that would have the factory act outside its workspace is
 tested against the rule, and what does not pass arrives as a setting, off.
 
-Until the feature `owner-merge` lands, a build that stops at its proposal is
-resumed by hand after its owner has merged it as tested, and finished by
-hand after a rebase or a squash. That feature is a gate of the factory's
-first release.
+A build that stops at its proposal is resumed by hand after its owner has
+merged it, and finished by hand where the forge does not record the merge.
 
 Three rules that began as the operator's stay the product's defaults,
 because each is already the cautious behaviour: the factory prepares a

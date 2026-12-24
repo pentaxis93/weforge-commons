@@ -121,7 +121,7 @@ title states the decision, and the status says whether the record still binds.
 | [0037](docs/adr/0037-the-operator-s-public-text-is-in-american-english.md) | The operator's public text is in American English | Accepted |
 | [0036](docs/adr/0036-radicle-is-weforge-s-only-source-and-github-holds-read-only-mirrors-of-its-live-repositories.md) | Radicle is WeForge's only source, and GitHub holds read-only mirrors of its live repositories | Accepted |
 | [0035](docs/adr/0035-a-website-s-repository-is-named-by-its-domain.md) | A website's repository is named by its domain | Accepted |
-| [0034](docs/adr/0034-a-build-ends-at-its-reviewed-proposal-where-its-owner-merges-and-the-forge-is-the-record-of-the-owner-s-verdict.md) | A build ends at its reviewed proposal where its owner merges, and the forge is the record of the owner's verdict | Proposed |
+| [0034](docs/adr/0034-a-build-ends-at-its-reviewed-proposal-where-its-owner-merges-and-the-forge-is-the-record-of-the-owner-s-verdict.md) | A build stops at its reviewed proposal where its owner merges, and the forge is the record of the owner's merge | Proposed |
 | [0033](docs/adr/0033-the-factory-signs-as-itself-on-every-forge-and-on-github-it-is-an-app-its-owner-registers-and-installs.md) | The factory signs as itself on every forge, and on GitHub it is an App its owner registers and installs | Proposed |
 | [0032](docs/adr/0032-nothing-is-left-behind-when-work-merges.md) | Nothing is left behind when work merges | Proposed |
 | [0031](docs/adr/0031-a-released-factory-s-defaults-are-cautious-and-its-owner-sets-its-autonomy-in-the-city-s-settings-file.md) | A released factory's defaults are cautious, and its owner sets its autonomy in the city's settings file | Proposed |

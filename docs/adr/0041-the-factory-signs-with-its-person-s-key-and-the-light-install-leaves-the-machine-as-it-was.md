@@ -145,10 +145,11 @@ The operator decided on 2026-12-05 at 18:54Z that the person has one
 Radicle identity in both forms. It owns their repositories, signs
 their agents' work, and gives their word on a merge. The newcomer owns
 their repository, and WeForge itself runs on one identity.
-[ADR 0034](0034-a-build-ends-at-its-reviewed-proposal-where-its-owner-merges-and-the-forge-is-the-record-of-the-owner-s-verdict.md)
-and `owner-merge` must distinguish the owner's verdict from the
-factory's work when both carry that identity. On a new key the separate
-account and the cautious merge default are the safeguards.
+Where both carry that identity, nothing on a proposal tells the
+owner's words from the factory's, and the factory reads none of them
+([ADR 0034](0034-a-build-ends-at-its-reviewed-proposal-where-its-owner-merges-and-the-forge-is-the-record-of-the-owner-s-verdict.md)).
+On a new key the separate account and the cautious merge default are the
+safeguards.
 
 The account beside the factory's that holds the GitHub App key in ADR
 0033 belongs to the next release, when the GitHub path is built.
