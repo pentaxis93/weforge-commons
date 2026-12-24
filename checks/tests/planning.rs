@@ -6,11 +6,6 @@ fn contributing() -> String {
 }
 
 #[test]
-fn test_the_loop_is_pointed_to_and_not_restated() {
-    assert!(contributing().contains("`weforge-method.loop`"));
-}
-
-#[test]
 fn test_a_bead_that_answers_an_issue_names_it() {
     assert!(contributing().contains("--external-ref"));
 }

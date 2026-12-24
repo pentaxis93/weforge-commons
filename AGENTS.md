@@ -55,38 +55,21 @@ Tell what a session started here does by what its request asks:
   home as part of the design. It writes the approved spec into the home's
   checkout and commits it on a branch named for the feature. When the home
   does not exist yet, it writes the spec here, and the spec moves with the
-  home's first commit. It records the brief on the feature's epic in the
-  planning store, in the city's scope, with the feature's slug as its label and
-  the priority the operator gives it, and links the epic to any feature it waits
-  on with `bd dep add`, as the WeForge pack's skill `weforge-method.loop`
-  says. It names the issue it started from, if any, as the epic's external
-  reference, puts the slug on that issue and leaves the comment that says it was
-  taken up, as [CONTRIBUTING.md](CONTRIBUTING.md#filing-an-issue-here)
-  describes. It ends at the approved spec without starting planning.
+  home's first commit. It rewrites the brief on the feature's epic, in the
+  city's scope, to match the spec, and links the epic to any feature it waits
+  on, as the WeForge pack's skill `weforge-method.loop` says. It names the
+  issue it started from, if any, as the epic's external reference, puts the
+  slug on that issue and leaves the comment that says it was taken up, as
+  [CONTRIBUTING.md](CONTRIBUTING.md#filing-an-issue-here) describes. It ends at
+  the approved spec without starting planning.
 - **Work a feature whose home is this repository.** Such a feature may be an
   ADR to draft, a member to add or a convention to change. Work it under the
   WeForge pack as a feature in any member is worked. This includes planning and
   executing a feature homed here, started in a fresh session on the spec's
   branch.
 
-The other work on a feature happens as follows:
-
-- Planning and execution happen in a fresh session started in the home, on the
-  spec's branch, as Superpowers and the WeForge pack direct. Parts in other
-  repositories follow
-  [ADR 0003](docs/adr/0003-one-home-repository-per-change.md), one home
-  repository per feature, and
-  [ADR 0013](docs/adr/0013-weforge-s-work-runs-on-its-beads.md), a part as a
-  bead beneath the feature's epic, or, for a rig's repository, in the rig's
-  scope, joined to the epic by the slug.
-- After the parts close, the Mayor closes the applicable phase beads when
-  their completion conditions are met, then checks the feature's completion
-  condition against the build's final report, committed by publish by slug.
-  When that condition is met, the Mayor closes the epic with the committed
-  evidence's path in the reason and recommends the feature that takes the slot
-  next, as
-  [ADR 0026](docs/adr/0026-a-change-runs-as-phase-beads-under-its-epic-and-the-store-is-built-in-layers.md)
-  requires.
+Planning and execution happen in a fresh session started in the home, on the
+spec's branch, as Superpowers and the WeForge pack direct.
 
 A session Gas City starts (`GC_SESSION_ID` is set)
 follows its slung step's scope and artifact paths, and reads the rest of these

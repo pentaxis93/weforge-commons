@@ -8,8 +8,8 @@ Accepted
 
 Amended 2026-11-16 by [ADR
 0031](0031-a-released-factory-s-defaults-are-cautious-and-its-owner-sets-its-autonomy-in-the-city-s-settings-file.md):
-what this record states for every city is an autonomy setting that a city's
-owner turns on.
+the settings this record places in `city.toml` are in
+`weforge.toml`, and the proposal deadline among them has no default.
 
 ## Context
 

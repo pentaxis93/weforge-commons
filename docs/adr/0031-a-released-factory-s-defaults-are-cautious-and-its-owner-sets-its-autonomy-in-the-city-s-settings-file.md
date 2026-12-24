@@ -112,10 +112,8 @@ What a released factory does write unasked is its own work in its owner's
 own repository: the branch it built, the proposal for it, and its notes on
 the issues that work answers.
 
-WeForge's own city turns all three settings on, with a deadline of 72 hours,
-and follows the head of the factory's `main`. Those are the operator's
-choices, and they are written where the operator keeps them, in the city's
-files.
+WeForge's own city turns all three settings on, with a deadline of 72 hours. Those are the operator's choices, and they are
+written where the operator keeps them, in the city's files.
 
 ## Consequences
 

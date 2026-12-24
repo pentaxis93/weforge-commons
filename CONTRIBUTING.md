@@ -32,9 +32,8 @@ and is planned in [Beads](https://github.com/gastownhall/beads), as
 `skills/loop/SKILL.md` in weforge-method
 (`rad:z2LuffJQq988nTwt4xePkdaD8kpYE`). It says what records a feature, what its
 phases and parts are, who closes each and on what evidence, how work is found,
-claimed, filed and prioritized, and how a slug is formed. A session in the city
-has the skill by name, and the city's and each rig's checkout carry the
-instructions of the machine. The records behind it are ADRs
+claimed, filed, and prioritized, and how a slug is formed. A session in the
+city has the skill by name. The records behind it are ADRs
 [0026](docs/adr/0026-a-change-runs-as-phase-beads-under-its-epic-and-the-store-is-built-in-layers.md)
 and
 [0030](docs/adr/0030-a-feature-has-three-phases-and-ends-at-the-merge-and-a-deploy-is-its-own-work.md)
@@ -63,8 +62,8 @@ they choose.
 
 **Autonomy.** WeForge's city turns on every setting of
 [ADR 0031](docs/adr/0031-a-released-factory-s-defaults-are-cautious-and-its-owner-sets-its-autonomy-in-the-city-s-settings-file.md).
-It merges its own patches, with no formal approval after the spec's
-([ADR 0015](docs/adr/0015-weforge-s-sessions-are-autonomous-and-the-mayor-is-their-executive.md)),
+It merges its own patches
+([ADR 0015](docs/adr/0015-weforge-s-sessions-are-autonomous-and-the-mayor-is-their-executive.md))
 and publishes the city's scope of its planning store. A proposal that asks only
 for the operator's word passes at their silence after 72 hours
 ([ADR 0016](docs/adr/0016-a-decision-that-needs-the-operator-is-a-proposal-that-passes-by-lazy-consensus.md));
@@ -112,18 +111,16 @@ through issues and patches.
 Every feature has exactly one home repository, where most of it lands, as
 [ADR 0003](docs/adr/0003-one-home-repository-per-change.md) decides. When the
 subject is the ecosystem itself, such as a convention every member adopts, a
-release that sequences every component's release or a migration that touches
+release that sequences every component's release, or a migration that touches
 every member, the home is weforge-commons. A feature whose substance is private
 infrastructure or the private work of running WeForge has its home in
 weforge-infra or weforge-internal, even when it touches more than one
 repository, as
 [ADR 0006](docs/adr/0006-ecosystem-decisions-are-public-in-weforge-commons.md)
-decides, and its spec, plan and evidence stay there. A spec staged on a branch
+decides, and its spec, plan, and evidence stay there. A spec staged on a branch
 here while its home does not exist yet, as
 [ADR 0005](docs/adr/0005-a-change-is-designed-from-weforge-ecosystem.md) allows,
-is for a public home. The brainstorm confirms the home even when the brief makes
-it apparent, so its starting session can reach every member and choose any of
-them.
+is for a public home.
 
 The home holds the evidence and, until the feature's epic closes, the spec and
 the plan; after that its history keeps them, as
@@ -203,8 +200,6 @@ is its home, it arrives as a branch named for the feature, holding the approved
 spec, and a fresh session started there plans and executes it from the spec
 alone. When the feature is homed elsewhere, its part arrives as the feature's
 slug, and a session started in the member finds the part in the planning store.
-
-A session starts through the city, as each member's `AGENTS.md` says.
 
 ## Naming a website's repository
 
@@ -358,9 +353,6 @@ decision or a comment is closed at once by whoever gives the answer, with
 one its brainstorm started from, the Mayor closes when it closes the epic. Open
 therefore means one thing: not yet answered.
 
-**A feature has a slug,** the one name by which it is pointed at, formed and
-used as the loop says and as
-[ADR 0008](docs/adr/0008-a-change-s-slug-names-it-in-every-tool.md) records. It
-is unique across every WeForge repository. Anyone may open an issue without one;
-the issue gains the slug of the feature that answers it, and carries exactly
-that one.
+Anyone may open an issue without a slug; the issue gains the
+[slug](docs/adr/0008-a-change-s-slug-names-it-in-every-tool.md) of the feature
+that answers it, and carries exactly that one.
