@@ -26,8 +26,10 @@ run, and the repository's rename is a feature of its own.
 Amended 2026-12-24 by
 [ADR 0056](0056-the-weforge-command-stays-in-the-hub-s-repository.md),
 which supersedes ADR 0049: the `weforge` command stays in the Hub's repository
-and does not move. The factory's repository's rename remains a change of its
-own, and whether it is still wanted is not decided there.
+and does not move. This is the liaison's answer, not a decision the operator
+made: the reasons given for the move on 2026-12-05 have ended. The factory's
+repository's rename remains a change of its own, and whether it is still wanted
+is not decided there.
 
 ## Context
 

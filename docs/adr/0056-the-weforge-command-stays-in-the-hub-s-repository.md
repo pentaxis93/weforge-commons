@@ -33,10 +33,10 @@ The command's release 0.2.0, from the Hub's repository, is published, and
 
 ## Decision
 
-On 2026-12-24 the liaison, answering from the operator's decisions of
-2026-12-05 and 2026-12-21, ended `one-command`, the change that was to move
-the command, at the command's release 0.2.0. The answer is open to the
-operator's correction.
+On 2026-12-24 the liaison ended `one-command`, the change that was to move the
+command, at the command's release 0.2.0. The answer is the liaison's and not a
+decision the operator made. The reasons given for the move on 2026-12-05 have
+ended, and the operator's word reopens it.
 
 The `weforge` command stays in the Hub's repository, weforge-hub. It does not
 move into weforge-method, since nobody would use what the move was for. Its
