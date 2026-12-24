@@ -21,242 +21,81 @@ in this document are Radicle's, and a contributor uses them directly.
 
 ## How WeForge is planned
 
-WeForge's work runs on its beads, as
-[ADR 0012](docs/adr/0012-weforge-s-work-is-planned-in-its-beads.md) and
-[ADR 0013](docs/adr/0013-weforge-s-work-runs-on-its-beads.md) decide. The
-[Beads](https://github.com/gastownhall/beads) planning store holds every
-change in flight as an epic and its work as beads beneath it, with the
-dependencies between them, who has claimed what, and the work discovered
-along the way. A session asks the store what is ready instead of rebuilding
-the picture from the repositories, and it files what it notices at once,
-linked to the work that revealed it.
-
-Since 2 November 2026 the planning store is piloted in a
+WeForge's unit of work is a feature: one piece of intent with one slug, carried
+from a brainstorm to merged code. Its work runs in a
 [Gas City](https://github.com/gastownhall/gascity) city, `weforge`, on Babbie,
-under the change `gascity-pilot`, and this repository no longer tracks it.
-The city's scope keeps each change's epic, and a rig's scope keeps that
-repository's parts and tasks. The record is ADR 0014, on the
-`gascity-pilot` branch in Babbie's namespace of this repository, fetched by
-URL as [Reading the planning store](#reading-the-planning-store) fetches the
-ref. It lands on `main` if the pilot is adopted; if it is not, the branch is
-dropped, and with it the pilot's text in this document and in
-[AGENTS.md](AGENTS.md).
+and is planned in [Beads](https://github.com/gastownhall/beads), as
+[ADR 0012](docs/adr/0012-weforge-s-work-is-planned-in-its-beads.md) and
+[ADR 0013](docs/adr/0013-weforge-s-work-runs-on-its-beads.md) decide.
 
-**Finding your work.** A session's `BEADS_ACTOR` is its name, so a claim shows
-who holds what. A session in a rig's checkout reaches the rig's scope with
-`bd`; elsewhere it names the city, `gc bd --city ~/cities/weforge`, and
-reaches a rig's scope with `gc --city ~/cities/weforge bd --rig <rig>`. A
-change's epic is always in the city's scope, so a session creates, reads,
-links, reprioritises and closes it with `gc bd --city ~/cities/weforge`,
-wherever it runs. A part is in its repository's rig scope when the
-repository is a rig, linked to its epic by the slug, since no edge crosses
-scopes; a part in a repository that is not a rig is in the city's scope,
-beneath its epic. Told a slug, a session finds the change's epic, whose
-description is its brief, with `bd list --label <slug> -t epic --no-parent`
-in the city's scope, then its own repository's part with
-`bd list --label <slug> --label member:<repository>` in the part's scope, and
-the part's ready tasks with `bd ready --parent <part> --exclude-type epic`.
-Told nothing, a session lists the ready tasks in priority order with
-`bd ready --exclude-type epic` in its scope, or across every scope with
-`gc --city ~/cities/weforge ready`, proposes what it would take and why, and
-claims once the operator agrees.
+**The loop** is the WeForge pack's skill `weforge-method.loop`, the file
+`skills/loop/SKILL.md` in weforge-method
+(`rad:z2LuffJQq988nTwt4xePkdaD8kpYE`). It says what records a feature, what its
+phases and parts are, who closes each and on what evidence, how work is found,
+claimed, filed and prioritized, and how a slug is formed. A session in the city
+has the skill by name, and the city's and each rig's checkout carry the
+instructions of the machine. The records behind it are ADRs
+[0026](docs/adr/0026-a-change-runs-as-phase-beads-under-its-epic-and-the-store-is-built-in-layers.md)
+and
+[0030](docs/adr/0030-a-feature-has-three-phases-and-ends-at-the-merge-and-a-deploy-is-its-own-work.md)
+on phases,
+[0027](docs/adr/0027-a-city-s-capacity-is-its-subscriptions-burn-and-priority-orders-the-queue.md)
+on priority,
+[0029](docs/adr/0029-the-unit-of-work-is-a-feature.md) on the word,
+[0032](docs/adr/0032-nothing-is-left-behind-when-work-merges.md) on what a merge
+removes, and
+[0040](docs/adr/0040-a-piece-of-work-is-reviewed-by-a-model-of-another-family-than-its-author-s.md)
+on review.
 
-Work reaches the beads through two doors. Issues are where anyone who is not
-one of WeForge's sessions reports a problem or asks for work: each member's
-issues hold requests for that member, and this repository's issues hold
-requests that span members or concern the ecosystem itself, as
-[Filing an issue here](#filing-an-issue-here) describes. The other door is
-the operator's own record, where WeForge's intent forms and from which it
-reaches a session as a change's slug. WeForge's sessions file their own work
-as beads. Anyone may pick up an issue, open one, or send a patch, in whatever
-order they choose; how a contributor orders their own work is their own
-affair. Git holds each change's record: its spec, plan, patches and evidence.
+What follows is WeForge's own.
 
-**The loop.** A change passes through seven moments, and the stage in which
-each happens owns it:
+**Claims.** A session the city starts has its name as `BEADS_ACTOR`, so a claim
+shows who holds what.
 
-1. **Intent** arrives as a slug from the operator's conversation with the
-   city's liaison, from the operator's own record, through an issue, or as
-   work a session notices and files at once. The Mayor makes its
-   epic and phase beads when the change's handover brief is written, as the
-   next moment says. The epic is created in the city's scope,
-   `gc bd --city ~/cities/weforge create "<title>" -t epic -l <slug> -p <N> -d "<brief>"`.
-   Beneath it, the phase beads are tasks for brainstorm, plan and build, and
-   for deploy where the plan names one. Each carries the slug and
-   `phase:<name>` as labels, and each is blocked by the phase before it, as
-   [ADR 0026](docs/adr/0026-a-change-runs-as-phase-beads-under-its-epic-and-the-store-is-built-in-layers.md)
-   decides. The epic carries the slug too. A change's brief is on its epic:
-   the request, the home, the parts in each repository
-   and their order, the completion condition, and the spec's path on its
-   branch, filled in as the design settles them. A change that waits on another
-   change is linked to it with `bd dep add <this epic> <other epic>`, and a
-   change started from an issue carries the issue as the epic's external
-   reference, as [Filing an issue here](#filing-an-issue-here) describes.
-2. **The brainstorm**, in a fresh session that can reach every member, starts from
-   the handover brief. The brief is written by the session that had the
-   conversation: the liaison, or the Mayor for a change that begins in the
-   Mayor's own session. The liaison's mail to the Mayor carries the brief the
-   epic will hold, in public terms, and the Mayor opens the change from that
-   mail alone, making the epic and phase beads and starting the brainstorm's
-   session, so a change that waits for its brainstorm is already a record. It
-   ends at the approved spec on the slug's branch in the home and
-   the brief rewritten on the epic to match it. The spec is approved once its
-   review by a model of another family than its author's has come back and
-   each finding has been triaged, as
-   [ADR 0040](docs/adr/0040-a-piece-of-work-is-reviewed-by-a-model-of-another-family-than-its-author-s.md)
-   describes. The operator approves a spec they shape directly. The liaison
-   approves an envoy brainstorm's spec on that record. The brainstorm's session
-   closes its phase bead with the spec's commit in the reason. In a public
-   home the spec becomes public with the change's patch; until then the brief
-   stands on its own.
-3. **Planning**, in a fresh session in the home, writes the plan and its
-   parts, one per repository, with the tasks each part needs. The command
-   `gc weforge-method derive` makes each part's task beads from the plan,
-   each at the epic's priority, as [A change's parts](#a-changes-parts)
-   describes. The resulting records have these forms. A part in a rig is
-   created in the rig's scope, carrying the slug, since
-   it has no parent to take it from,
-   `bd create "<title>" -t epic -l <slug> -l member:<repository> -p <N> -d "<the part's change and what completes it>"`;
-   a part in a repository that is not a rig is created beneath the epic in
-   the city's scope,
-   `bd create "<title>" -t epic --parent <epic> -l member:<repository> -p <N> -d "<the part's change and what completes it>"`.
-   A task is
-   `bd create "<title>" --parent <part> --no-inherit-labels -l <slug> -p <N>`,
-   in its part's scope, with blocking edges `bd dep add <later> <earlier>`
-   forming one chain. A part builds in one stacked worktree, so each task
-   starts from its predecessor's result. Put independent work in separate
-   parts so it can run in parallel. The Mayor approves the plan when its
-   review passes and closes the plan's phase bead once the approved plan is
-   merged and every part's beads have been made from it. Nothing of the change is slung while
-   its plan bead is open.
-   A plan's Tech Stack follows
-   [ADR 0014](docs/adr/0014-weforge-writes-its-programs-in-rust.md): Rust for
-   the programs WeForge writes, and a plan that chooses otherwise names the
-   record beside its Tech Stack. A plan names a decision record it adds by its
-   title, without a number, and the build that writes the record takes the next
-   free number, since another change can merge a record between the plan and
-   the build. A record whose number is taken while its patch is open takes the
-   next free number when the patch is rebased.
-4. **Execution** claims and closes the tasks under its repository's part, in
-   the order `bd ready --parent <part> --exclude-type epic` gives them, or
-   under each part in turn, in the part's own scope, when one session works
-   them all. It
-   claims a task as it starts, `bd update <id> --claim`, and closes it as it
-   completes, `bd close <id> --reason "<what was done>"`. Work it notices for
-   the change is filed at once as a task beneath the part, carrying the slug
-   and the epic's priority,
-   `bd create "<title>" --parent <part> --no-inherit-labels -l <slug> --deps discovered-from:<id> -p <N>`;
-   other work it notices is
-   `bd create "<title>" --deps discovered-from:<id> -p 3`.
-5. **The ship**, when a part's patch merges, closes the issues its beads
-   answer, and closes the part with the merge commit in the reason when no
-   task beneath it is left open, `bd close <part> --reason "Merged as <commit>"`.
-   Otherwise the part closes once its patch has merged and the last task
-   beneath it is closed, by whoever closes that task, since `bd` refuses to
-   close a bead with open children. The Mayor closes the build's phase bead
-   when every part carrying the slug is closed in every scope, and the
-   deploy's phase bead, where the plan names one, when the parts' deploy
-   tasks are closed. The step that confirms a merge removes what the work
-   left, its worktrees, branches and working files, by the pack's
-   `weforge-close`, which publish runs for a dispatched part and whoever
-   merges runs for a hand, as
-   [ADR 0032](docs/adr/0032-nothing-is-left-behind-when-work-merges.md)
-   decides. A part left open at its merge for a task no patch delivers, such
-   as a deploy, records the merge, and whoever closes that last task closes
-   the part, with the merge in the reason. No change merges before it has
-   passed the elegance gate, at its design and at its review, as the pack's
-   skill `weforge-method.loop` says.
-6. **The epic's close**: after the parts and the applicable phase beads are
-   closed, the Mayor checks the epic's completion condition against the
-   build's final report, committed by publish by slug. When that condition
-   is met, the Mayor closes the issues the epic itself answers that are
-   still open, such as the one its brainstorm started from, closes the epic
-   naming that committed evidence's path in the reason, and recommends the
-   change that should be lifted next. The change's spec and plan are then
-   deleted from its home, as
-   [ADR 0055](docs/adr/0055-a-change-s-spec-and-plan-go-when-its-epic-closes-and-its-evidence-stays.md)
-   decides.
-7. **Read-back**: the city's stores run in Beads' proxied-server mode, where
-   each write goes to the store's server as it is made and `bd sync` is
-   refused, so a session has nothing to sync. It checks a write by reading it
-   back from the store: after a claim, a close, or any other write, it reads
-   the bead with `bd show <id>` in the scope it wrote to.
+**Where work comes from.** Issues are where anyone who is not one of WeForge's
+sessions reports a problem or asks for work: each member's issues hold requests
+for that member, and this repository's hold requests that span members or
+concern the ecosystem itself, as [Filing an issue here](#filing-an-issue-here)
+describes. The operator's own record is where WeForge's intent forms, and it
+reaches a session as a feature's slug. WeForge's sessions file their own work as
+beads. Anyone may pick up an issue, open one, or send a patch, in whatever order
+they choose.
 
-The approved spec is the decision. Everything from the plan to the deploy is a
-consequence of that approval, and no later step holds finished work for a
-formal approval. There is no operator gate, as
-[ADR 0015](docs/adr/0015-weforge-s-sessions-are-autonomous-and-the-mayor-is-their-executive.md)
-decides. A checkpoint is a deliverable saved and approved where it was made.
-A session that meets a decision it cannot settle from the spec takes it to the
-Mayor. What the Mayor cannot resolve it puts in a proposal, which passes by
-lazy consensus, as
-[ADR 0016](docs/adr/0016-a-decision-that-needs-the-operator-is-a-proposal-that-passes-by-lazy-consensus.md)
-decides, and which reaches the liaison first where one runs, as
-[ADR 0028](docs/adr/0028-the-operator-s-conversation-with-the-factory-is-the-liaison-s-and-the-mayor-s-proposals-reach-the-operator-through-it.md)
-records. A proposal's form and answer, and the rules for an act of the
-operator's hand, are in
-[ADR 0053](docs/adr/0053-what-the-city-puts-to-the-operator-holds-whenever-it-is-read.md),
-so that each holds whenever it is read.
-
-A question of the Mayor's, a proposal among them, is answered by whoever can
-see the truth of it best. The liaison answers from a decision on record and
-cites it. Where the question turns on engineering truth, it answers by its own
-judgment, and the costlier a wrong answer is to undo, the surer it must be. It
-records such an answer as its own, with its reason. What comes to the operator
-is what is theirs and no decision of theirs yet settles: a real trade-off of
-values, what the project is, their money, a public commitment in their name,
-an act only their hand can do, an answer that would change what they asked
-for, or a question whose answer needs a fact only they hold, as
+**Autonomy.** WeForge's city turns on every setting of
+[ADR 0031](docs/adr/0031-a-released-factory-s-defaults-are-cautious-and-its-owner-sets-its-autonomy-in-the-city-s-settings-file.md).
+It merges its own patches, with no formal approval after the spec's
+([ADR 0015](docs/adr/0015-weforge-s-sessions-are-autonomous-and-the-mayor-is-their-executive.md)),
+and publishes the city's scope of its planning store. A proposal that asks only
+for the operator's word passes at their silence after 72 hours
+([ADR 0016](docs/adr/0016-a-decision-that-needs-the-operator-is-a-proposal-that-passes-by-lazy-consensus.md));
+one that asks for their hand or their time never does
+([ADR 0053](docs/adr/0053-what-the-city-puts-to-the-operator-holds-whenever-it-is-read.md)).
+A question of the Mayor's is answered by whoever can see its truth best, and
 [ADR 0051](docs/adr/0051-a-question-of-the-mayor-s-is-answered-by-whoever-can-see-its-truth-best.md)
-decides. The operator is the active pole, whoever holds the key, a human or an
-agent, and a proposal, like all that crosses to them, is a record in the store
-before it is carried in the form they take in, as
-[ADR 0018](docs/adr/0018-the-adopter-is-the-active-pole-and-what-crosses-to-it-is-a-record-first.md)
-decides.
+says what comes to the operator.
 
-**Priority orders the queue.** The store no longer writes capacity as a
-count. A city's capacity is each subscription's allowance over its window and
-what its host can build at once, which the city's Mayor reads and steers, as
-[ADR 0027](docs/adr/0027-a-city-s-capacity-is-its-subscriptions-burn-and-priority-orders-the-queue.md)
-decides. Priority orders the queue and nothing else:
-
-| Priority | Meaning | Who sets it |
-| --- | --- | --- |
-| P0 | Broken and preempting everything | The operator, or a session at once, saying so |
-| P1 | On the route to the next milestone | The Mayor, by the route the operator set |
-| P2 | Beside the route | The Mayor, or the operator |
-| P3 | Filed and waiting | The default for a new epic or standalone bead |
-| P4 | Parked | The operator |
-
-The Mayor takes the lowest number first among the changes that wait. P1 has
-no limit. Every bead under an epic carries the epic's priority, so the store's
-ready list reads in priority order. `bd` gives a new bead P2 unless told
-otherwise, so every bead is created with its priority named. When a change
-changes priority, its epic and its open beads move together, with the new
-number in place of the 1 below: `bd update <epic> -p 1` in the city's scope,
-then
-`bd list --label <slug> -n 0 --json | jq -r '.[].id' | xargs -n1 bd update -p 1`
-in the city's scope and in each rig's scope that holds one of its parts.
+**Programs.** WeForge writes its programs in Rust, as
+[ADR 0014](docs/adr/0014-weforge-writes-its-programs-in-rust.md) decides; a plan
+that chooses otherwise names the record beside its Tech Stack.
 
 ## Reading the planning store
 
-During the Gas City pilot this repository's copy of the store stands still.
-The JSONL export, `.beads/issues.jsonl`, was last committed to `main` on
-2 November 2026 at 23:05 UTC, in `557ceeb`, and is read from that commit;
-the file has left `main`. The store's history up to the pilot's cutover, the
-same day, is published here as the ref `refs/dolt/data`, so anyone can
-rebuild the database as it stood then. What is planned after the cutover is
-kept in the city, which is private until the pilot's verdict.
+The city's scope of the store, which holds every feature's epic, is published as
+the ref `refs/dolt/data` of pentaxis93-city
+(`rad:zBHqhkM1cFioJbwsVithywp6wLVx`), in the namespace of the node of Babbie,
+the host where WeForge's agent sessions run:
+`z6Mkj8Xj5E73628Jhxv2JgTkhWqPod7LNqZsiw9JP5kC6JBD`. A rig's scope, which holds
+a repository's parts and tasks, is not published.
 
-Babbie, the host where WeForge's agent
-sessions run, publishes it from its Radicle node,
-`z6Mkj8Xj5E73628Jhxv2JgTkhWqPod7LNqZsiw9JP5kC6JBD`, in that node's own
-namespace; the clone's `rad` remote fetches only the canonical branch, so the
-ref is fetched from that namespace by URL. With `bd` 1.3.2 and Dolt 2.6.2
-installed, these commands copy the ref into a local bare repository, with
-`main` beside it because Dolt reads only from a repository that has a branch,
-bootstrap the database from it and list the beads. The local clone is made
-without a checkout, so that `bd bootstrap` reads the history from it alone:
+The store's history up to 2 November 2026, when planning moved to the city, is
+in this repository: as the ref `refs/dolt/data`, in the same node's namespace,
+and as the JSONL export `.beads/issues.jsonl`, last committed to `main` in
+`557ceeb`. The clone's `rad` remote fetches only the canonical branch, so the ref
+is fetched by URL. With `bd` 1.3.2 and Dolt 2.6.2 installed, these commands copy
+it into a local bare repository, with `main` beside it because Dolt reads only
+from a repository that has a branch, bootstrap the database from it and list the
+beads. The local clone is made without a checkout, so that `bd bootstrap` reads
+the history from it alone:
 
 ```sh
 rad clone rad:z4AwmzGV2fgzyck7sCvy8cwNqeJpY && cd weforge-commons
@@ -265,92 +104,38 @@ git init --bare ../weforge-dolt.git && git push ../weforge-dolt.git refs/dolt/da
 git clone --no-checkout ../weforge-dolt.git ../weforge-beads && cd ../weforge-beads && bd bootstrap --yes && bd list --all
 ```
 
-The store's writers are WeForge's own sessions, whose writes go to the store's
-server on Babbie. A contributor proposes work through issues and patches.
+The store's writers are WeForge's own sessions. A contributor proposes work
+through issues and patches.
 
-## One home per change
+## One home per feature
 
-Every change has exactly one home repository, as
-[ADR 0003](docs/adr/0003-one-home-repository-per-change.md) decides.
-The home is the repository where most of the change lands. When the subject is
-the ecosystem itself, such as a convention every member adopts, a release that
-sequences every component's release or a migration that touches every member,
-the home is weforge-commons. A change whose substance is private infrastructure
-or the private work of running WeForge has its home in weforge-infra or
-weforge-internal, even when it touches more than one repository, as
+Every feature has exactly one home repository, where most of it lands, as
+[ADR 0003](docs/adr/0003-one-home-repository-per-change.md) decides. When the
+subject is the ecosystem itself, such as a convention every member adopts, a
+release that sequences every component's release or a migration that touches
+every member, the home is weforge-commons. A feature whose substance is private
+infrastructure or the private work of running WeForge has its home in
+weforge-infra or weforge-internal, even when it touches more than one
+repository, as
 [ADR 0006](docs/adr/0006-ecosystem-decisions-are-public-in-weforge-commons.md)
 decides, and its spec, plan and evidence stay there. A spec staged on a branch
 here while its home does not exist yet, as
-[ADR 0005](docs/adr/0005-a-change-is-designed-from-weforge-ecosystem.md) allows, is
-for a public home.
+[ADR 0005](docs/adr/0005-a-change-is-designed-from-weforge-ecosystem.md) allows,
+is for a public home. The brainstorm confirms the home even when the brief makes
+it apparent, so its starting session can reach every member and choose any of
+them.
 
-The home is part of the change's design. The brainstorm confirms it even
-when it is apparent from the brief, so its starting session can reach every
-member and choose any of them as the home.
-
-The home holds the evidence and, until the change's epic closes, the spec and
-the plan; after that its history keeps them. The change's epic in the
-planning store holds the rest of its record, as
-[ADR 0013](docs/adr/0013-weforge-s-work-runs-on-its-beads.md) decides: the
-brief, the parts in each repository, their order and the state of each.
-Whether one session works every part from the home, or each repository's own
-session takes its part, is decided per change in the brief. The structure is
-the same either way.
-
-A member's checks prove its part, not the change. After the parts close, the
-Mayor closes the applicable phase beads, then checks the epic's completion
-condition against the build's final report, committed by publish by slug.
-When that condition is met, the Mayor closes the epic with the committed
-evidence's path in the reason and recommends the change that should be
-lifted next, as
-[ADR 0026](docs/adr/0026-a-change-runs-as-phase-beads-under-its-epic-and-the-store-is-built-in-layers.md)
-decides. A change that spans repositories is finished when its epic is closed.
-
-## A change's parts
-
-A change lands in one or more repositories, and each landing is a part: what
-the change's patches to that repository deliver, usually one. In the planning
-store each part is a bead labelled `member:<repository>` and carrying the
-change's slug, beneath the change's epic in the city's scope, or, during the
-Gas City pilot, in its rig's scope and joined to the epic by the slug when its
-repository is a rig. Its description states in full what the part changes in
-that repository and what completes it, so that someone who cannot read the
-home can work the part and judge it done. Planning writes the parts in the
-plan. A part is an epic itself, because it holds that repository's tasks
-rather than being work to claim. The command `gc weforge-method derive`
-makes a part's task beads from the plan, one beneath it for each task that
-lands there, as
-[ADR 0026](docs/adr/0026-a-change-runs-as-phase-beads-under-its-epic-and-the-store-is-built-in-layers.md)
-decides, and execution claims and closes them. The ship closes the part at
-the merge that leaves no task open beneath it, with the merge commit in the reason; when
-the last task is work that no patch delivers, such as a step on a machine,
-whoever closes that task closes the part.
-
-A session told a change's slug finds the change's epic and reads its brief,
-then finds the part labelled with its own repository and takes the ready
-tasks beneath it:
-
-```sh
-bd list --label <slug> -t epic --no-parent
-bd list --label <slug> --label member:<repository>
-bd ready --parent <part> --exclude-type epic
-```
-
-A reader of a public member whose home is private read the change's beads in
-this repository's public export until the Gas City pilot; what is planned
-since is kept in the city, as
-[Reading the planning store](#reading-the-planning-store) describes. The
-home issues and sub-issues that changes kept before
-[ADR 0013](docs/adr/0013-weforge-s-work-runs-on-its-beads.md) have retired and
-are closed, each named as the external reference of the bead that took its
-place.
+The home holds the evidence and, until the feature's epic closes, the spec and
+the plan; after that its history keeps them, as
+[ADR 0055](docs/adr/0055-a-change-s-spec-and-plan-go-when-its-epic-closes-and-its-evidence-stays.md)
+decides.
 
 ## Saving work
 
 Work is saved once it is on `main` of its repository's canonical home, or in
 an open patch there that says when it lands. A local commit, a push to a
 mirror, a stash, and a branch nothing owns are not saved. WeForge's own
-sessions keep a change still in work on its branch on the canonical home,
+sessions keep work still under way on its branch on the canonical home,
 owned by an open bead of the city's that says what lands it, and push before
 they end. Each member's `AGENTS.md` carries a `## Branches` card that says
 where its canonical home is, how a change lands there and past what gate, and
@@ -375,7 +160,10 @@ carries forward:
 The records in this repository use Michael Nygard's form in Markdown: files
 named `NNNN-kebab-title.md`, numbered in sequence and never reused, and a
 superseded record kept, marked superseded, with a link to the record that
-replaces it.
+replaces it. A plan names a record it adds by its title, without a number, and
+the build that writes it takes the next free number. A record whose number is
+taken while its patch is open takes the next free number when the patch is
+rebased.
 
 Every member's `AGENTS.md` carries the same sentence pointing its sessions
 here:
@@ -402,26 +190,21 @@ the record here: the record is the source, and the member's document is where
 its reader looks. An ADR whose decision binds outside contributors, such as a
 check every change passes or a form a patch takes, names in its Consequences
 the public documents that must state the rule, such as a member's
-`CONTRIBUTING.md`, and updating them is a part of the change that accepts the
+`CONTRIBUTING.md`, and updating them is a part of the feature that accepts the
 ADR.
 
-## How a change arrives
+## How a feature arrives
 
-A brainstorm starts in a session that can reach every member, so it can
-split the change or choose its home, as
+A brainstorm starts in a session that can reach every member, so it can split
+the feature or choose its home, as
 [ADR 0005](docs/adr/0005-a-change-is-designed-from-weforge-ecosystem.md)
-decides. The change then reaches a member in one of two forms. When the
-member is its home, it arrives as a branch named for the change, holding the approved spec; a fresh
-session started in the member, on that branch, plans and executes it as
-Superpowers and the WeForge pack direct, starting from the spec and needing
-nothing from the session that wrote it. When the change is homed elsewhere, its
-part arrives as the change's slug: a session started in the member is told the
-slug and finds its part in the planning store, as
-[A change's parts](#a-changes-parts) describes.
+decides. The feature then reaches a member in one of two forms. When the member
+is its home, it arrives as a branch named for the feature, holding the approved
+spec, and a fresh session started there plans and executes it from the spec
+alone. When the feature is homed elsewhere, its part arrives as the feature's
+slug, and a session started in the member finds the part in the planning store.
 
-A session starts through the city, as each member's `AGENTS.md` says, and
-reaches the pack's skills by the names Gas City gives them, such as
-`weforge-method.ship`.
+A session starts through the city, as each member's `AGENTS.md` says.
 
 ## Naming a website's repository
 
@@ -532,8 +315,8 @@ isolation under the repository's own plan. The job records the commit, node,
 outcome and log link and is replicated to the seed. A job by another node is
 not WeForge's evidence.
 
-A merge gate that reads these jobs is the next change. CI supplies evidence;
-it does not yet enforce merging. The gate must require a Succeeded job for
+No merge gate reads these jobs yet: CI supplies evidence and does not enforce
+merging. The gate must require a Succeeded job for
 the exact commit it merges by fast-forward against the current default head.
 When the target advances, rebase the patch and obtain a new run before
 merging. Changes to `.radicle/ambient.yaml` or `.weforge/` require delegate
@@ -544,8 +327,8 @@ handling, because such a patch would test itself under its own rules.
 This repository's issues are a door into WeForge's work for anyone who is not
 one of WeForge's sessions, and they hold two kinds of request. The first is
 for the work of the repository itself: an ADR to draft, a member to add, a
-convention to change. Such a change is homed here and worked
-as a change in any member is.
+convention to change. Such a feature is homed here and worked as a feature in any
+member is.
 
 The second is the inbox. A report with no obvious home, such as a problem
 whose cause could lie in any of several members, is filed here. An inbox issue
@@ -553,17 +336,17 @@ is resolved by routing, which answers it by decision: whoever takes it finds
 the repository where the fix lands, files the bead for that work there with
 the report stated in full, and closes the inbox issue with
 `rad issue state --closed` and a comment naming the repository where the work
-went and the change's slug. A report that plainly belongs to one member is
+went and the feature's slug. A report that plainly belongs to one member is
 filed in that member instead.
 
 Either kind is filed with `rad issue open` in a checkout of this repository.
 Give it a title that states the work or the problem, and a body that says what
-is wanted and what completes it. A fresh session can brainstorm a change from
+is wanted and what completes it. A fresh session can brainstorm a feature from
 that issue alone.
 
 **An issue closes when the work lands.** A session that takes an issue files a
 bead for the work with the issue as its external reference,
-`--external-ref "<repository> issue <full id>"`, puts the change's slug on the
+`--external-ref "<repository> issue <full id>"`, puts the feature's slug on the
 issue with `rad issue label <id> --add <slug>`, leaves one comment on the
 issue, "Taken up as `<slug>`; it closes when the work lands," and works the
 bead. The comment tells the reporter and the next session that the issue is
@@ -571,42 +354,13 @@ held; the bead carries the work's state. When the patch that answers the issue
 merges, the ship closes the issue as solved, `rad issue state --solved`, with
 a comment naming the slug and the merge commit. An issue answered by a
 decision or a comment is closed at once by whoever gives the answer, with
-`rad issue state --closed`. Open therefore means one thing: not yet answered.
+`rad issue state --closed`. An issue the feature as a whole answers, such as the
+one its brainstorm started from, the Mayor closes when it closes the epic. Open
+therefore means one thing: not yet answered.
 
-**A change has a slug.** The slug is the one name by which a change is pointed
-at in Git, in Radicle and in any record that refers to it. It is short, usually
-two or three words, in kebab case. It pairs the change's subject with its point, as
-`public-planning` and `landmark-slugs` do. It names the thing, not its state or
-its place in a larger unit, and it is not an action with an object, such as
-`fix-labels`, since names of that kind recur across members over time. Slugs
-form one flat namespace: a slug is unique across every WeForge repository and
-carries no prefix from any larger unit.
-
-The slug is chosen when the change is first named, and at the latest in its
-brainstorm. Anyone may open an issue without one; the issue gains the slug of
-the change that answers it. A larger unit of work, such as an arc of changes,
-has a slug by the same rules when it has a record of its own, and an issue
-carries exactly one slug, that of the change that answers it.
-
-The slug appears, unchanged, in each of these places:
-
-- the change's branch name, and its worktree's name;
-- the stem of its spec's and plan's filenames after the date;
-- a `Slug:` line in the spec's header;
-- a bare label on the change's epic, on each of its parts and on each of the
-  tasks beneath them in the planning store, so that
-  `bd list --label <slug> -t epic --no-parent` resolves a slug to its epic and
-  `bd list --label <slug> --label member:<repository>` to a part;
-- a label on each issue the change answers, so that one label search in any
-  member finds them, and the comment on that issue that says it was taken up.
-
-A part worked in another repository carries the change's slug in its branch
-and worktree there, not a slug of its own. Once the slug is in Git it does not
-change, because every one of these places depends on it. A public record names
-a change by its slug, never by a bead ID. The change `public-planning`
-introduced the convention, `landmark-slugs` made it the slug, as
-[ADR 0008](docs/adr/0008-a-change-s-slug-names-it-in-every-tool.md) records,
-`planning-beads` put it on the change's epic, as
-[ADR 0012](docs/adr/0012-weforge-s-work-is-planned-in-its-beads.md) records,
-and `beads-loop` made the epic the change's whole record, as
-[ADR 0013](docs/adr/0013-weforge-s-work-runs-on-its-beads.md) records.
+**A feature has a slug,** the one name by which it is pointed at, formed and
+used as the loop says and as
+[ADR 0008](docs/adr/0008-a-change-s-slug-names-it-in-every-tool.md) records. It
+is unique across every WeForge repository. Anyone may open an issue without one;
+the issue gains the slug of the feature that answers it, and carries exactly
+that one.

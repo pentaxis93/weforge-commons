@@ -5,10 +5,10 @@ more than one of them. WeForge Commons, the public repository weforge-commons,
 is where those decisions are recorded.
 It holds the decision records that bind more than one repository, the list of
 the repositories that belong to the ecosystem, the conventions a contributor
-follows, and the instructions by which a change is designed from here. It is
+follows, and the instructions by which a feature is designed from here. It is
 read by anyone reading or contributing to a member, by the operator, who runs
 WeForge, and by the operator's agents working in any member. To learn how
-WeForge's work is planned and how a change reaches the members, read
+WeForge's work is planned and how a feature reaches the members, read
 [CONTRIBUTING.md](CONTRIBUTING.md); to read a decision, start from the
 index below or the records in [docs/adr/](docs/adr/).
 
@@ -38,7 +38,7 @@ records the rule.
 A member is a Radicle repository WeForge's delegates own in which agents do
 development work under the ecosystem's rules. That rule, not this list,
 decides membership; the list records its answers. A repository joins in the
-change that creates it: the same work adds it here and puts in its
+feature that creates it: the same work adds it here and puts in its
 `AGENTS.md` the sentence that points its sessions to this repository and a
 `## Branches` card that says how work is saved there, as
 [ADR 0054](docs/adr/0054-work-is-saved-on-main-of-its-canonical-home-or-in-an-open-proposal-there-and-each-member-s-branches-card-says-how.md)

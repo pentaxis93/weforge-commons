@@ -6,7 +6,7 @@ shared rules. It holds the decision records that bind more than one of those
 repositories, in [docs/adr/](docs/adr/); the list of members, in
 [README.md](README.md); the conventions a contributor follows, in
 [CONTRIBUTING.md](CONTRIBUTING.md); and the instructions, below, by which a
-change is designed from here. Each project whose home is this repository keeps
+feature is designed from here. Each feature whose home is this repository keeps
 its spec and plan in `docs/superpowers/specs/` and `docs/superpowers/plans/`
 until it closes, when they are deleted and the history keeps them, and its
 evidence in `docs/evidence/`, on `main`. A change here is good when a session in
@@ -30,7 +30,7 @@ A change lands by a patch to `main`, once `cargo test` passes and a model of
 another family than its author's has reviewed it.
 
 Work is saved once it is on `main` there, or in an open patch there that says
-when it lands. A change still in work is on its branch there, owned by an open
+when it lands. Work still under way is on its branch there, owned by an open
 bead of the city's that says what lands it. Push before you end, hand off, or
 restart. A branch that `main` lacks and that no such patch or bead owns is
 stranded, and is discarded only on the Mayor's recorded decision.
@@ -45,58 +45,56 @@ records the rule.
 
 A city session started here works in this repository's checkout with the
 WeForge pack's skills. A brainstorm starts in a fresh session that can
-reach every member and choose any of them as the change's home. A WeForge
+reach every member and choose any of them as the feature's home. A WeForge
 hand can start in a rig or in the city.
 
 Tell what a session started here does by what its request asks:
 
-- **Brainstorm a change.** From a request or from the change's issue, the
+- **Brainstorm a feature.** From a request or from the feature's issue, the
   session runs `superpowers.brainstorming` and settles the
   home as part of the design. It writes the approved spec into the home's
-  checkout and commits it on a branch named for the change. When the home
+  checkout and commits it on a branch named for the feature. When the home
   does not exist yet, it writes the spec here, and the spec moves with the
-  home's first commit. It records the brief on the change's epic in the
-  planning store, in the city's scope, with the change's slug as its label and the priority the
-  operator gives it, and links the epic to any change it waits on with
-  `bd dep add`, as
-  [CONTRIBUTING.md](CONTRIBUTING.md#how-weforge-is-planned) describes. It
-  names the issue it started from, if any, as the epic's external reference,
-  puts the slug on that issue and leaves the comment that says it was taken
-  up, as [CONTRIBUTING.md](CONTRIBUTING.md#filing-an-issue-here) describes.
-  It ends at the approved spec without starting planning.
-- **Work a change whose home is this repository.** Such a change may be an
+  home's first commit. It records the brief on the feature's epic in the
+  planning store, in the city's scope, with the feature's slug as its label and
+  the priority the operator gives it, and links the epic to any feature it waits
+  on with `bd dep add`, as the WeForge pack's skill `weforge-method.loop`
+  says. It names the issue it started from, if any, as the epic's external
+  reference, puts the slug on that issue and leaves the comment that says it was
+  taken up, as [CONTRIBUTING.md](CONTRIBUTING.md#filing-an-issue-here)
+  describes. It ends at the approved spec without starting planning.
+- **Work a feature whose home is this repository.** Such a feature may be an
   ADR to draft, a member to add or a convention to change. Work it under the
-  WeForge pack as a change in any member is worked. This includes planning and
-  executing a change homed here, started in a fresh session on the spec's
+  WeForge pack as a feature in any member is worked. This includes planning and
+  executing a feature homed here, started in a fresh session on the spec's
   branch.
 
-The other work on a change happens as follows:
+The other work on a feature happens as follows:
 
 - Planning and execution happen in a fresh session started in the home, on the
   spec's branch, as Superpowers and the WeForge pack direct. Parts in other
   repositories follow
   [ADR 0003](docs/adr/0003-one-home-repository-per-change.md), one home
-  repository per change, and
+  repository per feature, and
   [ADR 0013](docs/adr/0013-weforge-s-work-runs-on-its-beads.md), a part as a
-  bead beneath the change's epic, or, during the Gas City pilot, in its rig's
-  scope joined to the epic by the slug.
+  bead beneath the feature's epic, or, for a rig's repository, in the rig's
+  scope, joined to the epic by the slug.
 - After the parts close, the Mayor closes the applicable phase beads when
-  their completion conditions are met, then checks the change's completion
+  their completion conditions are met, then checks the feature's completion
   condition against the build's final report, committed by publish by slug.
   When that condition is met, the Mayor closes the epic with the committed
-  evidence's path in the reason and recommends the change that takes the slot
+  evidence's path in the reason and recommends the feature that takes the slot
   next, as
   [ADR 0026](docs/adr/0026-a-change-runs-as-phase-beads-under-its-epic-and-the-store-is-built-in-layers.md)
   requires.
 
-During the Gas City pilot, a session Gas City starts (`GC_SESSION_ID` is set)
+A session Gas City starts (`GC_SESSION_ID` is set)
 follows its slung step's scope and artifact paths, and reads the rest of these
 instructions as the conventions it works under. A hand session's scope is its
 rig's when it runs in a rig, or the city's, reached with
-`gc bd --city ~/cities/weforge`, when it runs elsewhere; a change's epic is
+`gc bd --city ~/cities/weforge`, when it runs elsewhere; a feature's epic is
 always in the city's scope, so a session started here, in a rig, creates and
-updates it there with `gc bd --city ~/cities/weforge`, as
-[CONTRIBUTING.md](CONTRIBUTING.md#how-weforge-is-planned) describes.
+updates it there with `gc bd --city ~/cities/weforge`.
 
 A brainstorm ends at the approved spec, and planning starts in a fresh
 session, on purpose. Superpowers assumes that one session carries its context
@@ -115,7 +113,7 @@ WeForge's sessions start through the weforge city on Babbie, and a person's
 session is a `hand`, the WeForge pack's interactive agent, which exists at the
 city as `weforge-method.hand` and in every rig as `<rig>/weforge-method.hand`.
 The pack's command `gc weforge-method hand <rig|city> <slug> [--repo <path>]`
-makes the change's worktree on the slug's branch under the rig's worktree
+makes the feature's worktree on the slug's branch under the rig's worktree
 directory (or, at the city with `--repo`, under the city's for a repository
 that is not a rig), starts the hand there with the slug as its alias and
 attaches, and may be run from inside the operator's own tmux; `gc session new
@@ -128,5 +126,4 @@ pack's hand prompt says.
 `gc session new claude` and `gc session new <rig>/claude` start the core pack's
 pool worker, which claims routed work, runs it and drains; it is not a session
 for a person. The city gives a session the WeForge pack's skills and its scope
-in the planning store; weforge-commons' CONTRIBUTING.md
-(`rad:z4AwmzGV2fgzyck7sCvy8cwNqeJpY`) says how the work runs.
+in the planning store; the skill `weforge-method.loop` says how the work runs.
