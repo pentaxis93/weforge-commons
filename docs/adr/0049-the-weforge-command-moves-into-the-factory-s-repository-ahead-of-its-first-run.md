@@ -4,7 +4,9 @@ Date: 2026-12-22
 
 ## Status
 
-Proposed
+Superseded by
+[ADR 0056](0056-the-weforge-command-stays-in-the-hub-s-repository.md)
+on 2026-12-24: the command stays in the Hub's repository.
 
 Amends
 [ADR 0024](0024-weforge-s-repositories-are-arranged-by-offer-and-the-factory-is-one-repository.md).

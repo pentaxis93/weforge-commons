@@ -8,6 +8,12 @@ Accepted
 
 Amends [ADR 0013](0013-weforge-s-work-runs-on-its-beads.md).
 
+Amended 2026-12-24: an allowance is a stock to spend until its reset, and pace
+no longer decides. The Mayor no longer steers each allowance to a target at its
+reset, and the operator sets no target. Work goes where there is room, and no
+account runs dry while another that could do the work has some left. The WeForge
+pack holds the rule.
+
 ## Context
 
 [ADR 0013](0013-weforge-s-work-runs-on-its-beads.md) writes the operator's

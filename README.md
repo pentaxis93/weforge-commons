@@ -99,13 +99,14 @@ title states the decision, and the status says whether the record still binds.
 
 | ADR | Title | Status |
 | --- | --- | --- |
+| [0056](docs/adr/0056-the-weforge-command-stays-in-the-hub-s-repository.md) | The weforge command stays in the Hub's repository | Accepted |
 | [0055](docs/adr/0055-a-change-s-spec-and-plan-go-when-its-epic-closes-and-its-evidence-stays.md) | A change's spec and plan go when its epic closes, and its evidence stays | Accepted |
 | [0054](docs/adr/0054-work-is-saved-on-main-of-its-canonical-home-or-in-an-open-proposal-there-and-each-member-s-branches-card-says-how.md) | Work is saved on main of its canonical home or in an open proposal there, and each member's Branches card says how | Accepted |
 | [0053](docs/adr/0053-what-the-city-puts-to-the-operator-holds-whenever-it-is-read.md) | What the city puts to the operator holds whenever it is read | Accepted |
 | [0052](docs/adr/0052-a-project-may-place-its-own-check-before-everything-its-city-writes-to-github-in-a-sender-that-alone-can-write.md) | A project may place its own check before everything its city writes to GitHub, in a sender that alone can write | Proposed |
 | [0051](docs/adr/0051-a-question-of-the-mayor-s-is-answered-by-whoever-can-see-its-truth-best.md) | A question of the Mayor's is answered by whoever can see its truth best | Accepted |
 | [0050](docs/adr/0050-a-session-runs-on-the-harness-its-city-names-and-the-factory-reaches-each-harness-through-the-harness-contract.md) | A session runs on the harness its city names, and the factory reaches each harness through the harness contract | Proposed |
-| [0049](docs/adr/0049-the-weforge-command-moves-into-the-factory-s-repository-ahead-of-its-first-run.md) | The weforge command moves into the factory's repository ahead of its first run | Proposed |
+| [0049](docs/adr/0049-the-weforge-command-moves-into-the-factory-s-repository-ahead-of-its-first-run.md) | The weforge command moves into the factory's repository ahead of its first run | Superseded |
 | [0048](docs/adr/0048-pentaxis93-city-takes-the-mit-license-and-gazette-works-names-pentaxis93-as-its-copyright-holder.md) | pentaxis93-city takes the MIT License, and gazette-works names pentaxis93 as its copyright holder | Accepted |
 | [0047](docs/adr/0047-the-weforge-ecosystem-has-no-front-door-and-weforge-does-not-aim-at-mass-adoption.md) | The WeForge ecosystem has no front door, and WeForge does not aim at mass adoption | Accepted |
 | [0046](docs/adr/0046-a-factory-reaches-each-forge-through-an-adapter-and-the-radicle-adapter-builds-to-the-weforge-ecosystem-alone.md) | A factory reaches each forge through an adapter, and the Radicle adapter builds to the WeForge ecosystem alone | Accepted |
