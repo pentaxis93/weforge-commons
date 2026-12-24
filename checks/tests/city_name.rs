@@ -183,7 +183,7 @@ fn the_two_records_it_amends_say_so_under_their_status() {
     for (path, first, name) in [
         (
             "docs/adr/0024-weforge-s-repositories-are-arranged-by-offer-and-the-factory-is-one-repository.md",
-            "Proposed",
+            "Accepted",
             "`pentaxis93-city`",
         ),
         (

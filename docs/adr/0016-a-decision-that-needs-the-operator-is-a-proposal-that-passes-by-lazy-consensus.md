@@ -12,6 +12,11 @@ the operator is the active pole, a human or an agent; the proposal is a record
 in the store, carried in the form the active pole takes in; and its deadline
 becomes a setting of `city.toml`.
 
+Amended 2026-11-16 by [ADR
+0031](0031-a-released-factory-s-defaults-are-cautious-and-its-owner-sets-its-autonomy-in-the-city-s-settings-file.md):
+what this record states for every city is an autonomy setting that a city's
+owner turns on.
+
 Amended 2026-12-22 by
 [ADR 0053](0053-what-the-city-puts-to-the-operator-holds-whenever-it-is-read.md):
 that record extends the form of a proposal, and a bare veto holds from the

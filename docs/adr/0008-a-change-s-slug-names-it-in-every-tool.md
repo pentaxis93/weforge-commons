@@ -8,6 +8,9 @@ Accepted
 
 Amended 2026-10-31 by [ADR 0013](0013-weforge-s-work-runs-on-its-beads.md): the slug labels the change's epic, each of its parts and each issue the change answers; the home issue and the sub-issue, with their `Slug:` lines, retired.
 
+Amended 2026-11-16 by [ADR 0029](0029-the-unit-of-work-is-a-feature.md): the
+unit of work it calls a change is a feature.
+
 ## Context
 
 [ADR 0007](0007-weforge-s-work-is-planned-in-its-issues.md) gave every change

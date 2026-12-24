@@ -4,7 +4,7 @@ Date: 2026-11-13
 
 ## Status
 
-Proposed
+Accepted
 
 Amended 2026-12-12 by [ADR 0041](0041-the-factory-signs-with-its-person-s-key-and-the-light-install-leaves-the-machine-as-it-was.md):
 An upgrade verifies the release's signed statement.
@@ -66,8 +66,6 @@ For each decision the other course was weighed and declined:
   owner.* The first puts automatic upgrade in every adopter's factory, one
   line away from following an unreleased branch; the second has every
   adopter's machine call out on a schedule.
-- *Babbie follows the head at the seed's HTTPS address.* That address proves
-  which server answered and not who signed the commit.
 - *A fresh city needs Claude,* or *needs both subscriptions.* The operator
   chose either alone.
 
@@ -102,13 +100,10 @@ The definition ships the command, and no order, timer or check that runs it
 or looks for a newer version. An upgrade to a release verifies the
 signature of the release's tag before it switches.
 
-WeForge's own machine takes the definition in the account's form. Babbie
-follows the head of the factory's `main` by a timer in the operator's own
-account, which is the operator's and no part of the definition. The timer
-reads `main` from Babbie's own Radicle node, where the delegates' signatures
-are checked. An adopter takes a release when they choose. A release is a tag
-on a revision that Babbie has run; the newest release is the supported one,
-and any older one upgrades to it.
+WeForge's own city takes the definition in the account's form and follows
+the head of the factory's `main`. An adopter takes a release when they
+choose. A release is a tag on a revision that WeForge's own city has run;
+the newest release is the supported one, and any older one upgrades to it.
 
 ## Consequences
 
@@ -117,9 +112,6 @@ consequences are carried out: what builds Babbie's factory leaves
 pentaxis93-nix-config for the factory's repository, and the city's
 recreation steps are replaced by the making of a city from the template.
 Neither record's decision changes.
-
-A merge to the factory's `main` reaches Babbie with no restart of Babbie.
-Babbie restarts for changes to the machine, and no longer for the factory.
 
 The city's `packs.lock` goes, and with it the order that kept the city's
 pin level, its rewriting of the pin and its commit to the city's `main`.

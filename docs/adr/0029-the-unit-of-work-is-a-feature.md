@@ -4,7 +4,7 @@ Date: 2026-11-16
 
 ## Status
 
-Proposed
+Accepted
 
 Amends [ADR 0003](0003-one-home-repository-per-change.md),
 [ADR 0005](0005-a-change-is-designed-from-weforge-ecosystem.md),

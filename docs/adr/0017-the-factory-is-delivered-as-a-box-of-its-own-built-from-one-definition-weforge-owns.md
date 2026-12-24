@@ -24,6 +24,9 @@ Amended 2026-12-21 by
 the ecosystem is joined by invitation alone, and registration on the seed is
 not offered to outsiders.
 
+[ADR 0025](0025-the-definition-carries-the-packs-and-is-installed-in-an-account-and-a-city-holds-only-its-owner-s-choices.md)
+carries out its consequences.
+
 ## Context
 
 WeForge's factory is the city, its agents and the tools they run with. It has

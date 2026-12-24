@@ -4,7 +4,7 @@ Date: 2026-11-13
 
 ## Status
 
-Proposed
+Accepted
 
 Amended 2026-11-29 by [ADR 0039](0039-the-city-is-its-operator-s-and-is-named-for-them.md):
 the city is its operator's, and its repository takes the name

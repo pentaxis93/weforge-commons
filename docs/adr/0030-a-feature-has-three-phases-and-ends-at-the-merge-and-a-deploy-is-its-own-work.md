@@ -4,7 +4,7 @@ Date: 2026-11-16
 
 ## Status
 
-Proposed
+Accepted
 
 Amends [ADR 0026](0026-a-change-runs-as-phase-beads-under-its-epic-and-the-store-is-built-in-layers.md):
 the deploy phase goes.
@@ -43,10 +43,7 @@ For WeForge's own city two were weighed:
   stage, a public surface built for one city.
 
 A deploy already behaves as work of its own. On 2026-11-13 one restart of
-Babbie carried two features' work. And once the factory is installed from
-its definition
-([ADR 0025](0025-the-definition-carries-the-packs-and-is-installed-in-an-account-and-a-city-holds-only-its-owner-s-choices.md)),
-a merge to the factory reaches Babbie with no deploy.
+Babbie carried two features' work.
 
 ## Decision
 

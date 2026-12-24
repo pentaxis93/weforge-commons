@@ -4,7 +4,7 @@ Date: 2026-11-16
 
 ## Status
 
-Proposed
+Accepted
 
 Amends
 [ADR 0015](0015-weforge-s-sessions-are-autonomous-and-the-mayor-is-their-executive.md),
@@ -113,10 +113,9 @@ own repository: the branch it built, the proposal for it, and its notes on
 the issues that work answers.
 
 WeForge's own city turns all three settings on, with a deadline of 72 hours,
-and follows the head of the factory's `main` by a timer in the operator's own
-account. Those are the operator's choices, and they are written where the
-operator keeps choices: the city's files and the operator's own machine's
-configuration.
+and follows the head of the factory's `main`. Those are the operator's
+choices, and they are written where the operator keeps them, in the city's
+files.
 
 ## Consequences
 

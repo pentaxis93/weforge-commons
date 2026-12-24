@@ -11,6 +11,11 @@ Amended 2026-11-09 by
 the human it names is the active pole, whoever holds the key, a human or an
 agent.
 
+Amended 2026-11-16 by [ADR
+0031](0031-a-released-factory-s-defaults-are-cautious-and-its-owner-sets-its-autonomy-in-the-city-s-settings-file.md):
+what this record states for every city is an autonomy setting that a city's
+owner turns on.
+
 ## Context
 
 weforge-infra's documents held that the controller's keys act only inside an

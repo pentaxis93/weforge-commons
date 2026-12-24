@@ -6,6 +6,11 @@ Date: 2026-11-09
 
 Accepted
 
+Amended 2026-11-16 by [ADR
+0031](0031-a-released-factory-s-defaults-are-cautious-and-its-owner-sets-its-autonomy-in-the-city-s-settings-file.md):
+what this record states for every city is an autonomy setting that a city's
+owner turns on.
+
 ## Context
 
 The records call the one who runs WeForge the operator, and

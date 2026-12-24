@@ -8,6 +8,13 @@ Accepted
 
 Amends [ADR 0013](0013-weforge-s-work-runs-on-its-beads.md) in place.
 
+Amended 2026-11-16 by [ADR 0029](0029-the-unit-of-work-is-a-feature.md): the
+unit of work it calls a change is a feature.
+
+Amended 2026-11-16 by
+[ADR 0030](0030-a-feature-has-three-phases-and-ends-at-the-merge-and-a-deploy-is-its-own-work.md):
+the deploy phase goes, so a feature has three phases and ends at the merge.
+
 Amended 2026-12-11 by [ADR 0040](0040-a-piece-of-work-is-reviewed-by-a-model-of-another-family-than-its-author-s.md):
 a spec's review before its approval is by a model of another family than its
 author's, an ordinary step of the work.
