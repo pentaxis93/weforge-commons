@@ -50,8 +50,7 @@ seconds, or less when the card has less time left. It reads up to the first
 newline or until the gate closes the connection, and stops reading once it
 holds 64 KiB, so the answer line must be shorter than that. A socket that is
 absent or refuses the connection, or any other error of the socket, is
-`unreachable`; an exchange that does not finish in time, a gate whose queue of
-connections stays full until then included, is a `timeout`.
+`unreachable`; an answer that does not come in time is a `timeout`.
 
 ### The answer
 
