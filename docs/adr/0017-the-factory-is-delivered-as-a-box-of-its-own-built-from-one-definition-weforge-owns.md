@@ -24,6 +24,11 @@ Amended 2026-12-21 by
 the ecosystem is joined by invitation alone, and registration on the seed is
 not offered to outsiders.
 
+Amended 2026-12-25 by
+[ADR 0057](0057-babbie-is-weforge-s-hosting-and-no-second-city-is-stood-up.md):
+the operator's factory runs on Babbie, which is WeForge's hosting, and
+moves to no other machine.
+
 [ADR 0025](0025-the-definition-carries-the-packs-and-is-installed-in-an-account-and-a-city-holds-only-its-owner-s-choices.md)
 carries out its consequences.
 

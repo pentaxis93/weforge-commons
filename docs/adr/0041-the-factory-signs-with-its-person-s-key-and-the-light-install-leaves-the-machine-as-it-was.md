@@ -25,6 +25,11 @@ account that holds ADR 0033's GitHub App key, is the private city's. One
 Radicle identity and the upgrade's verification are not decided by these
 records, and stand until a change of their own.
 
+Amended 2026-12-25 by
+[ADR 0057](0057-babbie-is-weforge-s-hosting-and-no-second-city-is-stood-up.md):
+the GitHub path is this city's, on Babbie, and no private city is stood
+up.
+
 ## Context
 
 On 2026-11-11 the operator chose the light install in ADR 0019 so that a

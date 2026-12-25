@@ -18,6 +18,11 @@ city to a machine, and not by a person on their own machine. Once a hosted
 city works, the operator's factory is installed the same way, not by a path
 of its own.
 
+Amended 2026-12-25 by
+[ADR 0057](0057-babbie-is-weforge-s-hosting-and-no-second-city-is-stood-up.md):
+the operator's city is on WeForge's hosting already, on Babbie, and waits
+for no other hosted city.
+
 ## Context
 
 [ADR 0017](0017-the-factory-is-delivered-as-a-box-of-its-own-built-from-one-definition-weforge-owns.md)

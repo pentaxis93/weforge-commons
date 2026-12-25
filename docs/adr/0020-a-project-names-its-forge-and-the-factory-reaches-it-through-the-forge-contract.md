@@ -43,6 +43,11 @@ the release's proof from the site is replaced by a city on WeForge's hosting
 delivering a change to one of the operator's GitHub repositories as a merged
 pull request.
 
+Amended 2026-12-25 by
+[ADR 0057](0057-babbie-is-weforge-s-hosting-and-no-second-city-is-stood-up.md):
+the city of that milestone is the operator's own, on Babbie, and the
+repository is a private one.
+
 ## Context
 
 Every WeForge repository is a Radicle repository, and the factory delivers its

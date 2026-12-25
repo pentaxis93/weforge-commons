@@ -9,6 +9,11 @@ Accepted
 Amends
 [ADR 0020](0020-a-project-names-its-forge-and-the-factory-reaches-it-through-the-forge-contract.md).
 
+Amended 2026-12-25 by
+[ADR 0057](0057-babbie-is-weforge-s-hosting-and-no-second-city-is-stood-up.md):
+the private city's milestone is replaced by the GitHub adapter working in
+the operator's city, on Babbie.
+
 ## Context
 
 [ADR 0020](0020-a-project-names-its-forge-and-the-factory-reaches-it-through-the-forge-contract.md)

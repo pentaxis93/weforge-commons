@@ -18,6 +18,13 @@ Amends
 and
 [ADR 0041](0041-the-factory-signs-with-its-person-s-key-and-the-light-install-leaves-the-machine-as-it-was.md).
 
+Amended 2026-12-25 by
+[ADR 0057](0057-babbie-is-weforge-s-hosting-and-no-second-city-is-stood-up.md):
+Babbie is WeForge's hosting. The private city is not stood up, and the
+operator's factory moves to no other machine. The next milestone is the GitHub
+adapter working in the operator's city. What this record decides of a client's
+city stands.
+
 ## Context
 
 [ADR 0017](0017-the-factory-is-delivered-as-a-box-of-its-own-built-from-one-definition-weforge-owns.md)
