@@ -48,6 +48,12 @@ Amended 2026-12-25 by
 the city of that milestone is the operator's own, on Babbie, and the
 repository is a private one.
 
+Amended 2026-12-27 by
+[ADR 0060](0060-a-project-s-issues-are-worked-through-the-forge-contract.md):
+the contract gains five verbs for a project's issues, `issues`, `issue`,
+`open-issue`, `take-up-issue`, and `close-issue`, and `propose` names the
+issues a proposal resolves.
+
 ## Context
 
 Every WeForge repository is a Radicle repository, and the factory delivers its

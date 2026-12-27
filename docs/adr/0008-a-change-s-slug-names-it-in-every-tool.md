@@ -11,6 +11,11 @@ Amended 2026-10-31 by [ADR 0013](0013-weforge-s-work-runs-on-its-beads.md): the 
 Amended 2026-11-16 by [ADR 0029](0029-the-unit-of-work-is-a-feature.md): the
 unit of work it calls a change is a feature.
 
+Amended 2026-12-27 by
+[ADR 0060](0060-a-project-s-issues-are-worked-through-the-forge-contract.md):
+the factory labels an issue with the slug on Radicle alone. On GitHub the
+comment that takes the issue up names the slug.
+
 ## Context
 
 [ADR 0007](0007-weforge-s-work-is-planned-in-its-issues.md) gave every change

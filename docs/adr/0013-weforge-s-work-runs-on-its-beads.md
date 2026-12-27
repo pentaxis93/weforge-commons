@@ -22,6 +22,10 @@ the ship ends with the close, which removes what the work left.
 
 Amended 2026-12-23 by [ADR 0055](0055-a-change-s-spec-and-plan-go-when-its-epic-closes-and-its-evidence-stays.md): the home holds the spec and the plan while the change is open, and the evidence stays.
 
+Amended 2026-12-27 by
+[ADR 0060](0060-a-project-s-issues-are-worked-through-the-forge-contract.md):
+the factory labels an issue with the slug on Radicle alone.
+
 ## Context
 
 [ADR 0012](0012-weforge-s-work-is-planned-in-its-beads.md) built WeForge's

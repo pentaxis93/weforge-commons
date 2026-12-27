@@ -99,6 +99,7 @@ title states the decision, and the status says whether the record still binds.
 
 | ADR | Title | Status |
 | --- | --- | --- |
+| [0060](docs/adr/0060-a-project-s-issues-are-worked-through-the-forge-contract.md) | A project's issues are worked through the forge contract | Accepted |
 | [0059](docs/adr/0059-no-release-of-the-factory-is-planned-for-others-to-install.md) | No release of the factory is planned for others to install | Accepted |
 | [0058](docs/adr/0058-weforge-is-the-operator-s-one-private-city-and-hosts-no-factory-for-anyone-else.md) | WeForge is the operator's one private city, and hosts no factory for anyone else | Accepted |
 | [0057](docs/adr/0057-babbie-is-weforge-s-hosting-and-no-second-city-is-stood-up.md) | Babbie is WeForge's hosting, and no second city is stood up | Accepted |
