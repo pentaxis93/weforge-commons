@@ -18,6 +18,12 @@ Amends
 and
 [ADR 0041](0041-the-factory-signs-with-its-person-s-key-and-the-light-install-leaves-the-machine-as-it-was.md).
 
+Amended 2026-12-26 by
+[ADR 0058](0058-weforge-is-the-operator-s-one-private-city-and-hosts-no-factory-for-anyone-else.md):
+no graduate is invited into the ecosystem, and no one else is. Only the
+operator's code is on it, and only the operator's repositories are
+registered. No client's city is hosted. The rest stands.
+
 ## Context
 
 [ADR 0019](0019-the-factory-s-front-door-is-a-light-install-in-the-adopter-s-own-account-and-the-box-is-its-always-on-form.md)

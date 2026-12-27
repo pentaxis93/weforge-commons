@@ -15,6 +15,11 @@ Amends
 and
 [ADR 0046](0046-a-factory-reaches-each-forge-through-an-adapter-and-the-radicle-adapter-builds-to-the-weforge-ecosystem-alone.md).
 
+Amended 2026-12-26 by
+[ADR 0058](0058-weforge-is-the-operator-s-one-private-city-and-hosts-no-factory-for-anyone-else.md):
+WeForge hosts no factory for anyone else, so its hosting is not kept for
+Second Wind's clients either. The rest stands.
+
 ## Context
 
 [ADR 0045](0045-weforge-hosts-a-factory-for-each-of-second-wind-s-clients-and-the-operator-s-factory-runs-on-the-same-hosting.md)

@@ -29,6 +29,11 @@ Amended 2026-12-25 by
 the operator's factory runs on Babbie, which is WeForge's hosting, and
 moves to no other machine.
 
+Amended 2026-12-26 by
+[ADR 0058](0058-weforge-is-the-operator-s-one-private-city-and-hosts-no-factory-for-anyone-else.md):
+the box runs on Babbie for the operator's one city. No client has a city, and
+no one is invited into the ecosystem.
+
 [ADR 0025](0025-the-definition-carries-the-packs-and-is-installed-in-an-account-and-a-city-holds-only-its-owner-s-choices.md)
 carries out its consequences.
 

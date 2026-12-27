@@ -14,6 +14,11 @@ Amended 2026-12-25 by
 the private city's milestone is replaced by the GitHub adapter working in
 the operator's city, on Babbie.
 
+Amended 2026-12-26 by
+[ADR 0058](0058-weforge-is-the-operator-s-one-private-city-and-hosts-no-factory-for-anyone-else.md):
+no client has a factory. The GitHub adapter builds under the operator's own
+policy, and each adapter lands work where this record says.
+
 ## Context
 
 [ADR 0020](0020-a-project-names-its-forge-and-the-factory-reaches-it-through-the-forge-contract.md)

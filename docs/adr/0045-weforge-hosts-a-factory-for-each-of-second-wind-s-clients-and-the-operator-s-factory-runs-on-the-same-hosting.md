@@ -4,7 +4,10 @@ Date: 2026-12-21
 
 ## Status
 
-Accepted
+Superseded by
+[ADR 0058](0058-weforge-is-the-operator-s-one-private-city-and-hosts-no-factory-for-anyone-else.md)
+on 2026-12-26: WeForge is the operator's one private city and hosts no
+factory for anyone else.
 
 Supersedes, with
 [ADR 0047](0047-the-weforge-ecosystem-has-no-front-door-and-weforge-does-not-aim-at-mass-adoption.md),

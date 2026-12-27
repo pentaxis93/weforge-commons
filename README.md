@@ -99,6 +99,7 @@ title states the decision, and the status says whether the record still binds.
 
 | ADR | Title | Status |
 | --- | --- | --- |
+| [0058](docs/adr/0058-weforge-is-the-operator-s-one-private-city-and-hosts-no-factory-for-anyone-else.md) | WeForge is the operator's one private city, and hosts no factory for anyone else | Accepted |
 | [0057](docs/adr/0057-babbie-is-weforge-s-hosting-and-no-second-city-is-stood-up.md) | Babbie is WeForge's hosting, and no second city is stood up | Accepted |
 | [0056](docs/adr/0056-the-weforge-command-stays-in-the-hub-s-repository.md) | The weforge command stays in the Hub's repository | Accepted |
 | [0055](docs/adr/0055-a-change-s-spec-and-plan-go-when-its-epic-closes-and-its-evidence-stays.md) | A change's spec and plan go when its epic closes, and its evidence stays | Accepted |
@@ -111,7 +112,7 @@ title states the decision, and the status says whether the record still binds.
 | [0048](docs/adr/0048-pentaxis93-city-takes-the-mit-license-and-gazette-works-names-pentaxis93-as-its-copyright-holder.md) | pentaxis93-city takes the MIT License, and gazette-works names pentaxis93 as its copyright holder | Accepted |
 | [0047](docs/adr/0047-the-weforge-ecosystem-has-no-front-door-and-weforge-does-not-aim-at-mass-adoption.md) | The WeForge ecosystem has no front door, and WeForge does not aim at mass adoption | Accepted |
 | [0046](docs/adr/0046-a-factory-reaches-each-forge-through-an-adapter-and-the-radicle-adapter-builds-to-the-weforge-ecosystem-alone.md) | A factory reaches each forge through an adapter, and the Radicle adapter builds to the WeForge ecosystem alone | Accepted |
-| [0045](docs/adr/0045-weforge-hosts-a-factory-for-each-of-second-wind-s-clients-and-the-operator-s-factory-runs-on-the-same-hosting.md) | WeForge hosts a factory for each of Second Wind's clients, and the operator's factory runs on the same hosting (its private city and the move of the operator's factory are replaced by [0057](docs/adr/0057-babbie-is-weforge-s-hosting-and-no-second-city-is-stood-up.md)) | Accepted |
+| [0045](docs/adr/0045-weforge-hosts-a-factory-for-each-of-second-wind-s-clients-and-the-operator-s-factory-runs-on-the-same-hosting.md) | WeForge hosts a factory for each of Second Wind's clients, and the operator's factory runs on the same hosting | Superseded |
 | [0044](docs/adr/0044-what-runs-is-read-from-what-runs-it.md) | What runs is read from what runs it | Accepted |
 | [0043](docs/adr/0043-a-credit-gate-s-status-answer-carries-its-estimate-under-one-of-three-bases-as-the-capacity-meter-reads-it.md) | A credit gate's status answer carries its estimate under one of three bases, as the capacity meter reads it | Accepted |
 | [0042](docs/adr/0042-weforge-commons-and-gazette-craft-take-the-mit-license-and-weforge-infra-takes-none-while-it-is-private.md) | weforge-commons and gazette-craft take the MIT License, and weforge-infra takes none while it is private | Accepted |

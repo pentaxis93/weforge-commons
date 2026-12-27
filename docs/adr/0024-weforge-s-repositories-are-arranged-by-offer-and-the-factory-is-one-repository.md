@@ -31,6 +31,11 @@ made: the reasons given for the move on 2026-12-05 have ended. The factory's
 repository's rename remains a change of its own, and whether it is still wanted
 is not decided there.
 
+Amended 2026-12-26 by
+[ADR 0058](0058-weforge-is-the-operator-s-one-private-city-and-hosts-no-factory-for-anyone-else.md):
+there is no Cloud offer, and the Hub admits no one by invitation. The
+arrangement of the repositories stands.
+
 ## Context
 
 WeForge has three offers since 10 November 2026: the factory, which a person
