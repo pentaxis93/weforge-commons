@@ -23,6 +23,11 @@ Amended 2026-12-25 by
 the operator's city is on WeForge's hosting already, on Babbie, and waits
 for no other hosted city.
 
+Amended 2026-12-26 by
+[ADR 0058](0058-weforge-is-the-operator-s-one-private-city-and-hosts-no-factory-for-anyone-else.md):
+the definition is installed for the operator's one city, on Babbie, and
+for no one else's.
+
 ## Context
 
 [ADR 0017](0017-the-factory-is-delivered-as-a-box-of-its-own-built-from-one-definition-weforge-owns.md)

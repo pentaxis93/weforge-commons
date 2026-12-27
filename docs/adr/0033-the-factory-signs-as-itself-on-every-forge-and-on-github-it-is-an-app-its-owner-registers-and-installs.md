@@ -31,6 +31,10 @@ on a machine with a sender, the tokens the sessions use can only read, the
 sender alone uses the token that writes, and `create-repository` is refused
 until a later design.
 
+Amended 2026-12-26 by
+[ADR 0058](0058-weforge-is-the-operator-s-one-private-city-and-hosts-no-factory-for-anyone-else.md):
+the GitHub App stands for the operator's one city, on Babbie.
+
 ## Context
 
 [ADR 0019](0019-the-factory-s-front-door-is-a-light-install-in-the-adopter-s-own-account-and-the-box-is-its-always-on-form.md)

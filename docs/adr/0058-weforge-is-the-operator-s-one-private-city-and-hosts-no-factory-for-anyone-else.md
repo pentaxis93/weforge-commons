@@ -11,6 +11,9 @@ Supersedes
 Amends
 [ADR 0017](0017-the-factory-is-delivered-as-a-box-of-its-own-built-from-one-definition-weforge-owns.md),
 [ADR 0024](0024-weforge-s-repositories-are-arranged-by-offer-and-the-factory-is-one-repository.md),
+[ADR 0025](0025-the-definition-carries-the-packs-and-is-installed-in-an-account-and-a-city-holds-only-its-owner-s-choices.md),
+[ADR 0033](0033-the-factory-signs-as-itself-on-every-forge-and-on-github-it-is-an-app-its-owner-registers-and-installs.md),
+[ADR 0041](0041-the-factory-signs-with-its-person-s-key-and-the-light-install-leaves-the-machine-as-it-was.md),
 [ADR 0046](0046-a-factory-reaches-each-forge-through-an-adapter-and-the-radicle-adapter-builds-to-the-weforge-ecosystem-alone.md),
 [ADR 0047](0047-the-weforge-ecosystem-has-no-front-door-and-weforge-does-not-aim-at-mass-adoption.md),
 and
@@ -47,7 +50,7 @@ client has a city. The hosted-service plan is parked, and no work serves it.
 front door, only the operator's code is on it, no open door is intended
 later, and it does not aim at mass adoption.
 
-What ADR 0045 decided that did not rest on a client stands, for the
+What ADR 0045 recorded that did not rest on a client stands, for the
 operator's city:
 
 - One city runs to a machine, and a virtual machine counts as a machine. The
@@ -56,8 +59,6 @@ operator's city:
   the operator's.
 - The city's account keeps its workers to what the account holds, with no
   administrator's right.
-- The factory is built from one definition, and a release of WeForge is a
-  release of the definition's whole pinned set.
 
 ## Consequences
 

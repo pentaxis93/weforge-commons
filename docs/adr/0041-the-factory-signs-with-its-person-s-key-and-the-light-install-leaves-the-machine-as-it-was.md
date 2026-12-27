@@ -30,6 +30,11 @@ Amended 2026-12-25 by
 the GitHub path is this city's, on Babbie, and no private city is stood
 up.
 
+Amended 2026-12-26 by
+[ADR 0058](0058-weforge-is-the-operator-s-one-private-city-and-hosts-no-factory-for-anyone-else.md):
+the account rule holds for the operator's one city, on Babbie, and there
+is no other city on WeForge's hosting.
+
 ## Context
 
 On 2026-11-11 the operator chose the light install in ADR 0019 so that a
