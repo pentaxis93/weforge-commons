@@ -52,6 +52,10 @@ given.
 
 ## Artifacts
 
+- Spec: `docs/superpowers/specs/2026-11-23-github-mirrors-design.md` at
+  `c46b0f7`
+- The change's plan: `docs/superpowers/plans/2026-11-23-github-mirrors.md` at
+  `c46b0f7`
 - Requirements: `requirements.md`
 - Plan: `implementation-plan.md`
 - Plan review: none; the plan was approved before this run.

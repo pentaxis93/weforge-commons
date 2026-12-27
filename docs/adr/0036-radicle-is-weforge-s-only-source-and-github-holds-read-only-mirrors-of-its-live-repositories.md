@@ -134,8 +134,9 @@ which live on Radicle. Planning is then done without what is true.
 Each live WeForge repository is therefore given a read-only mirror on GitHub,
 kept current from Radicle with no hand involved. The decisions below are the
 operator's of 2026-11-22, as [ADR 0035](0035-a-website-s-repository-is-named-by-its-domain.md)'s
-were, and the mechanism that carries them out is the approved design of the
-`github-mirrors` change.
+were, and the mechanism first built to carry them out is the design of the
+`github-mirrors` change
+(`docs/superpowers/specs/2026-11-23-github-mirrors-design.md` at `c46b0f7`).
 
 ## Decision
 
@@ -152,7 +153,9 @@ The operator's decisions, with their reasons:
   repositories, and not the account-wide token that `gh` holds on Babbie.
   Reason: proper security practice from here on.
 - **Each mirror keeps its Radicle visibility.** Reason: the Claude app reads
-  private GitHub repositories, and these hold nothing secret.
+  private GitHub repositories, and these hold nothing secret. Where the two
+  differ the mirror stops until GitHub's setting, Babbie's list and the table
+  below are brought to agree by hand.
 - **A mirror updates whenever its repository's `main` moves**, by any merge
   or tag. The operator left the mechanism to the city.
 - **No two WeForge repositories share a name**, on Radicle and on GitHub
