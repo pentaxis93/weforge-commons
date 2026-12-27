@@ -329,30 +329,42 @@ The second is the inbox. A report with no obvious home, such as a problem
 whose cause could lie in any of several members, is filed here. An inbox issue
 is resolved by routing, which answers it by decision: whoever takes it finds
 the repository where the fix lands, files the bead for that work there with
-the report stated in full, and closes the inbox issue with
-`rad issue state --closed` and a comment naming the repository where the work
-went and the feature's slug. A report that plainly belongs to one member is
-filed in that member instead.
+the report stated in full, and closes the inbox issue as answered, with a
+comment naming the repository where the work went and the feature's slug. A
+report that plainly belongs to one member is filed in that member instead.
 
 Either kind is filed with `rad issue open` in a checkout of this repository.
 Give it a title that states the work or the problem, and a body that says what
 is wanted and what completes it. A fresh session can brainstorm a feature from
 that issue alone.
 
+A contributor works an issue with `rad issue`. A session of the factory works it
+through the forge contract's verbs, as
+[ADR 0060](docs/adr/0060-a-project-s-issues-are-worked-through-the-forge-contract.md)
+decides; the WeForge pack's skill `weforge-method.forge`, the file
+`skills/forge/SKILL.md` in weforge-method, gives their arguments, and
+`--in <RID>` among them reaches an issue here from the checkout of another
+Radicle repository.
+
 **An issue closes when the work lands.** A session that takes an issue files a
 bead for the work with the issue as its external reference,
-`--external-ref "<repository> issue <full id>"`, puts the feature's slug on the
-issue with `rad issue label <id> --add <slug>`, leaves one comment on the
-issue, "Taken up as `<slug>`; it closes when the work lands," and works the
-bead. The comment tells the reporter and the next session that the issue is
-held; the bead carries the work's state. When the patch that answers the issue
-merges, the ship closes the issue as solved, `rad issue state --solved`, with
-a comment naming the slug and the merge commit. An issue answered by a
-decision or a comment is closed at once by whoever gives the answer, with
-`rad issue state --closed`. An issue the feature as a whole answers, such as the
-one its brainstorm started from, the Mayor closes when it closes the epic. Open
-therefore means one thing: not yet answered.
+`--external-ref "<repository> issue <full id>"`, the `reference` that
+`weforge-forge issue <id>` answers, runs
+`weforge-forge take-up-issue <id> --slug <slug>`, and works the bead. The verb
+leaves one comment on the issue, "Taken up as `<slug>`; it closes when the work
+lands." The comment tells the reporter and the next session that the issue is
+held; the bead carries the work's state. A patch that answers an issue of its
+own repository names it, with `--resolves <full id>` on `propose`. When the
+patch merges, the ship closes the issue as solved with
+`weforge-forge close-issue <id> --solved --slug <slug> --proposal <patch>`,
+whose comment names the slug, the patch, and the merged commit. An issue
+answered by a decision or a comment is closed at once by whoever gives the
+answer: a session with `close-issue <id> --answered --body-file <file>`, and a
+contributor who opened it, or a delegate, with `rad issue state <id> --closed`.
+An issue the feature as a whole answers, such as the one its brainstorm started
+from, the Mayor closes when it closes the epic. Open therefore means one thing:
+not yet answered.
 
-Anyone may open an issue without a slug; the issue gains the
+Anyone may open an issue without a slug. On Radicle the issue gains the
 [slug](docs/adr/0008-a-change-s-slug-names-it-in-every-tool.md) of the feature
-that answers it, and carries exactly that one.
+that answers it as a label, and carries exactly that one.
