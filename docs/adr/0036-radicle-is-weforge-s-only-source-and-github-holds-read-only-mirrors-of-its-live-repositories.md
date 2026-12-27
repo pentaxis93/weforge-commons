@@ -281,8 +281,11 @@ with `sudo` runs on Babbie.
   5. `bin/ops mirror setup --check --list result <name>`, which changes
      nothing and ends 1 when a setting or the deploy key differs.
 - **A key replaced.**
-  1. `sudo rm /var/lib/github-mirrors-keys/<name>`
-  2. `sudo systemctl start github-mirrors-keys.service`, which makes the
+  1. `sudo touch /var/lib/github-mirrors/hold/<name>`, then
+     `sudo systemctl stop github-mirrors.service`, so that no run uses the old
+     key; then
+     `sudo rm /var/lib/github-mirrors-keys/<name> /var/lib/github-mirrors-keys/<name>.pub /var/lib/github-mirrors-public/<name>.pub`
+  2. `sudo systemctl restart github-mirrors-keys.service`, which makes the
      key again and never overwrites one.
   3. By hand: copy the new
      `/var/lib/github-mirrors-public/<name>.pub` into weforge-infra as
@@ -290,6 +293,9 @@ with `sudo` runs on Babbie.
   4. In a checkout at that merge: `bin/nix build .#github-mirrors-list`,
      then `bin/ops mirror setup --replace-key --list result <name>`, which
      swaps that repository's deploy key and touches nothing else.
+  5. Once `bin/ops mirror setup --check --list result <name>` ends 0:
+     `sudo rm /var/lib/github-mirrors/hold/<name>`. After the next run,
+     `github-mirrors report` shows the mirror live.
 - **A mirror stopped.** `sudo touch /var/lib/github-mirrors/hold/<name>`. A
   mirror with a hold file is not pushed and is reported as held.
   `sudo rm /var/lib/github-mirrors/hold/<name>` releases it.
