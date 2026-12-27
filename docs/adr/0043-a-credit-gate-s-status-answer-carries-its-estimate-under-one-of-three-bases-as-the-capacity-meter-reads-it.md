@@ -6,9 +6,8 @@ Date: 2026-12-21
 
 Accepted
 
-Amended 2026-12-23: the answer is three figures. The balance read by hand, the
-assumed grants, the rate and the days left, the mark on a spike and the drift
-of models are gone from it, with the gate's code that made them.
+Amended 2026-12-27 to carry confirmed promotional credit and its next expiry
+alongside the three fields the 2026-12-23 revision established.
 
 ## Context
 
@@ -66,15 +65,28 @@ US dollar. `data` carries these fields:
 | `remaining_micros` | unsigned 64-bit integer | micros | always | What is left of a month's credit: the monthly credit less the spend the ledger has booked in the last 30 days, never below zero. |
 | `burn_24h_micros` | unsigned 64-bit integer | micros | always | The spend the ledger has booked in the last 24 hours. |
 | `basis` | string | none | always | What the figures rest on: `ledger-est`, `unconfigured` or `exhausted-402`, as below. |
+| `verified_credit` | object | none | optional | The confirmed promotional grants still spendable and the next drop in that estimate. |
 
 `remaining_micros` is a pace and not the balance, which only Google knows:
 credit left from earlier months and prepaid money are not in it.
 
+When `verified_credit` is present, its `remaining_micros` is the conservative
+estimate of the spendable promotional balance. It counts only confirmed grants
+that have yet to reach their cutoff, less all spend booked since the reading
+that established those grants. It includes unfinished reservations in that
+deduction. The optional or null `next_expiry` contains an `at` in UTC Unix
+seconds and `micros` in millionths of a US dollar. That amount is the drop in
+the estimated balance at the next cutoff if no more calls are made. It does
+not assert how much Google has used from any individual grant. No next expiry
+is reported when the estimate is zero.
+
 The meter fills the reading's time, provider, meter and gauge time itself, the
 gauge time being the moment the gate answered. It takes an answer that lacks a
-field, or gives one a value of the wrong type, as a `shape` failure, never as a
-reading with that field taken to be zero or clear. It ignores any other field
-of `data`.
+required field, or gives a recognized field a value of the wrong type, as a
+`shape` failure. It ignores unknown fields. The card prefers the verified
+estimate when present. An older meter or card can continue using the old pace,
+whose meaning stays the same, and a newer card can read older gates and
+recorded readings that carry only the pace.
 
 ### The three bases
 
@@ -82,9 +94,10 @@ The `basis` is one of three values. An answer with any other value is a
 `shape` failure, because the card and the wake would otherwise take it for an
 ordinary balance.
 
-- **`ledger-est`**: the gate has a key and is not latched. The meter shows what
-  is left of the month's credit and the last day's spend. A `remaining_micros`
-  of `0` is still `ledger-est`; only the latch makes a pool exhausted.
+- **`ledger-est`**: the gate has a key and is not latched. The meter shows the
+  verified estimate or legacy pace and the last day's spend. Zero verified
+  credit can stop admission while the basis stays `ledger-est`. The exhausted
+  status is reserved for the payment latch.
 - **`unconfigured`**: the gate has no key. The pool is waiting for the operator,
   so the meter shows it as unconfigured, and the wake tells the Mayor nothing
   from such a reading and, while it is current, does not count the pool as a
