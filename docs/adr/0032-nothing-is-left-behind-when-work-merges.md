@@ -18,6 +18,19 @@ Amended 2026-11-20 by
 at an owner's merge the close proves a commit merged by the merged head's
 descent from it, and keeps by a ref what the merge does not hold.
 
+Amended 2026-12-28 by the change `clear-program`, under the operator's decision
+of 2026-12-27 that whoever finishes a piece of work clears it away, and that the
+operator's work is safe the whole time. The program is `weforge-clear`, which
+takes the place of `weforge-close` and is run on its ender's word that the
+piece is done, set down or given up, not by the confirming of a merge alone:
+publish clears a part it built, a hand its own piece as its last act, and the
+Mayor a hand whose work another merged, a part that did not publish and a
+feature. Nothing looks over the city afterwards for leftovers. A commit has
+landed where the default branch holds it, where the proposal the work went
+through merged with a head that holds it, or where the default branch holds the
+same change under another number, by the same author at the same second. ADR 73
+of weforge-method (`rad:z2LuffJQq988nTwt4xePkdaD8kpYE`) records the program.
+
 ## Context
 
 When work merged in WeForge's city, what it had used to get there stayed.
