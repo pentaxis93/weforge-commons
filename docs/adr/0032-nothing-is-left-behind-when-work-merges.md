@@ -26,10 +26,13 @@ piece is done, set down or given up, not by the confirming of a merge alone:
 publish clears a part it built, a hand its own piece as its last act, and the
 Mayor a hand whose work another merged, a part that did not publish and a
 feature. Nothing looks over the city afterwards for leftovers. A commit has
-landed where the default branch holds it, where the proposal the work went
-through merged with a head that holds it, or where the default branch holds the
-same change under another number, by the same author at the same second. ADR 73
-of weforge-method (`rad:z2LuffJQq988nTwt4xePkdaD8kpYE`) records the program.
+landed where the default branch holds it, or where the proposal the work went
+through merged with a head that holds it, or where each commit the default
+branch lacks stands on it under another number, the same change to the byte by
+the same author at the same second, with no merge among them; a build's task
+lands through its delivery. `weforge-close` stays installed until the builds
+started before this change have ended. ADR 73 of weforge-method
+(`rad:z2LuffJQq988nTwt4xePkdaD8kpYE`) records the program.
 
 ## Context
 
