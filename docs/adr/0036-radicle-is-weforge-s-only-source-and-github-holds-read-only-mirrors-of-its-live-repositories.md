@@ -125,6 +125,12 @@ is still removed, and any other ref there, apart from `HEAD` and GitHub's own
 `refs/pull/*`, still fails that mirror. The mirror still brings nothing back
 from GitHub.
 
+Amended 2026-12-27 by
+[ADR 0059](0059-no-release-of-the-factory-is-planned-for-others-to-install.md):
+no release of the factory is planned for others to install, so the no-root
+gate is no release's gate. The rule is this city's own, and what this record
+says of the keys until it holds stands.
+
 ## Context
 
 The operator plans in a project of the Claude app. The project reads GitHub

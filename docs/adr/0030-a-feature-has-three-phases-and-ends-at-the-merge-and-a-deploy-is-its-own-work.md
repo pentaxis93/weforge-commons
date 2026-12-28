@@ -9,6 +9,12 @@ Accepted
 Amends [ADR 0026](0026-a-change-runs-as-phase-beads-under-its-epic-and-the-store-is-built-in-layers.md):
 the deploy phase goes.
 
+Amended 2026-12-27 by
+[ADR 0059](0059-no-release-of-the-factory-is-planned-for-others-to-install.md):
+no release of the factory is planned for others to install, so nothing is
+decided of what one holds or of an adopter's deploys. The three phases and this
+city's rule for a deploy stand.
+
 ## Context
 
 [ADR 0026](0026-a-change-runs-as-phase-beads-under-its-epic-and-the-store-is-built-in-layers.md)

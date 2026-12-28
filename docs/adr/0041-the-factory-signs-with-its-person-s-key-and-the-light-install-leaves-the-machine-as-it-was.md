@@ -35,6 +35,11 @@ Amended 2026-12-26 by
 the account rule holds for the operator's one city, on Babbie, and there
 is no other city on WeForge's hosting.
 
+Amended 2026-12-27 by
+[ADR 0059](0059-no-release-of-the-factory-is-planned-for-others-to-install.md):
+no release is planned for others to install, so no upgrade verifies a
+release's signed statement.
+
 ## Context
 
 On 2026-11-11 the operator chose the light install in ADR 0019 so that a

@@ -34,6 +34,12 @@ Amended 2026-12-26 by
 the box runs on Babbie for the operator's one city. No client has a city, and
 no one is invited into the ecosystem.
 
+Amended 2026-12-27 by
+[ADR 0059](0059-no-release-of-the-factory-is-planned-for-others-to-install.md):
+no release is planned for others to install, so no box is built for an
+adopter and no installable release is cut. The one definition stands, for the
+operator's city.
+
 [ADR 0025](0025-the-definition-carries-the-packs-and-is-installed-in-an-account-and-a-city-holds-only-its-owner-s-choices.md)
 carries out its consequences.
 

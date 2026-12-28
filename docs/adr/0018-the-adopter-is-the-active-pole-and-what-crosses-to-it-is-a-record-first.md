@@ -11,6 +11,11 @@ Amended 2026-11-16 by [ADR
 the settings this record places in `city.toml` are in
 `weforge.toml`, and the proposal deadline among them has no default.
 
+Amended 2026-12-27 by
+[ADR 0059](0059-no-release-of-the-factory-is-planned-for-others-to-install.md):
+no adopter is planned, so the active pole is the operator. The pair, and what
+crosses it being a record first, stand for the operator's city.
+
 ## Context
 
 The records call the one who runs WeForge the operator, and

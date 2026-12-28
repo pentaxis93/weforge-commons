@@ -36,6 +36,13 @@ Amended 2026-12-26 by
 there is no Cloud offer, and the Hub admits no one by invitation. The
 arrangement of the repositories stands.
 
+Amended 2026-12-27 by
+[ADR 0059](0059-no-release-of-the-factory-is-planned-for-others-to-install.md):
+no release of the factory is planned for others to install, so its repository
+holds no definition to install one from and no template a city is made from.
+It holds the packs, their programs and the flake that pins what the operator's
+city runs.
+
 ## Context
 
 WeForge has three offers since 10 November 2026: the factory, which a person

@@ -35,6 +35,12 @@ Amended 2026-12-26 by
 [ADR 0058](0058-weforge-is-the-operator-s-one-private-city-and-hosts-no-factory-for-anyone-else.md):
 the GitHub App stands for the operator's one city, on Babbie.
 
+Amended 2026-12-27 by
+[ADR 0059](0059-no-release-of-the-factory-is-planned-for-others-to-install.md):
+no release of the factory is planned for others to install, so no release's
+gate brings it about that the workers hold no root. That rule is this city's
+own, and what this record says of the key until it holds stands.
+
 ## Context
 
 [ADR 0019](0019-the-factory-s-front-door-is-a-light-install-in-the-adopter-s-own-account-and-the-box-is-its-always-on-form.md)

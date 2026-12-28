@@ -28,6 +28,13 @@ Amended 2026-12-26 by
 the definition is installed for the operator's one city, on Babbie, and
 for no one else's.
 
+Amended 2026-12-27 by
+[ADR 0059](0059-no-release-of-the-factory-is-planned-for-others-to-install.md):
+the definition is not installed as a profile: it has no installable release,
+upgrade command or release signature, and no city takes the packs by a path
+into it. It stays the one flake that pins what the city runs, and the
+city takes the packs by pin.
+
 ## Context
 
 [ADR 0017](0017-the-factory-is-delivered-as-a-box-of-its-own-built-from-one-definition-weforge-owns.md)

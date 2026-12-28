@@ -22,6 +22,11 @@ a build that stopped at its proposal is finished by its owner's merge of any
 shape the forge records, a rebase or a squash on Radicle once it is pushed to
 the patch as a revision.
 
+Amended 2026-12-27 by
+[ADR 0059](0059-no-release-of-the-factory-is-planned-for-others-to-install.md):
+no factory is released for others to install. The autonomy settings, their cautious defaults and
+the rules for them stand for this city and for any other the pack runs.
+
 ## Context
 
 WeForge's factory was built in one city, for one operator, and it does what
