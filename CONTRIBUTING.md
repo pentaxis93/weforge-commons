@@ -60,12 +60,12 @@ reaches a session as a feature's slug. WeForge's sessions file their own work as
 beads. Anyone may pick up an issue, open one, or send a patch, in whatever order
 they choose.
 
-**Autonomy.** WeForge's city turns on every setting of
+**Autonomy.** WeForge's city turns on two settings of
 [ADR 0031](docs/adr/0031-a-released-factory-s-defaults-are-cautious-and-its-owner-sets-its-autonomy-in-the-city-s-settings-file.md).
 It merges its own patches
-([ADR 0015](docs/adr/0015-weforge-s-sessions-are-autonomous-and-the-mayor-is-their-executive.md))
-and publishes the city's scope of its planning store. A proposal that asks only
-for the operator's word passes at their silence after 72 hours
+([ADR 0015](docs/adr/0015-weforge-s-sessions-are-autonomous-and-the-mayor-is-their-executive.md)),
+and a proposal that asks only for the operator's word passes at their silence
+after 72 hours
 ([ADR 0016](docs/adr/0016-a-decision-that-needs-the-operator-is-a-proposal-that-passes-by-lazy-consensus.md));
 one that asks for their hand or their time never does
 ([ADR 0053](docs/adr/0053-what-the-city-puts-to-the-operator-holds-whenever-it-is-read.md)).
@@ -77,34 +77,19 @@ says what comes to the operator.
 [ADR 0014](docs/adr/0014-weforge-writes-its-programs-in-rust.md) decides; a plan
 that chooses otherwise names the record beside its Tech Stack.
 
-## Reading the planning store
+## Reading the planning
 
-The city's scope of the store, which holds every feature's epic, is published as
-the ref `refs/dolt/data` of pentaxis93-city
-(`rad:zBHqhkM1cFioJbwsVithywp6wLVx`), in the namespace of the node of Babbie,
-the host where WeForge's agent sessions run:
-`z6Mkj8Xj5E73628Jhxv2JgTkhWqPod7LNqZsiw9JP5kC6JBD`. A rig's scope, which holds
-a repository's parts and tasks, is not published.
+The planning store, its beads and their comments, is not published, as
+[ADR 0061](docs/adr/0061-the-city-does-not-publish-its-planning-store.md)
+decides.
 
-The store's history up to 2 November 2026, when planning moved to the city, is
-in this repository: as the ref `refs/dolt/data`, in the same node's namespace,
-and as the JSONL export `.beads/issues.jsonl`, last committed to `main` in
-`557ceeb`. The clone's `rad` remote fetches only the canonical branch, so the ref
-is fetched by URL. With `bd` 1.3.2 and Dolt 2.6.2 installed, these commands copy
-it into a local bare repository, with `main` beside it because Dolt reads only
-from a repository that has a branch, bootstrap the database from it and list the
-beads. The local clone is made without a checkout, so that `bd bootstrap` reads
-the history from it alone:
+What was planned up to 2 November 2026, when planning moved to the city, can be
+read in a clone of this repository, from the JSONL export of the store as it
+then stood:
 
 ```sh
-rad clone rad:z4AwmzGV2fgzyck7sCvy8cwNqeJpY && cd weforge-commons
-git fetch rad://z4AwmzGV2fgzyck7sCvy8cwNqeJpY/z6Mkj8Xj5E73628Jhxv2JgTkhWqPod7LNqZsiw9JP5kC6JBD refs/dolt/data:refs/dolt/data
-git init --bare ../weforge-dolt.git && git push ../weforge-dolt.git refs/dolt/data:refs/dolt/data main:main
-git clone --no-checkout ../weforge-dolt.git ../weforge-beads && cd ../weforge-beads && bd bootstrap --yes && bd list --all
+git show 557ceeb:.beads/issues.jsonl
 ```
-
-The store's writers are WeForge's own sessions. A contributor proposes work
-through issues and patches.
 
 ## One home per feature
 

@@ -16,6 +16,11 @@ Amended 2026-11-16 by [ADR
 what this record states for every city is an autonomy setting that a city's
 owner turns on.
 
+Amended 2026-12-28 by [ADR 0061](0061-the-city-does-not-publish-its-planning-store.md):
+the city's scope is no longer published. The rule that a worker never puts a
+secret where it would become text stands, since a store may be published again
+and its whole history would go with it.
+
 ## Context
 
 weforge-infra's documents held that the controller's keys act only inside an

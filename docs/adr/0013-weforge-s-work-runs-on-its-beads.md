@@ -26,6 +26,11 @@ Amended 2026-12-27 by
 [ADR 0060](0060-a-project-s-issues-are-worked-through-the-forge-contract.md):
 the factory labels an issue with the slug on Radicle alone.
 
+Amended 2026-12-28 by [ADR 0061](0061-the-city-does-not-publish-its-planning-store.md):
+the city no longer publishes its planning store, so what this record's
+Consequences say of a reader following a change's beads in this repository's
+public export no longer holds.
+
 ## Context
 
 [ADR 0012](0012-weforge-s-work-is-planned-in-its-beads.md) built WeForge's

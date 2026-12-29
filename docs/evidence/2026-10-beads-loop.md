@@ -27,15 +27,14 @@ home issue.
 
 A reader who has not met the planning store needs a few terms, which
 [CONTRIBUTING.md](../../CONTRIBUTING.md#how-weforge-is-planned) describes in full.
-The store is the public Beads database kept in this repository's `.beads/`. A
-bead is one item in it. A change is an epic, a bead that holds other beads. A
-part is the share of a change that lands in one repository, itself an epic
-beneath the change's epic, and a task is one step of the plan, a bead beneath
-its part. The slug is the change's short name, here `beads-loop`, which labels
-its beads and names its branch, spec and plan. Babbie is the host where
-WeForge's agent sessions run, Mani and Oreb are the operator's two workstations,
-and an answer is the Method's text for one stage, such as the text that tells a
-brainstorming session where to record a brief.
+A bead is one item in the store. A change is an epic, a bead that holds other
+beads. A part is the share of a change that lands in one repository, itself an
+epic beneath the change's epic, and a task is one step of the plan, a bead
+beneath its part. The slug is the change's short name, here `beads-loop`,
+which labels its beads and names its branch, spec and plan. Babbie is the host
+where WeForge's agent sessions run, Mani and Oreb are the operator's two
+workstations, and an answer is the Method's text for one stage, such as the
+text that tells a brainstorming session where to record a brief.
 
 The work ran on 2026-10-31 and 2026-11-01 on the development host, inside the
 Orca controller on the current Babbie, under the Radicle identity babbie

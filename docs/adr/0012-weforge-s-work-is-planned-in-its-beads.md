@@ -10,6 +10,11 @@ Supersedes [ADR 0007](0007-weforge-s-work-is-planned-in-its-issues.md).
 
 Amended 2026-10-31 by [ADR 0013](0013-weforge-s-work-runs-on-its-beads.md): the brief is on the epic alone, and parts and tasks are beads beneath it.
 
+Amended 2026-12-28 by [ADR 0061](0061-the-city-does-not-publish-its-planning-store.md):
+the city no longer publishes its planning store, so what this record says of
+the store being public, and of anyone reading it or rebuilding it from the
+public repository, no longer holds.
+
 ## Context
 
 WeForge Method hands a change from stage to stage through documents: the

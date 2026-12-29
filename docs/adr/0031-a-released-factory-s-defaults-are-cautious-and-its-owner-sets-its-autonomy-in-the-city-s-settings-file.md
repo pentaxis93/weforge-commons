@@ -27,6 +27,10 @@ Amended 2026-12-27 by
 no factory is released for others to install. The autonomy settings, their cautious defaults and
 the rules for them stand for this city and for any other the pack runs.
 
+Amended 2026-12-28 by [ADR 0061](0061-the-city-does-not-publish-its-planning-store.md):
+WeForge's city turns on the merge and the proposal's deadline, and no longer
+the publishing of the stores. The setting and its default stand.
+
 ## Context
 
 WeForge's factory was built in one city, for one operator, and it does what
