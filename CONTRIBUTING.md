@@ -102,14 +102,17 @@ infrastructure or the private work of running WeForge has its home in
 weforge-infra or weforge-internal, even when it touches more than one
 repository, as
 [ADR 0006](docs/adr/0006-ecosystem-decisions-are-public-in-weforge-commons.md)
-decides, and its spec, plan, and evidence stay there. A spec staged on a branch
+decides, and its spec and plan stay there. A spec staged on a branch
 here while its home does not exist yet, as
 [ADR 0005](docs/adr/0005-a-change-is-designed-from-weforge-ecosystem.md) allows,
 is for a public home.
 
-The home holds the evidence and, until the feature's epic closes, the spec and
-the plan; after that its history keeps them, as
+The home holds the spec and the plan until the feature's epic closes; after
+that its history keeps them, as
 [ADR 0055](docs/adr/0055-a-change-s-spec-and-plan-go-when-its-epic-closes-and-its-evidence-stays.md)
+decides. A delivery's report is the account in its proposal: the result, how it
+was checked and by whom, what may still go wrong, and how to go back, as
+[ADR 0062](docs/adr/0062-a-delivery-s-report-is-the-account-in-its-proposal.md)
 decides.
 
 ## Saving work

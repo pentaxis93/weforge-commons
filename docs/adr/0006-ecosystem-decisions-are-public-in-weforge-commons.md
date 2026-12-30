@@ -12,6 +12,11 @@ Amended 2026-10-31 by [ADR 0013](0013-weforge-s-work-runs-on-its-beads.md): the 
 
 Amended 2026-12-23 by [ADR 0055](0055-a-change-s-spec-and-plan-go-when-its-epic-closes-and-its-evidence-stays.md): the home holds the spec and the plan while the change is open, and the evidence stays.
 
+Amended 2026-12-30 by
+[ADR 0062](0062-a-delivery-s-report-is-the-account-in-its-proposal.md):
+a delivery's report is the account in its proposal, so the home holds no
+evidence file.
+
 ## Context
 
 [ADR 0001](0001-ecosystem-decisions-live-in-weforge-ecosystem.md) made this

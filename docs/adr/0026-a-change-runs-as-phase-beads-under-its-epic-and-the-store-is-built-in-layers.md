@@ -19,6 +19,11 @@ Amended 2026-12-11 by [ADR 0040](0040-a-piece-of-work-is-reviewed-by-a-model-of-
 a spec's review before its approval is by a model of another family than its
 author's, an ordinary step of the work.
 
+Amended 2026-12-30 by
+[ADR 0062](0062-a-delivery-s-report-is-the-account-in-its-proposal.md): a
+delivery's report is the account in its proposal, no report file is committed,
+and a change's epic is closed on its merged proposals.
+
 ## Context
 
 The arc of the city upgrade, `gascity-adoption`, ran its changes as epics

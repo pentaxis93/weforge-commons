@@ -31,6 +31,11 @@ the city no longer publishes its planning store, so what this record's
 Consequences say of a reader following a change's beads in this repository's
 public export no longer holds.
 
+Amended 2026-12-30 by
+[ADR 0062](0062-a-delivery-s-report-is-the-account-in-its-proposal.md):
+a delivery's report is the account in its proposal, so the home holds no
+evidence file.
+
 ## Context
 
 [ADR 0012](0012-weforge-s-work-is-planned-in-its-beads.md) built WeForge's

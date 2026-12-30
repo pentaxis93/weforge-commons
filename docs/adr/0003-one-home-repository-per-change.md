@@ -15,6 +15,11 @@ unit of work it calls a change is a feature.
 
 Amended 2026-12-23 by [ADR 0055](0055-a-change-s-spec-and-plan-go-when-its-epic-closes-and-its-evidence-stays.md): the home holds the spec and the plan while the change is open, and the evidence stays.
 
+Amended 2026-12-30 by
+[ADR 0062](0062-a-delivery-s-report-is-the-account-in-its-proposal.md):
+a delivery's report is the account in its proposal, so the home holds no
+evidence file.
+
 ## Context
 
 Most WeForge changes land in one repository, and that repository holds

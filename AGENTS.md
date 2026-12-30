@@ -8,8 +8,8 @@ repositories, in [docs/adr/](docs/adr/); the list of members, in
 [CONTRIBUTING.md](CONTRIBUTING.md); and the instructions, below, by which a
 feature is designed from here. Each feature whose home is this repository keeps
 its spec and plan in `docs/superpowers/specs/` and `docs/superpowers/plans/`
-until it closes, when they are deleted and the history keeps them, and its
-evidence in `docs/evidence/`, on `main`. A change here is good when a session in
+until it closes, when they are deleted and the history keeps them. A change
+here is good when a session in
 any member repository can find the rule that binds it.
 
 Decisions that bind more than one WeForge repository are recorded in

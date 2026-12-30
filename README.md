@@ -99,6 +99,7 @@ title states the decision, and the status says whether the record still binds.
 
 | ADR | Title | Status |
 | --- | --- | --- |
+| [0062](docs/adr/0062-a-delivery-s-report-is-the-account-in-its-proposal.md) | A delivery's report is the account in its proposal | Accepted |
 | [0061](docs/adr/0061-the-city-does-not-publish-its-planning-store.md) | The city does not publish its planning store | Accepted |
 | [0060](docs/adr/0060-a-project-s-issues-are-worked-through-the-forge-contract.md) | A project's issues are worked through the forge contract | Accepted |
 | [0059](docs/adr/0059-no-release-of-the-factory-is-planned-for-others-to-install.md) | No release of the factory is planned for others to install | Accepted |

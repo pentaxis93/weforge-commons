@@ -11,6 +11,11 @@ Amends [ADR 0003](0003-one-home-repository-per-change.md),
 [ADR 0013](0013-weforge-s-work-runs-on-its-beads.md): the home holds the spec
 and the plan while the change is open.
 
+Amended 2026-12-30 by
+[ADR 0062](0062-a-delivery-s-report-is-the-account-in-its-proposal.md): a
+delivery's report is the account in its proposal, no report file is committed,
+and the reports already committed go, save what is still read.
+
 ## Context
 
 Those records say that a change's home holds its spec, its plan and its
