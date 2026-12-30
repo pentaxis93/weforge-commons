@@ -302,11 +302,7 @@ fn mirror_link() -> Regex {
 }
 
 /// The dated records of a change's day, which keep the links they were written with.
-const DATED: [&str; 3] = [
-    "docs/superpowers/specs/",
-    "docs/superpowers/plans/",
-    "docs/evidence/",
-];
+const DATED: [&str; 2] = ["docs/superpowers/specs/", "docs/superpowers/plans/"];
 
 #[test]
 fn no_document_links_a_github_mirror() {
