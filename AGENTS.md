@@ -91,20 +91,15 @@ records the decision.
 
 ## Sessions
 
-WeForge's sessions start through the weforge city on Babbie, and a person's
-session is a `hand`, the WeForge pack's interactive agent, which exists at the
-city as `weforge-method.hand` and in every rig as `<rig>/weforge-method.hand`.
-The pack's command `gc weforge-method hand <rig|city> <slug> [--repo <path>]`
-makes the feature's worktree on the slug's branch under the rig's worktree
-directory (or, at the city with `--repo`, under the city's for a repository
-that is not a rig), starts the hand there with the slug as its alias and
-attaches, and may be run from inside the operator's own tmux; `gc session new
-<rig>/weforge-method.hand --alias <slug>` alone starts the same session only
-where the worktree `weforge-method.<slug>` already exists under the rig's
-worktree directory, since gc otherwise makes a plain directory there, so the
-command is the way. The session takes its charge from its hook, where whoever
-charges it has assigned it the bead with the charge's record, as the WeForge
-pack's hand prompt says.
+WeForge's sessions start through the weforge city on Babbie. A person's
+session is a hand, the WeForge pack's interactive agent. Start it with
+`gc weforge-method hand <rig|city> <slug> [--repo <path>]`, which can run
+from inside the operator's own tmux. The command makes the feature's
+worktree on the slug's branch under the rig's worktree directory, starts
+the hand there and attaches. Use `city` with `--repo` for a repository
+outside a rig. Its worktree goes under the city's worktree directory.
+The hand takes its charge from its hook, where whoever charges it has
+assigned it the bead with the charge's record.
 `gc session new claude` and `gc session new <rig>/claude` start the core pack's
 pool worker, which claims routed work, runs it and drains; it is not a session
 for a person. The city gives a session the WeForge pack's skills and its scope
