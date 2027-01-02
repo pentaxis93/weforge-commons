@@ -44,14 +44,7 @@ Rust ([ADR 0014](docs/adr/0014-weforge-writes-its-programs-in-rust.md)).
 ## Continuous integration
 
 No WeForge service runs a repository's checks today. Run them yourself before
-you send a patch. A repository that wants them run names its seed as `seed`
-under `[hub]` in `.weforge/config.toml`, sets `enabled = true` in
-`.weforge/ci.toml`, both on its default branch, and keeps its plan in
-`.radicle/ambient.yaml`; the seed's registry must also entitle it.
-[ADR 0009](docs/adr/0009-a-repository-turns-a-weforge-service-on-in-its-weforge-directory.md),
-[ADR 0010](docs/adr/0010-a-service-file-carries-an-enabled-switch.md), and
-[ADR 0021](docs/adr/0021-a-project-s-config-toml-names-its-forge-in-forge-and-its-hub-in-hub.md)
-decide the form.
+you send a patch.
 
 ## Where decisions are recorded
 
