@@ -72,6 +72,13 @@ repository's ID, and its path, as in weforge-commons ADR 0003
 read it, add `rad clone rad:z4AwmzGV2fgzyck7sCvy8cwNqeJpY` and the Explorer page
 <https://weforge.build/nodes/seed.weforge.build/rad:z4AwmzGV2fgzyck7sCvy8cwNqeJpY>.
 
+## One thing, one name
+
+One thing has one name, used consistently everywhere, because bad names are
+very confusing. When a name changes, living text follows; decision records,
+merged designs, and other history keep the old word
+([ADR 0063](docs/adr/0063-one-thing-has-one-name.md)).
+
 ## Naming a website's repository
 
 A repository that is a website's source is named by the site's domain, such as
