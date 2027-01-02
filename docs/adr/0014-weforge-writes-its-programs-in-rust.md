@@ -6,6 +6,21 @@ Date: 2026-11-03
 
 Accepted
 
+Amended 2027-01-02: the operator decided that Rust stays the default, with one
+standing exception for Blood, the language Bloodshot is built on. A program
+may be written in Blood where a specific tool built on it, such as Bloodshot
+for films, makes a better artifact than WeForge would get otherwise. The
+ground for the exception is that tool, not that the result is something to
+look at. The operator's reason for keeping Rust the default is cost: learning
+Blood takes about twice the tokens, a figure from a trial of one small program
+written three times in each language. A use inside the exception need not be
+raised with the operator first. Any other language, and any other use of
+Blood, is still raised with the operator before its code is written.
+
+One edge is not the operator's word. As the liaison and the operator's
+planning project read the decision, a program that only helps to make such an
+artifact, for instance one that sends or checks a film, stays in Rust.
+
 ## Context
 
 WeForge is a Rust shop, and the rule has been applied without being recorded.

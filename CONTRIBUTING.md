@@ -39,7 +39,9 @@ it lands
 Use American English, with the serial comma, in public text, as
 [ADR 0037](docs/adr/0037-the-operator-s-public-text-is-in-american-english.md)
 decides; each project sets its own register. WeForge writes its programs in
-Rust ([ADR 0014](docs/adr/0014-weforge-writes-its-programs-in-rust.md)).
+Rust. The one standing exception is Blood, where a specific tool built on it,
+such as Bloodshot for films, makes a better artifact than WeForge would get
+otherwise ([ADR 0014](docs/adr/0014-weforge-writes-its-programs-in-rust.md)).
 
 ## Continuous integration
 
